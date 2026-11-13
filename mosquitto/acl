@@ -1,0 +1,5 @@
+user gateway
+topic write gateway/forward
+
+user consumer
+topic read gateway/forward
