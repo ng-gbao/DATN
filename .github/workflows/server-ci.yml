@@ -1,0 +1,72 @@
+name: Server CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, unit and live integration tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: python -m ruff check server scripts tests
+
+      - name: Run unit tests
+        run: python -m pytest -q -m 'not integration'
+
+      - name: Check for tracked local secrets
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)(secrets/|\.env$|.*\.key$|.*\.pem$|inbox\.sqlite3$)'; then
+            echo 'Local secret or runtime files must not be committed.'
+            exit 1
+          fi
+
+      - name: Generate ephemeral development credentials
+        run: python scripts/provision.py
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Start real Mosquitto, InfluxDB and consumer
+        run: docker compose up -d --build --wait --wait-timeout 180
+
+      - name: Run live integration tests
+        env:
+          RUN_INTEGRATION: '1'
+        run: python -m pytest -q -m integration
+
+      - name: Show service state on failure
+        if: failure()
+        run: docker compose ps || true
+
+      - name: Tear down disposable test stack
+        if: always()
+        run: docker compose down -v --remove-orphans || true
