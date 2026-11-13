@@ -98,6 +98,7 @@ def main():
         "consumer_password": consumer,
         "influx_password": secrets.token_hex(24),
         "influx_token": secrets.token_hex(32),
+        "grafana_password": secrets.token_hex(24),
     }.items():
         (target / name).write_text(value + "\n")
     # Hash stdin data in a throwaway container. No plaintext credentials in argv.
@@ -129,6 +130,7 @@ def main():
         "consumer_password",
         "influx_password",
         "influx_token",
+        "grafana_password",
     ):
         (target / name).chmod(0o444)
     (ROOT / ".env").write_text((ROOT / ".env.example").read_text())

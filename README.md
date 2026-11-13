@@ -1,8 +1,7 @@
 # DATN-Server
 
-Gateway → Mosquitto TLS → Python consumer → InfluxDB. The unchanged
+Gateway → Mosquitto TLS → Python consumer → InfluxDB → Grafana. The unchanged
 [`SERVER_INTERFACE.md`](SERVER_INTERFACE.md) defines the Gateway contract.
-Grafana is outside this task.
 
 Requires Docker Engine with Compose v2, OpenSSL and Python 3.13.
 
@@ -14,6 +13,15 @@ work/venv/bin/pip install -r requirements-dev.txt
 work/venv/bin/python -m scripts.mock_gateway --count 2 --same-timestamp
 docker compose logs consumer
 ```
+
+Open **http://localhost:3000**, sign in as `admin` with the value in
+`secrets/grafana_password`, and open **IoT Thesis · Node–Gateway–Server**.
+The dashboard and Flux datasource are provisioned automatically. Grafana 11.6.12
+is pinned as a compatible Grafana 11 patch release with the built-in InfluxDB
+Flux datasource; no downloaded plugins are needed. Review supported patches
+and security advisories before deployment beyond a trusted network.
+See [Ubuntu deployment and operations](docs/DEPLOYMENT.md) and
+[test procedures and measured evidence](docs/TESTING.md).
 
 Provisioning generates a local CA, a one-year broker certificate with SANs for
 `mosquitto`, `localhost`, `127.0.0.1`, random passwords, and an Influx token.
@@ -46,8 +54,11 @@ retried, while the durable inbox continues accepting telemetry.
 
 The Influx bucket defaults to `telemetry` in organization `thesis`, with infinite
 retention (`INFLUX_RETENTION=0`). Initialization settings apply only to a new
-Influx volume. The local development consumer uses the generated bootstrap
-token; replace it with a bucket-write token for a deployed installation.
+Influx volume. A one-shot `influx-setup` job uses the bootstrap token to create
+separate bucket-write (consumer) and bucket-read (Grafana) authorizations. It
+writes them to separate token volumes, is idempotent, and supports an already
+initialized Influx volume. Only Influx and the setup job mount the bootstrap
+token; neither application can access the other's token volume.
 
 Measurement `telemetry` uses these columns:
 
@@ -87,6 +98,19 @@ A Gateway PUBACK means broker acceptance, and a consumer ACK means durable inbox
 acceptance; neither proves an Influx write. `STORED` logs indicate HTTP 204.
 The upstream Gateway still has the delivery limitations described in its spec.
 
+`docker compose exec consumer python -m server.status` prints a local snapshot:
+MQTT SUBACK readiness, persistent pending/delivered/quarantined counts, process
+reject/retry counts and last successful write time. It adds no telemetry fields.
+CPU/memory/PID limits, rotating Docker logs, a bounded pending inbox and a free
+disk reserve limit resource use. Capacity exhaustion stops the consumer without
+ACKing the new message; resolve capacity before broker queues fill.
+
+Dashboard stats show the latest available field within the selected event-time
+window; absent readings are never zero-filled. Trends group UUID series before
+downsampling. Source-age panels and the Gateway/device observation table show
+telemetry freshness, **not connectivity or heartbeat status**. The contract
+contains no RSSI, packet loss, network latency or security-event publications.
+
 ### Verification
 
 ```sh
@@ -94,6 +118,8 @@ work/venv/bin/python -m pytest -q
 work/venv/bin/ruff check server scripts tests
 RUN_INTEGRATION=1 work/venv/bin/python -m pytest -q
 docker compose config --quiet
+# Fresh isolated project, all tests, backup/restore and bounded synthetic load:
+work/venv/bin/python -m scripts.verify
 ```
 
 Integration tests require a provisioned, healthy local stack. They use fresh
@@ -107,6 +133,8 @@ When building behind a trusted TLS-inspecting development proxy, use the optiona
 BuildKit CA secret (no CA or proxy credentials are baked into the image):
 
 ```sh
-docker build --secret id=proxy_ca,src=/path/to/trusted-ca-bundle.pem -t datn-server-consumer .
+docker build --secret id=proxy_ca,src=/path/to/trusted-ca-bundle.pem -t datn-server:local .
 docker compose up -d --no-build --wait
+# Or the complete isolated verification:
+work/venv/bin/python -m scripts.verify --build-ca /path/to/trusted-ca-bundle.pem
 ```
