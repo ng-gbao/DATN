@@ -1,8 +1,10 @@
 """Durable inbox and deterministic Influx writes bridge the two storage commits."""
 
 import base64
+import shutil
 import sqlite3
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, ProxyHandler
 
@@ -54,6 +56,7 @@ def line_protocol(obj):
 
 class Inbox:
     def __init__(self, path):
+        self.path = Path(path)
         self.db = sqlite3.connect(path, timeout=10)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
@@ -63,13 +66,38 @@ class Inbox:
         self.db.execute("CREATE INDEX IF NOT EXISTS pending ON inbox(delivered)")
         self.db.commit()
 
-    def accept(self, obj):
+    def accept(self, obj, *, max_pending=10000, min_free_bytes=0):
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            key = (obj["device_id"], obj["message_id"].lower())
+            if self.db.execute(
+                "SELECT 1 FROM inbox WHERE device=? AND message=?", key
+            ).fetchone():
+                return False
+            if (
+                self.db.execute(
+                    "SELECT count(*) FROM inbox WHERE delivered=0"
+                ).fetchone()[0]
+                >= max_pending
+            ):
+                raise OSError("durable inbox pending capacity reached")
+            if shutil.disk_usage(self.path.parent).free < min_free_bytes:
+                raise OSError("durable inbox disk reserve reached")
             cursor = self.db.execute(
                 "INSERT OR IGNORE INTO inbox(device,message,line) VALUES (?,?,?)",
                 (obj["device_id"], obj["message_id"].lower(), line_protocol(obj)),
             )
         return cursor.rowcount == 1
+
+    def counts(self):
+        counts = dict(
+            self.db.execute("SELECT delivered,count(*) FROM inbox GROUP BY delivered")
+        )
+        return {
+            "pending": counts.get(0, 0),
+            "delivered": counts.get(1, 0),
+            "quarantined": counts.get(-1, 0),
+        }
 
     def pending(self):
         return self.db.execute(

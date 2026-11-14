@@ -1,4 +1,5 @@
 import logging
+import json
 import os
 import signal
 import threading
@@ -23,6 +24,7 @@ class Consumer:
         self.stop = threading.Event()
         self.subscription = None
         self.storage_failed = threading.Event()
+        self.rejected = 0
         self.mqtt = client(
             os.environ["MQTT_CLIENT_ID"],
             os.environ["MQTT_USERNAME"],
@@ -67,13 +69,18 @@ class Consumer:
                 raise InvalidMessage("invalid MQTT delivery flags or topic")
             obj = validate(message.payload)
         except InvalidMessage as exc:
+            self.rejected += 1
             LOG.warning("REJECTED: %s", exc)
             connection.ack(message.mid, message.qos)
             return
         inbox = None
         try:
             inbox = Inbox(self.path)
-            inserted = inbox.accept(obj)
+            inserted = inbox.accept(
+                obj,
+                max_pending=int(os.environ.get("MAX_PENDING_MESSAGES", "10000")),
+                min_free_bytes=int(os.environ.get("MIN_FREE_BYTES", "67108864")),
+            )
         except Exception:
             # Never ACK data that was not durably accepted. Exit for restart and
             # broker redelivery rather than silently losing a failed callback.
@@ -108,12 +115,30 @@ class Consumer:
         self.mqtt.loop_start()
         retry_at = 0.0
         backoff = 1
+        last_status = 0.0
+        last_write = None
+        retries = 0
+        status_interval = max(1, int(os.environ.get("STATUS_INTERVAL", "10")))
         try:
             while not self.stop.is_set():
                 if self.ready.is_set():
                     self.health.touch()
                 else:
                     self.health.unlink(missing_ok=True)
+                if time.monotonic() - last_status >= status_interval:
+                    status = {
+                        "observed_at": time.time(),
+                        "mqtt_ready": self.ready.is_set(),
+                        **inbox.counts(),
+                        "rejected_since_start": self.rejected,
+                        "write_retries_since_start": retries,
+                        "last_write_since_start": last_write,
+                    }
+                    temporary = self.health.with_name("status.tmp")
+                    temporary.write_text(json.dumps(status) + "\n")
+                    temporary.replace(self.health.with_name("status.json"))
+                    LOG.info("STATUS %s", json.dumps(status, sort_keys=True))
+                    last_status = time.monotonic()
                 row = inbox.pending()
                 if row and time.monotonic() >= retry_at:
                     device, message, line = row
@@ -129,6 +154,7 @@ class Consumer:
                                 message,
                             )
                             continue
+                        retries += 1
                         LOG.warning(
                             "database HTTP status=%s; durable retry in %ss",
                             exc.code,
@@ -137,6 +163,7 @@ class Consumer:
                         retry_at = time.monotonic() + backoff
                         backoff = min(backoff * 2, 16)
                     except Exception as exc:
+                        retries += 1
                         # Log class/status only: HTTP exceptions can contain secrets.
                         LOG.warning(
                             "database write failed (%s); durable retry in %ss",
@@ -147,6 +174,7 @@ class Consumer:
                         backoff = min(backoff * 2, 16)
                     else:
                         inbox.delivered(device, message)
+                        last_write = time.time()
                         LOG.info("STORED device=%s message=%s", device, message)
                         backoff = 1
                         retry_at = 0

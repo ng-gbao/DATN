@@ -49,24 +49,13 @@ jobs:
             exit 1
           fi
 
-      - name: Generate ephemeral development credentials
-        run: python scripts/provision.py
+      - name: Fresh stack, full live suite, backup/restore and bounded load
+        run: python -m scripts.verify
 
-      - name: Validate Compose configuration
-        run: docker compose config --quiet
-
-      - name: Start real Mosquitto, InfluxDB and consumer
-        run: docker compose up -d --build --wait --wait-timeout 180
-
-      - name: Run live integration tests
-        env:
-          RUN_INTEGRATION: '1'
-        run: python -m pytest -q -m integration
-
-      - name: Show service state on failure
-        if: failure()
-        run: docker compose ps || true
-
-      - name: Tear down disposable test stack
-        if: always()
-        run: docker compose down -v --remove-orphans || true
+      - name: Upload measured synthetic load evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-load-result
+          path: work/load-result.json
+          if-no-files-found: error

@@ -1,8 +1,22 @@
+x-server: &server
+  image: ${SERVER_IMAGE:-datn-server:local}
+  build: .
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0.22
     entrypoint: [sh, /mosquitto/config/start.sh]
     restart: unless-stopped
+    logging: *logging
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
     ports:
       - "${MQTT_BIND_ADDRESS:-127.0.0.1}:${MQTT_PORT:-8883}:8883"
     volumes:
@@ -26,6 +40,10 @@ services:
   influxdb:
     image: influxdb:2.7.12
     restart: unless-stopped
+    logging: *logging
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 256
     environment:
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USERNAME:-admin}
@@ -34,6 +52,7 @@ services:
       DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-thesis}
       DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-telemetry}
       DOCKER_INFLUXDB_INIT_RETENTION: ${INFLUX_RETENTION:-0}
+      INFLUXD_REPORTING_DISABLED: "true"
     volumes:
       - influx-data:/var/lib/influxdb2
       - influx-config:/etc/influxdb2
@@ -46,9 +65,33 @@ services:
       timeout: 5s
       retries: 10
     # No host port: administration is accessible only through Docker by default.
+  influx-setup:
+    <<: *server
+    command: [python, -m, scripts.configure_influx]
+    restart: on-failure:3
+    logging: *logging
+    mem_limit: 128m
+    pids_limit: 32
+    environment:
+      INFLUX_URL: http://influxdb:8086
+      INFLUX_ORG: ${INFLUX_ORG:-thesis}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:-telemetry}
+      INFLUX_TOKEN_FILE: /run/secrets/influx_token
+    secrets:
+      - influx_token
+    volumes:
+      - consumer-token:/tokens/consumer
+      - grafana-token:/tokens/grafana
+    depends_on:
+      influxdb:
+        condition: service_healthy
   consumer:
-    build: .
+    <<: *server
     restart: unless-stopped
+    logging: *logging
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 64
     init: true
     environment:
       MQTT_HOST: ${MQTT_HOST:-mosquitto}
@@ -60,20 +103,25 @@ services:
       INFLUX_URL: http://influxdb:8086
       INFLUX_ORG: ${INFLUX_ORG:-thesis}
       INFLUX_BUCKET: ${INFLUX_BUCKET:-telemetry}
-      INFLUX_TOKEN_FILE: /run/secrets/influx_token
+      INFLUX_TOKEN_FILE: /tokens/consumer/token
       STATE_PATH: /state/inbox.sqlite3
       READY_PATH: /state/ready
+      MAX_PENDING_MESSAGES: ${MAX_PENDING_MESSAGES:-10000}
+      MIN_FREE_BYTES: ${MIN_FREE_BYTES:-67108864}
+      STATUS_INTERVAL: ${STATUS_INTERVAL:-10}
     volumes:
       - consumer-state:/state
+      - consumer-token:/tokens/consumer:ro
     secrets:
       - ca.crt
       - consumer_password
-      - influx_token
     depends_on:
       mosquitto:
         condition: service_healthy
       influxdb:
         condition: service_healthy
+      influx-setup:
+        condition: service_completed_successfully
     healthcheck:
       test: [CMD, python, -m, server.health]
       interval: 10s
@@ -81,12 +129,56 @@ services:
       retries: 3
       start_period: 15s
     stop_grace_period: 20s
+  grafana:
+    image: grafana/grafana:11.6.12
+    entrypoint: [sh, /etc/grafana/start.sh]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    ports:
+      - "${GRAFANA_BIND_ADDRESS:-127.0.0.1}:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USERNAME:-admin}
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      NO_PROXY: localhost,127.0.0.1,influxdb,mosquitto,grafana
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/iot.json
+      INFLUX_ORG: ${INFLUX_ORG:-thesis}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:-telemetry}
+    secrets:
+      - grafana_password
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - grafana-token:/tokens/grafana:ro
+      - ./grafana/start.sh:/etc/grafana/start.sh:ro
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+    depends_on:
+      influx-setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD-SHELL, 'wget -Y off -q -O /dev/null http://127.0.0.1:3000/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
 
 volumes:
   mosquitto-data:
   influx-data:
   influx-config:
   consumer-state:
+  consumer-token:
+  grafana-token:
+  grafana-data:
 
 secrets:
   mqtt_passwords:
@@ -103,3 +195,5 @@ secrets:
     file: ${SECRETS_DIR:-./secrets}/influx_password
   influx_token:
     file: ${SECRETS_DIR:-./secrets}/influx_token
+  grafana_password:
+    file: ${SECRETS_DIR:-./secrets}/grafana_password
