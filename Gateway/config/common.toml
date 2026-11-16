@@ -1,0 +1,71 @@
+# Common runtime defaults; vm.toml / pi.toml provide environment overrides.
+# No passwords, tokens or private keys in this file.
+
+[gateway]
+id = "gw_01"
+
+[local_mqtt]
+host = "127.0.0.1"
+port = 1883
+topic = "node/+/data"
+qos = 1
+username_env = "GW_LOCAL_MQTT_USERNAME"
+password_env = "GW_LOCAL_MQTT_PASSWORD"
+
+[server_mqtt]
+host = "127.0.0.1"
+port = 8883
+topic = "gateway/forward"
+qos = 1
+tls_enabled = true
+ca_cert_path = ".local/runtime/mock-ca.crt"
+username_env = "GW_SERVER_MQTT_USERNAME"
+password_env = "GW_SERVER_MQTT_PASSWORD"
+connect_timeout_seconds = 10
+publish_ack_timeout_seconds = 10
+
+[validation]
+max_payload_bytes = 2048
+schema_path = "config/node_data.schema.json"
+
+[ingress]
+max_queue_bytes = 1048576
+max_queue_messages = 1000
+
+[rate_limit]
+tokens_per_second = 5.0
+burst_capacity = 10
+
+[replay]
+max_past_seconds = 120
+max_future_seconds = 30
+cache_ttl_seconds = 600
+sqlite_path = ".local/state/replay.sqlite3"
+
+[logging]
+log_path = ".local/logs/gateway.jsonl"
+level = "INFO"
+max_bytes = 4194304
+backup_count = 7
+
+[storage]
+budget_bytes = 268435456
+database_max_bytes = 67108864
+
+[devices.node_01]
+allowed_fields = ["temperature_c", "humidity_pct", "pressure_hpa"]
+
+[devices.node_02]
+allowed_fields = ["aqi", "tvoc_ppb", "eco2_ppm"]
+
+# Durable acceptance uses the SAME SQLite file as replay protection.
+[outbox]
+max_pending_messages = 10000
+max_pending_bytes = 8388608
+wal_max_bytes = 4194304
+min_free_bytes = 16777216
+retry_initial_seconds = 1.0
+retry_max_seconds = 16.0
+batch_size = 10
+max_per_second = 10.0
+poll_interval_seconds = 0.1

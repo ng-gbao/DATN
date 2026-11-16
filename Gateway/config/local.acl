@@ -1,0 +1,6 @@
+user node_01
+topic write node/node_01/data
+user node_02
+topic write node/node_02/data
+user gateway_local
+topic read node/+/data

@@ -1,0 +1,29 @@
+[Unit]
+Description=IoT Gateway Processing
+Wants=network-online.target
+After=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+User=simugw
+Group=simugw
+WorkingDirectory=/opt/simugw
+EnvironmentFile=/etc/simugw/gateway.env
+Environment=PYTHONPATH=/opt/simugw/src
+ExecStart=/opt/simugw/.venv/bin/python -m gateway --config config/pi.toml
+Restart=on-failure
+RestartSec=3
+StateDirectory=simugw
+LogsDirectory=simugw
+UMask=0077
+MemoryHigh=96M
+MemoryMax=128M
+MemorySwapMax=0
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/simugw /var/log/simugw
+
+[Install]
+WantedBy=multi-user.target

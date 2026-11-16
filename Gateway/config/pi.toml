@@ -1,0 +1,7 @@
+[server_mqtt]
+host = "mqtt.example.invalid"
+ca_cert_path = "/etc/simugw/server-ca.crt"
+[replay]
+sqlite_path = "/var/lib/simugw/replay.sqlite3"
+[logging]
+log_path = "/var/log/simugw/gateway.jsonl"

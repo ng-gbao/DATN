@@ -1,0 +1,13 @@
+# Milestone 02: retain vm.toml/common.toml and the mock broker on port 8883.
+# CA and credentials are installed locally; no secrets belong in this profile.
+[server_mqtt]
+host = "127.0.0.1"
+port = 8884
+tls_enabled = true
+tls_trust = "ca_file"
+ca_cert_path = ".local/runtime/datn-server-ca.crt"
+username_env = "DATN_MQTT_USERNAME"
+password_env = "DATN_MQTT_PASSWORD"
+
+[logging]
+log_path = ".local/logs/integration-gateway.jsonl"

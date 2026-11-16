@@ -1,0 +1,9 @@
+[project]
+name = "simugw"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["paho-mqtt>=2,<3", "jsonschema"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+cache_dir = ".local/cache/pytest"

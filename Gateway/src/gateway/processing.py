@@ -1,0 +1,215 @@
+"""Single-owner validation and durable acceptance; delivery is retryable."""
+import json
+import re
+import sqlite3
+import time
+import uuid
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+from .eventlog import EventLog
+from .outbox import Outbox, OutboxFull
+
+def timestamp_checker():
+    checker = FormatChecker()
+    @checker.checks("date-time", raises=(ValueError, OverflowError))
+    def strict_utc(value):
+        if not isinstance(value, str):
+            return True  # Schema type handles non-strings.
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z", value):
+            return False
+        datetime.fromisoformat(value[:-1] + "+00:00")
+        return True
+    return checker
+
+def utc():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+class Bucket:
+    def __init__(self, rate, burst, clock=time.monotonic):
+        self.rate, self.burst, self.clock = rate, burst, clock
+        self.tokens, self.last = float(burst), clock()
+
+    def take(self):
+        now = self.clock()
+        self.tokens = min(self.burst, self.tokens + max(0, now - self.last) * self.rate)
+        self.last = now
+        if self.tokens < 1:
+            return False
+        self.tokens -= 1
+        return True
+
+class Processor:
+    def __init__(self, config, forward, clock=time.monotonic, wall=time.time, *, auto_forward=True):
+        self.c, self.forward, self.clock, self.wall = config, forward, clock, wall
+        self.buckets = {d: Bucket(config["rate_limit"]["tokens_per_second"],
+                                 config["rate_limit"]["burst_capacity"], clock) for d in config["devices"]}
+        self.outbox = self.replay = Outbox(config["replay"]["sqlite_path"], config["replay"]["cache_ttl_seconds"],
+                                           config["outbox"], config["storage"]["database_max_bytes"])
+        self.auto_forward = auto_forward
+        self.retry_at = self.next_send = 0.0
+        self.was_connected = False
+        self.validator = Draft202012Validator(json.loads(Path(config["validation"]["schema_path"]).read_text()), format_checker=timestamp_checker())
+        self.counts = Counter(received=0, accepted=0, forwarded_confirmed=0, forward_failed=0, retry_attempts=0, delivery_attempts=0,
+                              recovered_pending=self.outbox.pending)
+        self.rejected = Counter()
+        self.latencies = []
+        self.log = EventLog(config["logging"], clock)
+
+    def summary(self):
+        n = self.counts["received"]
+        owed = self.counts["accepted"] + self.counts["recovered_pending"]
+        return {**self.counts, "outbox": self.outbox.summary(), "rejected_by_reason": dict(self.rejected),
+                "reject_ratio": sum(self.rejected.values()) / n if n else 0,
+                "forward_ratio": self.counts["forwarded_confirmed"] / owed if owed else 0}
+
+    def reject_ingress(self, reason, count):
+        self.counts["received"] += count
+        self.rejected[reason] += count
+        self.log.event(dict(timestamp=utc(), device_id=None, message_id=None,
+                                       outcome="rejected", reason_code=reason, count=count,
+                                       latency_ms=0))
+
+    def process(self, topic, payload):
+        start = self.clock()
+        self.counts["received"] += 1
+        device = mid = None
+        def result(reason, outcome="rejected"):
+            latency = (self.clock() - start) * 1000
+            self.latencies.append(latency)
+            # Bound in-memory diagnostics; full durations remain in JSONL.
+            if len(self.latencies) > 10000:
+                del self.latencies[:5000]
+            if outcome == "rejected":
+                self.rejected[reason] += 1
+            self.log.event(dict(timestamp=utc(), device_id=device[:128] if device else None, message_id=mid,
+                                outcome=outcome, reason_code=reason, latency_ms=latency))
+            return reason
+
+        match = re.fullmatch(r"node/([^/]+)/data", topic)
+        if not match:
+            return result("INVALID_TOPIC")
+        device = match[1]
+        if device not in self.buckets:
+            return result("UNKNOWN_DEVICE")
+        if not self.buckets[device].take():
+            return result("RATE_LIMIT_EXCEEDED")
+        if len(payload) > self.c["validation"]["max_payload_bytes"]:
+            return result("PAYLOAD_TOO_LARGE")
+        try:
+            def pairs(items):
+                out = {}
+                for k, v in items:
+                    if k in out:
+                        raise ValueError("duplicate key")
+                    out[k] = v
+                return out
+            def constant(value):
+                raise ValueError("nonfinite")
+            data = json.loads(payload, parse_constant=constant, object_pairs_hook=pairs)
+        except (ValueError, UnicodeError, RecursionError):
+            return result("INVALID_JSON")
+        if not self.validator.is_valid(data):
+            return result("SCHEMA_INVALID")
+        try:
+            uid = uuid.UUID(data["message_id"])
+            if uid.version != 4 or uid.variant != uuid.RFC_4122 or not data["timestamp"].endswith("Z"):
+                return result("SCHEMA_INVALID")
+            mid = data["message_id"].lower()
+            stamp = datetime.fromisoformat(data["timestamp"].replace("Z", "+00:00")).timestamp()
+        except (ValueError, OverflowError):
+            return result("SCHEMA_INVALID")
+        if data["device_id"] != device:
+            return result("DEVICE_ID_MISMATCH")
+        if set(data["measurements"]) - set(self.c["devices"][device]["allowed_fields"]):
+            return result("SENSOR_FIELDS_NOT_ALLOWED")
+        now = self.wall()
+        if not -self.c["replay"]["max_future_seconds"] <= now - stamp <= self.c["replay"]["max_past_seconds"]:
+            return result("TIMESTAMP_OUT_OF_WINDOW")
+        forwarded = dict(data, gateway_id=self.c["gateway"]["id"], processed_at=utc())
+        try:
+            accepted = self.outbox.accept(device, mid, now, self.c["server_mqtt"]["topic"], forwarded)
+        except OutboxFull:
+            return result("OUTBOX_FULL")
+        except sqlite3.OperationalError as error:
+            if error.sqlite_errorcode == sqlite3.SQLITE_FULL:
+                return result("OUTBOX_FULL")
+            raise
+        if not accepted:
+            return result("REPLAY_DETECTED")
+        self.counts["accepted"] += 1
+        result("ACCEPTED", "accepted")
+        if self.auto_forward:
+            return self.drain(limit=1, paced=False) or "ACCEPTED"
+        return "ACCEPTED"
+
+    def wait_timeout(self, maximum):
+        """Sleep until ingress, the next paced send, or a bounded health check."""
+        if not self.outbox.pending or not getattr(self.forward, "ready", lambda: True)():
+            return maximum
+        return min(maximum, max(0.0, max(self.retry_at, self.next_send) - self.clock()))
+
+    def drain(self, limit=None, *, paced=True):
+        """One bounded FIFO slice. A timeout retains the head and its exact bytes.
+
+        Runtime uses paced delivery; synchronous callers retain their old API.
+        Paho's retained MQTTMessageInfo is reused while an outcome is uncertain.
+        """
+        connected = getattr(self.forward, "ready", lambda: True)()
+        if connected and not self.was_connected:
+            self.retry_at = 0.0  # Reconnect retries immediately, without a Node.
+        self.was_connected = connected
+        if not connected or self.clock() < self.retry_at:
+            return None
+        reason = None
+        for _ in range(limit or self.c["outbox"]["batch_size"]):
+            if paced and self.clock() < self.next_send:
+                break
+            if not self.outbox.pending:
+                break
+            row = self.outbox.head()
+            if row is None:
+                break
+            self.counts["delivery_attempts"] += 1
+            if row[5]:
+                self.counts["retry_attempts"] += 1
+            start = self.clock()
+            try:
+                if hasattr(self.forward, "publish_stored"):
+                    reason = self.forward.publish_stored(row[2], row[3])
+                else:
+                    reason = self.forward(json.loads(row[3]))
+            except TimeoutError:
+                reason = "FORWARD_TIMEOUT"
+            except (OSError, RuntimeError, ValueError):
+                reason = "FORWARD_FAILED"
+            delay = min(self.c["outbox"]["retry_initial_seconds"] * 2 ** min(row[5], 20),
+                        self.c["outbox"]["retry_max_seconds"])
+            self.next_send = self.clock() + 1 / self.c["outbox"]["max_per_second"]
+            try:
+                if reason == "FORWARDED_CONFIRMED":
+                    self.outbox.acknowledge(row, self.wall())
+                    self.counts["forwarded_confirmed"] += 1
+                    self.retry_at = 0.0
+                else:
+                    reason = reason if reason in ("FORWARD_TIMEOUT", "FORWARD_FAILED") else "FORWARD_FAILED"
+                    self.outbox.failed(row, self.wall() + delay)
+                    self.counts["forward_failed"] += 1
+                    self.retry_at = self.clock() + delay
+            except OutboxFull:
+                # Even a received PUBACK is uncertain locally until cleanup commits.
+                # Keep the row; permit another idempotent publish after capacity returns.
+                reason = "OUTBOX_STORAGE_PRESSURE"
+                self.retry_at = self.clock() + self.c["outbox"]["retry_max_seconds"]
+            self.log.event(dict(timestamp=utc(), device_id=row[0], message_id=row[1],
+                                outcome="forwarded" if reason == "FORWARDED_CONFIRMED" else "forward_failed",
+                                reason_code=reason, latency_ms=(self.clock()-start)*1000))
+            if reason != "FORWARDED_CONFIRMED":
+                break
+        return reason
+
+    def close(self):
+        self.replay.close()
+        self.log.close()
