@@ -13,8 +13,8 @@ including the Compose plugin. Use a user authorized to access Docker; Docker
 group membership grants root-equivalent host access. Then:
 
 ```sh
-git clone https://github.com/ng-gbao/DATN-Server.git
-cd DATN-Server
+git clone https://github.com/ng-gbao/DATN-Server.git DATN
+cd DATN/Server
 python3 scripts/provision.py --broker-dns mqtt.thesis.example
 docker compose config --quiet
 docker compose up -d --build --wait --wait-timeout 180
@@ -75,6 +75,19 @@ using the host's normal firewall tooling. For Docker's nftables backend use its
 documented forwarding rules instead. These examples have not been applied to a
 real VM. Test reachability from the actual Pi and refusal from another host;
 never resolve a certificate mismatch by disabling verification.
+
+## Stable project and workspace moves
+
+`compose.yaml` fixes the project name to `datn-server`; run Compose from `Server/`.
+For this VMware installation the directory is `/home/shazy/DATN/Server`. Relative
+bind mounts and secret paths resolve there. `-p` or `COMPOSE_PROJECT_NAME` may
+override the name only for deliberately isolated test/restore projects. Verify
+`docker compose config --format json` before an upgrade. Never use project
+`server` for the existing deployment. Preserve all named volumes and `.env`/secrets.
+After moving a checkout, running containers retain their previous bind sources;
+back up first, inspect mounts, then recreate affected containers using the same
+project and volumes. `docker compose restart` does not change mount sources.
+See [the migration report](../../docs/MONOREPO_MIGRATION.md) for this host.
 
 ## Secrets and upgrades
 

@@ -1,3 +1,5 @@
+name: datn-server
+
 x-server: &server
   image: ${SERVER_IMAGE:-datn-server:local}
   build: .

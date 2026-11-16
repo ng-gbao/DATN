@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/node_data.schema.json",
+  "title": "IoT Node Telemetry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "message_id", "timestamp", "measurements"],
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "pattern": "^node_[0-9]{2}$"
+    },
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "measurements": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "temperature_c": {"type": "number", "minimum": -40, "maximum": 85},
+        "humidity_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "pressure_hpa": {"type": "number", "minimum": 300, "maximum": 1100},
+        "aqi": {"type": "integer", "minimum": 1, "maximum": 5},
+        "tvoc_ppb": {"type": "integer", "minimum": 0, "maximum": 65000},
+        "eco2_ppm": {"type": "integer", "minimum": 400, "maximum": 65000}
+      }
+    }
+  }
+}

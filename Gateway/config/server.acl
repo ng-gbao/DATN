@@ -1,0 +1,4 @@
+user gateway_server
+topic write gateway/forward
+user receiver
+topic read gateway/forward
