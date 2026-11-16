@@ -1,5 +1,7 @@
 # Milestone 03.6 — Repository cleanup and CI hardening
 
+Executed 2026-11-17 Asia/Jakarta (2026-11-16 UTC).
+
 ## Executive summary and baseline
 
 This maintenance branch addresses all six findings in the independent audit.
@@ -13,7 +15,8 @@ storage architecture are unchanged. Physical Pi deployment is not performed.
 - `docs/GITHUB_REPOSITORY_AUDIT.md` is preserved byte-for-byte and remains
   untracked; it is intentionally excluded from staging and this PR.
 - Protected source, audit and Gateway SQLite backups plus runtime inventories are
-  under the private external evidence directory recorded below.
+  under the private external evidence directory:
+`/home/shazy/.local/state/datn-hardening/20261116T184355Z`.
 
 ## Audit findings and implementation
 
@@ -172,8 +175,9 @@ python3 tools/security.py --staged
 | Installed systemd checks | NOT RUN, intentionally operational/opt-in |
 | Physical Pi/ESP32/SD tests | NOT RUN, Milestone 04 |
 
-GitHub execution and final staged/index checks are recorded in the publication
-section after completion; pending checks are not counted as PASS.
+The reviewed 34-file index passed Gitleaks staged-content scanning and
+`git diff --cached --check` before the implementation commit. Final internal
+link count is **91, with 0 broken**. GitHub execution is recorded below.
 
 ## Live data/environment preservation
 
@@ -188,10 +192,15 @@ all original volumes, credentials, Influx telemetry and Grafana remain in place.
 Container mount comparison is normalized by source/destination because Docker
 may return the same mounts in a different list order.
 
-Final health, identity/hash comparisons and database integrity checks are recorded
-with the final publication evidence. No `docker compose down -v`, database reset,
-volume recreation, live credential generation or physical network change is part
-of this milestone.
+Post-test comparisons confirmed the same installed service PIDs/start times,
+container IDs/start times, normalized mount definitions, and all runtime/config/
+credential hashes. Gateway SQLite integrity was `ok`, pending **0**. The audit
+remains byte-identical and untracked. All three user services are active; the four
+long-running Server containers are healthy and influx-setup remains exited 0.
+No reset, volume recreation, live credential generation, physical network change
+or `docker compose down -v` was invoked against the VMware deployment. The
+existing GitHub-hosted Server verifier retains cleanup of its own disposable
+synthetic projects; no VMware volume is accessible to those runners.
 
 ## Modified files
 
@@ -211,9 +220,31 @@ of this milestone.
 
 ## Publication and CI results
 
-Local implementation is verified. Commit/PR publication and GitHub Actions are
-pending at this initial report revision. Final run IDs, job conclusions and PR
-URL will be added from actual execution evidence, without merging the PR.
+[PR #6](https://github.com/ng-gbao/DATN/pull/6) is open against main, unmerged.
+Implementation commit: `513c3750ba9b02f8da54d653882c585b647b9dc9`.
+The final branch reference is `refs/heads/fix/repository-hardening`; a follow-up
+records these verified results and small documentation clarifications. No force
+push, history rewrite, repository setting change or merge was performed.
+
+The local Git OAuth credential lacks the workflow-update scope. GitHub accepted
+the uploaded objects but rejected the initial ref publication; the separately
+authorized connected GitHub integration published the branch at the exact same
+commit. No token scope was changed or permission bypassed. Subsequent normal
+fast-forward documentation pushes use the existing Git credential.
+
+| Workflow | Actual run/job | Result at implementation commit |
+| --- | --- | --- |
+| [Gateway CI](https://github.com/ng-gbao/DATN/actions/runs/43934999661) | 43934999661 / 133537164578 | **SUCCESS**, 123 passed / 2 systemd cases deselected, 77.40 s; report upload succeeded |
+| [Server CI](https://github.com/ng-gbao/DATN/actions/runs/43934999510) | 43934999510 / 133537164851 | **SUCCESS**, Ruff, 52 unit passed, full 66 passed in 55.88 s, backup/restore, 200 unique actual Influx points, artifact upload |
+| [Repository Security](https://github.com/ng-gbao/DATN/actions/runs/43935000001) | 43935000001 / 133537166066 | **SUCCESS**, all-reachable-history content scan, 124 tracked paths, synthetic detection, 3 checker regressions, 89 internal links clean |
+
+All three runs target implementation SHA 513c375; logs were downloaded and test
+counts inspected, rather than inferred from workflow presence. The documentation-only
+follow-up triggers the same jobs again; current tip results are available in the
+PR checks and are verified before declaring this task complete. Evidence includes
+run/job JSON, complete CI logs, local JUnit/stress files, staged diff, original
+source/audit backups and runtime baseline inventories in the private directory.
+The original audit file was never added or included in a commit.
 
 ## Remaining limitations and Pi recommendation
 

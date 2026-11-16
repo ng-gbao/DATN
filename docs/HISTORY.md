@@ -14,7 +14,9 @@ The following retained evidence describes its execution-time environment:
 - Gateway [audit](../Gateway/docs/AUDIT.md), [refactor](../Gateway/docs/REFACTOR.md),
   [reboot](../Gateway/docs/REBOOT_TEST.md), [durable outbox](../Gateway/docs/DURABLE_OUTBOX_REPORT.md),
   and [audit fixes](../Gateway/docs/AUDIT_FIX.md) retain historical measurements,
-  paths and commands. They are not current installation recipes.
+  paths and commands. The original [implementation report](../Gateway/docs/IMPLEMENTATION_REPORT.md)
+  and [implementation notes](../Gateway/docs/IMPLEMENTATION.md) describe the
+  original baseline too. These are not current installation recipes.
 - `docs/GITHUB_REPOSITORY_AUDIT.md` is separately preserved local, untracked audit
   evidence. It is intentionally not added by Milestone 03.6.
 

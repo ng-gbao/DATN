@@ -87,7 +87,9 @@ This is a Milestone 04 deployment plan, **not hardware verification**.
   constrain Docker-published traffic. Do not expose InfluxDB or Grafana publicly.
 - On Pi, set `Gateway/config/pi.toml` `server_mqtt.host` to that DNS/IP and `port`
   to the **host-published** port. Install only the trusted public CA at
-  `/etc/simugw/server-ca.crt`. Keep `tls_enabled=true`, chain validation and
+  `/etc/simugw/server-ca.crt`, readable by the simugw service account (for
+  example root:simugw 0640 with a traversable root:simugw 0750 directory; the
+  public certificate may also be 0644). Keep `tls_enabled=true`, chain validation and
   hostname/IP verification enabled; no insecure fallback.
 - Securely fill [gateway.env.example](../Gateway/config/gateway.env.example)
   into `/etc/simugw/gateway.env` (root-owned 0600). Use the Server's publish-only
