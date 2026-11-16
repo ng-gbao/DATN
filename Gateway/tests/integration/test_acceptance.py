@@ -28,7 +28,7 @@ def test_valid(harness,device):
 @pytest.mark.parametrize("user,password",[(None,None),("node_01","wrong"),("unknown","wrong")],ids=["AT03","AT04","AT08"])
 def test_auth(harness,user,password):
     h=harness
-    c=Connection("127.0.0.1",1883,user,password)
+    c=Connection("127.0.0.1",h.config["local_mqtt"]["port"],user,password)
     try:
         assert not c.start(.6)
         assert c.reason is not None and c.reason.is_failure
@@ -43,7 +43,7 @@ def test_AT05_publish_acl(harness):
     time.sleep(.3)
     assert not h.events()
     assert not h.received
-    logs=subprocess.check_output(["journalctl","--user","-u","simugw-local","--since","2 minutes ago","--no-pager"],text=True)
+    logs=h.brokers.logs("local")
     assert "Denied PUBLISH" in logs
 
 def test_AT06_subscribe_acl(harness):
@@ -98,19 +98,20 @@ def test_AT17_AT18_burst(harness):
     wait_for(lambda:h.summary().get("outbox",{}).get("pending")==0)
     wait_for(lambda:any(m["device_id"]=="node_02" for m in h.received))
 
-def test_AT19_AT20_tls():
-    c=Connection("127.0.0.1",8883,ca=".local/runtime/wrong-ca.crt")
+def test_AT19_AT20_tls(config,brokers):
+    port=config["server_mqtt"]["port"]
+    c=Connection("127.0.0.1",port,ca=".local/runtime/wrong-ca.crt")
     try:
         assert not c.start(.5)
         assert not c.ready.is_set()
     finally: c.close()
     good=ssl.create_default_context(cafile=".local/runtime/mock-ca.crt")
-    with socket.create_connection(("127.0.0.1",8883)) as s:
+    with socket.create_connection(("127.0.0.1",port)) as s:
         with good.wrap_socket(s,server_hostname="localhost") as tls:
             assert tls.version() in ("TLSv1.2","TLSv1.3")
     for ca,host in [(".local/runtime/wrong-ca.crt","localhost"),(".local/runtime/mock-ca.crt","wrong.invalid")]:
         ctx=ssl.create_default_context(cafile=ca)
-        with socket.create_connection(("127.0.0.1",8883)) as s:
+        with socket.create_connection(("127.0.0.1",port)) as s:
             with pytest.raises(ssl.SSLCertVerificationError):
                 ctx.wrap_socket(s,server_hostname=host)
 
@@ -132,8 +133,8 @@ def test_AT21_outage_recovery(harness):
     from scripts.outbox_test_support import Relay
     h=harness
     h.stop()
-    relay=Relay(target_port=8883)
-    h.file.write_text(h.file.read_text().replace('[server_mqtt]',f'[server_mqtt]\nport={relay.port}'))
+    relay=Relay(target_port=h.config["server_mqtt"]["port"])
+    h.file.write_text(h.file.read_text().replace('port='+str(h.config['server_mqtt']['port']), 'port='+str(relay.port)))
     try:
         h.start()
         wait_for(lambda:h.summary().get('health',{}).get('status')=='ready')
@@ -174,6 +175,7 @@ def test_AT23_seed(harness):
     assert sum(summary["rejected_by_reason"].values())==7
     Path(".local/reports/seed-run.json").write_text(json.dumps(dict(seed=42,records=records,counters=summary),indent=2))
 
+@pytest.mark.systemd
 def test_AT22_systemd():
     # Integration processors have separate paths; this test uses the installed VM service.
     try:

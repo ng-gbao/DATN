@@ -1,0 +1,31 @@
+name: Repository Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Tracked paths and content secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Scan complete reachable history and exercise synthetic detection
+        run: python tools/security.py --self-test
+      - name: Regress repository policy and relative link handling
+        run: python -m unittest discover -s tools -p 'test_*.py'
+      - name: Validate internal Markdown links
+        run: python tools/check_links.py

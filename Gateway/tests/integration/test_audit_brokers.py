@@ -3,6 +3,7 @@ import json
 import socket
 import subprocess
 import time
+import sys
 from pathlib import Path
 import pytest
 from gateway.mqtt import Forwarder
@@ -10,7 +11,7 @@ from scripts.node import payload
 from tests.conftest import wait_for
 
 @pytest.mark.parametrize('failure',['ca','hostname'])
-def test_F02_forwarder_rejects_untrusted(config,credentials,monkeypatch,failure):
+def test_F02_forwarder_rejects_untrusted(config,credentials,monkeypatch,failure,brokers):
     section=config['server_mqtt']
     monkeypatch.setenv(section['username_env'],'gateway_server')
     monkeypatch.setenv(section['password_env'],credentials['gateway_server'])
@@ -50,7 +51,7 @@ def test_F03_exact_payload_and_broker_caps(harness):
     time.sleep(.4)
     c.close()
     assert h.summary()['received']==2 and len(h.received)==1
-    logs=subprocess.check_output(['journalctl','--user','-u','simugw-local','--since','1 minute ago','--no-pager'],text=True)
+    logs=h.brokers.logs('local')
     assert 'oversize' in logs.lower()
     assert 'large' in logs.lower()
     assert h.summary()['ingress']['peak_queued_bytes']<=1048576
@@ -58,7 +59,7 @@ def test_F03_exact_payload_and_broker_caps(harness):
 def test_F06_unavailable_start_and_recovery(harness):
     h=harness
     h.stop()
-    subprocess.run(['systemctl','--user','stop','simugw-local'],check=True)
+    h.brokers.stop('local')
     offset=h.log.stat().st_size
     try:
         h.start()
@@ -66,14 +67,14 @@ def test_F06_unavailable_start_and_recovery(harness):
         assert not h.summary()['health']['local']['subscribed']
         assert '"outcome": "started"' not in h.log.read_text()[offset:]
         assert h.proc.poll() is None
-    finally:subprocess.run(['systemctl','--user','start','simugw-local'],check=True)
+    finally:h.brokers.start('local')
     wait_for(lambda:h.summary().get('health',{}).get('status')=='ready',25)
     h.send('node_02',payload('node_02'))
     wait_for(lambda:h.summary().get('forwarded_confirmed')==1)
     assert len(h.received)==1
-    subprocess.run(['systemctl','--user','stop','simugw-local'],check=True)
+    h.brokers.stop('local')
     try:wait_for(lambda:h.summary().get('health',{}).get('status')=='degraded')
-    finally:subprocess.run(['systemctl','--user','start','simugw-local'],check=True)
+    finally:h.brokers.start('local')
     wait_for(lambda:h.summary().get('health',{}).get('status')=='ready',25)
 
 def test_storage_budget_fails_explicitly(harness):
@@ -82,12 +83,13 @@ def test_storage_budget_fails_explicitly(harness):
     with h.file.open('a') as f:f.write('\n[storage]\nbudget_bytes=1024\n')
     # Existing SQLite is larger than this isolated test budget; no disk filling.
     h.handle=h.log.open('a')
-    h.proc=subprocess.Popen(['scripts/run.sh','--config',str(h.file)],stdout=h.handle,stderr=subprocess.STDOUT)
+    h.proc=subprocess.Popen([sys.executable,'-m','gateway','--config',str(h.file)],env=h.env,stdout=h.handle,stderr=subprocess.STDOUT)
     wait_for(lambda:h.proc.poll() is not None)
     assert h.proc.returncode!=0
     assert 'STORAGE_ERROR' in h.log.read_text()
     assert Path(h.config['replay']['sqlite_path']).exists()
 
+@pytest.mark.systemd
 def test_F06_systemd_current_invocation(credentials):
     # AT-22's historical-journal assertion is retained; add stronger evidence here.
     from gateway.mqtt import Connection

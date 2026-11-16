@@ -11,7 +11,7 @@ examples. No live credentials or device identifiers are included.
 | Publish topic | `gateway/forward` (`server_mqtt.topic`); one shared topic for all devices. No per-device Server topics. |
 | Protocol | MQTT 3.1.1 over TCP/TLS, Paho MQTT 2.x |
 | Publication | QoS **1**, `retain=false`, enforced by `Connection.publish()` |
-| VM endpoint | `127.0.0.1:8883`; a separate broker from local Node ingress on port 1883 |
+| VM endpoints | Standalone mock TLS: `127.0.0.1:8883`; co-hosted DATN profile: `127.0.0.1:8884`; Local Node ingress: 1883 |
 | Pi endpoint | `mqtt.example.invalid:8883` is an unusable placeholder to replace for deployment |
 | TLS | Mandatory; certificate chain and hostname/IP verification enabled. Default trust is the configured CA file; explicit `tls_trust="system"` uses system trust. No plaintext fallback. Generated mock broker configuration sets minimum TLS 1.2. |
 | Authentication/ACL | Anonymous access disabled; separate authenticated Gateway publish-only and receiver read-only roles for `gateway/forward`. Mock setup uses passwords, not client certificates. Obtain secrets separately. |
@@ -23,11 +23,11 @@ from the environment variables named by `server_mqtt.username_env` and
 `server_mqtt.password_env`. Consumers need their own read-authorized account.
 Client IDs must be unique; the provided connection helper generates UUID-based IDs.
 
-Sources: [MQTT implementation](../src/gateway/mqtt.py),
-[TLS/config loader](../src/gateway/config.py),
-[defaults](../config/common.toml), [VM overrides](../config/vm.toml),
-[Pi overrides](../config/pi.toml), [Server ACL](../config/server.acl),
-[broker provisioning](../scripts/provision.py).
+Sources: [MQTT implementation](../Gateway/src/gateway/mqtt.py),
+[TLS/config loader](../Gateway/src/gateway/config.py),
+[defaults](../Gateway/config/common.toml), [VM overrides](../Gateway/config/vm.toml),
+[Pi overrides](../Gateway/config/pi.toml), [Server ACL](../Gateway/config/server.acl),
+[broker provisioning](../Gateway/scripts/provision.py).
 
 ## Forwarded JSON
 
@@ -41,7 +41,7 @@ optional top-level fields or envelope. JSON member order is immaterial.
 | `device_id` | string | Source ID matching `^node_[0-9]{2}$`, also required to be in the configured device whitelist and match the Node ingress topic. |
 | `message_id` | string | Source UUIDv4 with RFC 4122 variant, in hyphenated UUID format. Original case is preserved in the forwarded payload. |
 | `timestamp` | string | Original device measurement time in UTC; preserved unchanged. |
-| `processed_at` | string | Gateway processing time in UTC, generated immediately before the forward attempt; always includes three fractional second digits. Not Server receipt or database commit time. |
+| `processed_at` | string | Gateway processing time in UTC, generated at durable acceptance and preserved on retries; always includes three fractional second digits. Not Server receipt or database commit time. |
 | `measurements` | object | Original nonempty set of permitted numeric measurements; no renaming, unit conversion or aggregation. |
 
 Source `timestamp` must be a valid calendar datetime in the form
@@ -66,16 +66,16 @@ means an integer-valued number (for example, `2.0` can validate); consumers must
 not assume Python `json.loads()` always returns `int` for these fields. Strings,
 booleans and `null` are not measurements. Unknown fields are rejected.
 
-The checked-in [Node schema](../config/node_data.schema.json) describes only the
+The checked-in [Node schema](../Gateway/config/node_data.schema.json) describes only the
 four source fields and disallows additional properties. It cannot be applied
 unchanged to the forwarded object, which adds two metadata fields. There is no
 separate checked-in forwarded-message schema. A consumer can check the six-field
 envelope and validate its four-field source projection against the Node schema,
 with the processor's supplemental rules.
 
-Sources: [processor, including timestamp checker and forward construction](../src/gateway/processing.py),
-[Node schema](../config/node_data.schema.json),
-[device field assignments](../config/common.toml).
+Sources: [processor, including timestamp checker and forward construction](../Gateway/src/gateway/processing.py),
+[Node schema](../Gateway/config/node_data.schema.json),
+[device field assignments](../Gateway/config/common.toml).
 
 ## Validation and anti-replay
 
@@ -100,11 +100,12 @@ The ingress callback also drops oversized payloads and messages exceeding its
 bounded queue before the worker runs. The 2048-byte limit applies to Node input,
 not to the enlarged forwarded JSON.
 
-Replay state is committed **before** forwarding, including when forwarding later
-fails. A retry of that accepted ID is rejected during its replay TTL. Network
-reconnection uses 1–16 second backoff; there is no durable outbox or guaranteed
-delivery across an outage or shutdown. A timeout is ambiguous: queued QoS 1 data
-may arrive later or be duplicated. Consumer processing must be idempotent on
+Replay claim and the exact forwarded payload commit atomically into the shared
+SQLite replay/outbox database **before** forwarding. Accepted rows survive process
+restart and retry with bounded pacing/backoff; only confirmed upstream PUBACK
+permits removal. Pending IDs remain replay-protected even beyond their normal
+TTL. A timeout is ambiguous and retries may duplicate delivery. Consumer
+processing must be idempotent on
 `(device_id, message_id)`; lowercase UUIDs when constructing that key to match
 Gateway replay semantics. Neither QoS 1 nor the Gateway promises exactly-once
 delivery.
@@ -115,10 +116,10 @@ is not sent to the Server topic. Broker authentication and ACL establish the
 publisher's permissions; MQTT 3.1.1 messages do not expose the original publisher
 username to the consumer.
 
-Sources: [processor/replay cache](../src/gateway/processing.py),
-[ingress limits](../src/gateway/ingress.py),
-[MQTT delivery](../src/gateway/mqtt.py), [defaults](../config/common.toml),
-[SRS §§4–6](SRS.md).
+Sources: [processor/replay cache](../Gateway/src/gateway/processing.py),
+[ingress limits](../Gateway/src/gateway/ingress.py),
+[MQTT delivery](../Gateway/src/gateway/mqtt.py), [defaults](../Gateway/config/common.toml),
+[SRS §§4–6](../Gateway/docs/SRS.md).
 
 ## Valid example
 
@@ -153,15 +154,15 @@ loop, and make database writes idempotent across reconnects and consumer restart
 Arrival time can be later than the Gateway freshness window; that window was
 checked at acceptance, not at consumer receipt.
 
-[The mock receiver](../scripts/receiver.py) only prints data and labels duplicates
+[The mock receiver](../Gateway/scripts/receiver.py) only prints data and labels duplicates
 using an in-memory set; it neither persists deduplication nor writes a database.
 Its printed `{"duplicate": ..., "payload": ...}` wrapper is console output,
 **not** the MQTT payload.
 
-InfluxDB and the backend are outside the implemented scope. No existing bucket,
-database, organization, measurement name, retention policy, InfluxDB version or
-write schema is specified. The following is integration guidance derived from
-the payload, not an additional Gateway contract:
+The Gateway does not write Influx directly. The Server component implements a
+durable consumer, InfluxDB and Grafana; its README documents the telemetry
+measurement, event-time precision, field types and retention. The following
+explains the transport-to-storage mapping:
 
 | Payload value | Storage consideration |
 | --- | --- |
@@ -175,5 +176,5 @@ Decide how the database represents distinct messages from the same device with
 the same source timestamp; the Gateway imposes no timestamp uniqueness rule.
 Do not infer reliable database ingestion from a Gateway PUBACK counter.
 
-This document was extracted by static inspection. No tests, service operations
-or runtime changes were performed for its creation.
+Originally extracted by static inspection; maintained for the current Milestone
+03 durable outbox contract. Executed verification belongs in the project reports.

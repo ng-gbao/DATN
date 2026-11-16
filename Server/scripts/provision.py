@@ -21,6 +21,8 @@ def main():
         default="mosquitto",
         help="Additional broker DNS SAN; localhost is always included",
     )
+    parser.add_argument("--deployment", choices=("standalone", "cohosted"), default="standalone",
+                        help="Fresh env template; cohosted preserves mock TLS 8883 and publishes Server on 8884")
     args = parser.parse_args()
     if not args.broker_dns or any(
         c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-"
@@ -133,7 +135,7 @@ def main():
         "grafana_password",
     ):
         (target / name).chmod(0o444)
-    (ROOT / ".env").write_text((ROOT / ".env.example").read_text())
+    (ROOT / ".env").write_text((ROOT / (".env.cohosted.example" if args.deployment == "cohosted" else ".env.example")).read_text())
     print(
         "Generated ignored development credentials and certificates in secrets/. Start: docker compose up -d --build"
     )

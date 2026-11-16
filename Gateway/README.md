@@ -31,12 +31,25 @@ system packages or changing system Python. Existing credentials and certificates
 are retained. The user-unit installer writes generated copies to .local/systemd/
 and installs only the project's units in the user's systemd directory.
 
-The test runner locks against overlapping suites, stops the project gateway to
-avoid duplicate forwarding, runs all 115 tests against real brokers (including a
-controlled mock-server outage), and restores the gateway afterwards. Avoid other
-publishers during tests. Results are in [.local/reports/test-results.md](.local/reports/test-results.md),
-with XML, JSON, CSV and per-test evidence alongside it. Historical evidence from
-before the refactor is preserved under .local/history/pre-refactor/.
+The default test runner now creates an isolated temporary source copy, fresh
+synthetic credentials/TLS certificates, two loopback brokers on free ports, and
+separate SQLite/log state. It never controls installed services or reads live
+runtime credentials. Unit, real MQTT security/recovery and all three bounded
+60-message stress cases run locally and in GitHub Actions. Safe JUnit and stress
+reports are written to `.local/reports/isolated/`; private runtime material stays
+in the disposable directory and is removed afterward.
+
+```bash
+.venv/bin/python scripts/ci-test.py --unit-only
+.venv/bin/python scripts/ci-test.py --reports .local/reports/isolated
+```
+
+Two tests marked `systemd` remain manual operational checks and are deselected
+from isolated runs. Only use `--run-systemd -m systemd` in a deliberately scheduled
+VM verification with publishers paused and an operator-managed service recovery
+plan; those tests restart/stop installed processing and must not run in CI.
+See [repository checks](../docs/REPOSITORY_CHECKS.md). Historical test evidence
+remains under ignored `.local/`; historical commands are not the default runner.
 
 For standalone mocks, use separate terminals with the cache export above:
 
@@ -104,6 +117,8 @@ scripts/test.sh
 PYTHONPATH=src PYTHONPYCACHEPREFIX="$PWD/.local/cache/python" \
   .venv/bin/python scripts/verify-durable-outbox.py
 ```
+
+For a fresh real-Server setup, follow [deployment modes](../docs/DEPLOYMENT_MODES.md).
 
 Run live verification with other publishers paused. It makes a verified SQLite
 backup, temporarily stops processing, uses isolated Gateway state and a private

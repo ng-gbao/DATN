@@ -5,6 +5,7 @@
 !*.env.example
 !.env.example
 !**/.env.example
+!**/.env.cohosted.example
 secrets/
 credentials/
 *credentials.json

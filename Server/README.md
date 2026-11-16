@@ -1,7 +1,11 @@
-# DATN-Server
+# DATN Server
 
 Gateway → Mosquitto TLS → Python consumer → InfluxDB → Grafana. The unchanged
 [`SERVER_INTERFACE.md`](SERVER_INTERFACE.md) defines the Gateway contract.
+
+For a fresh co-hosted VM use `scripts/provision.py --deployment cohosted` so the
+Server publishes loopback TLS 8884 alongside the mock broker on 8883. See
+[deployment modes](../docs/DEPLOYMENT_MODES.md) for both VM and physical Pi layouts.
 
 Requires Docker Engine with Compose v2, OpenSSL and Python 3.13.
 
