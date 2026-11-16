@@ -49,6 +49,8 @@ files stay in place but are excluded from Git.
   private visibility, default branch `main`, and the same main SHA.
 - The complete original `.git` directory was moved from `Server/` to the root.
   No `git init`, history filtering, rebase, reset, amend or force push was used.
+  Missing author identity was set only in repository-local config, using the
+  connected account's GitHub no-reply identity; global Git settings were untouched.
   The index was rebuilt with `git read-tree --empty` followed by an explicit
   reviewed source-path list. Files were not staged recursively without review.
 - Server source remains under `Server/`; only its workflow moves to root
@@ -65,7 +67,7 @@ Protected backup directory (0700):
 
 `/home/shazy/.local/state/datn-migration/20261116T162927Z`
 
-The backup was established before editing Git metadata, configuration or services:
+The initial backup was established before editing Git metadata, configuration or services:
 
 - `workspace-before.tar.gz`: complete workspace, including original `.git`,
   Gateway toolchains/runtime, credentials and existing reports.
@@ -78,6 +80,8 @@ The backup was established before editing Git metadata, configuration or service
 - `volumes-cold/`: verified cold archives of all **8 original volumes**, made
   after stopping writers and before replacing any container. Archive manifests
   retain UID, GID, modes and sizes; SHA-256 checksums accompany all archives.
+- Post-regression native Influx and Gateway SQLite snapshots also retain the
+  final state including added synthetic telemetry.
 - Private evidence includes bind-content comparisons, original Git refs/history,
   configuration inventories, secret checksums and regression logs. No backup,
   credentials or raw sensitive evidence is committed.
@@ -103,11 +107,11 @@ symlink or empty replacement secret was introduced.
 | `Gateway/**` | Existing completed Milestones 02/03 imported with private runtime excluded |
 | `Gateway/scripts/verify-datn-integration.py`, `verify-durable-outbox.py` | Sibling Server location changed to `ROOT.parent / 'Server'` |
 | `Gateway/scripts/outbox_test_support.py` | Removed an extra blank line at EOF; no behavior change |
-| `Gateway/README.md` | Updated sibling component reference |
+| `Gateway/README.md`, `Server/README.md` | Explicit component working directories, current test count, sibling reference and existing-runtime deployment guidance |
 
 The original root integration report is byte-identical to its pre-migration
 SHA-256 recorded in the private initial manifest. Server source bytes differ
-from its original HEAD only in Compose and deployment documentation; the workflow
+from its original HEAD only in Compose, README and deployment documentation; the workflow
 is separately relocated/updated. Gateway application processing code is unchanged.
 
 ## Gateway service and path migration
@@ -236,10 +240,12 @@ The existing Server workflow is now `.github/workflows/server-ci.yml`:
 | Consumer durable inbox/status | PASS: 238 delivered, 0 pending, 0 quarantined after bounded tests |
 | Final Gateway services/profile/TLS/outbox | PASS: 3 active, DATN profile, both connections ready, SQLite integrity ok, pending 0 |
 | Final Server services | PASS: 4 healthy; setup exit 0 |
+| GitHub-hosted Server CI on restructuring commit | PASS: lint, secret gate, all 64 tests in 58.03 seconds, offline backup/restore, 200 unique Influx points and artifact upload |
 
 Server's 14 production-disruptive Docker tests were deliberately not invoked
 against this VMware project. Their full isolated execution remains in the
-existing GitHub-hosted workflow; its result is recorded under publication.
+existing GitHub-hosted workflow and passed all 64 cases, including those 14
+live tests, in its isolated environment; its run is linked under publication.
 No unbounded workload or real ESP32/Pi hardware test was performed.
 
 Commands used (credentials never passed from the host as arguments):
@@ -299,7 +305,22 @@ pending queue was empty both before and after migration.
 
 Migration branch: `migration/datn-monorepo`, target `main` in the existing private
 `ng-gbao/DATN-Server` repository. Original main remains unchanged. Publication
-outcome, restructuring SHA and PR URL will be filled after local commit creation.
+outcome is **PASS**: branch published and [PR #5](https://github.com/ng-gbao/DATN-Server/pull/5)
+is open against `main`, unmerged. Restructuring commit:
+`7666d4946ba4e58ed6c75de564daa318c9dedbe0`.
+
+The local Git OAuth credential lacked the `workflow` scope, so GitHub rejected
+the initial ref update after accepting the objects. The authorized connected
+GitHub integration published the branch at that **same exact commit SHA**. No
+commit was replaced or rewritten and no force update was used. The local branch
+tracks `origin/migration/datn-monorepo`. A documentation follow-up records this
+publication. [Server CI run 43910187280](https://github.com/ng-gbao/DATN-Server/actions/runs/43910187280)
+completed successfully on the restructuring commit: 64 tests passed in 58.03
+seconds, 200 unique synthetic messages became 200 actual Influx points, backlog
+drained, and the measured artifact was uploaded (170.19 confirmed unique
+messages/second for that bounded CI run). This does not measure sustained
+capacity. The documentation-only follow-up triggers the same workflow again;
+current branch results are available in the PR checks.
 The final branch reference above resolves the documentation-inclusive tip; a
 commit cannot embed its own SHA inside its tracked report.
 

@@ -15,7 +15,7 @@ docs/              Specification, implementation, deployment and refactor report
 .tools/            Existing project-local tools and broker libraries (kept in place)
 ```
 
-Run commands from the project root:
+Run commands from `Gateway/` (the component root):
 
 ```bash
 export PYTHONPYCACHEPREFIX="$PWD/.local/cache/python"
@@ -32,7 +32,7 @@ are retained. The user-unit installer writes generated copies to .local/systemd/
 and installs only the project's units in the user's systemd directory.
 
 The test runner locks against overlapping suites, stops the project gateway to
-avoid duplicate forwarding, runs all 50 tests against real brokers (including a
+avoid duplicate forwarding, runs all 115 tests against real brokers (including a
 controlled mock-server outage), and restores the gateway afterwards. Avoid other
 publishers during tests. Results are in [.local/reports/test-results.md](.local/reports/test-results.md),
 with XML, JSON, CSV and per-test evidence alongside it. Historical evidence from

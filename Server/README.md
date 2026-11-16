@@ -5,6 +5,11 @@ Gateway → Mosquitto TLS → Python consumer → InfluxDB → Grafana. The unch
 
 Requires Docker Engine with Compose v2, OpenSSL and Python 3.13.
 
+Run these commands from `Server/`. Compose defaults to project `datn-server`.
+The provisioning example is for a fresh installation; existing deployments keep
+their `.env`, `secrets/` and persistent volumes. See the [monorepo overview](../README.md)
+for the existing VMware service paths and separate Gateway deployment.
+
 ```sh
 python3.13 scripts/provision.py
 docker compose up -d --build --wait
