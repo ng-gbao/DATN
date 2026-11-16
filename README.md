@@ -16,8 +16,10 @@ Node/ (future ESP32 firmware; Python mocks available today)
 | [Node](Node/README.md) | Future ESP32 firmware | Placeholder |
 | [docs](docs/) | Cross-component reports | [Migration](docs/MONOREPO_MIGRATION.md), [original integration](docs/INTEGRATION_REPORT.md) |
 
-The existing private remote remains `ng-gbao/DATN-Server` until the migration PR
-has been reviewed and merged. The planned name is `ng-gbao/DATN`.
+The private repository is `ng-gbao/DATN`; PR #5 completed the monorepo migration.
+Clone with `git clone https://github.com/ng-gbao/DATN.git`.
+See [deployment modes](docs/DEPLOYMENT_MODES.md) for fresh co-hosted versus Pi-to-VM
+configuration and [historical reports](docs/HISTORY.md) for execution-time paths.
 
 ## Gateway deployment
 
@@ -77,12 +79,17 @@ mounts follow the new directory; a container restart alone retains old mounts.
 
 ```sh
 cd /home/shazy/DATN/Gateway
-.venv/bin/python -m pytest -q tests/unit
+.venv/bin/python scripts/ci-test.py --unit-only
 cd /home/shazy/DATN/Server
 python3.13 -m pytest -q -m 'not integration'
 ```
 
 Use a separate Python 3.13 test environment for Server development dependencies.
+Gateway CI runs unit, isolated real-broker TLS/ACL/replay/outbox and bounded stress
+tests in a temporary source copy. Two installed-systemd checks remain explicit
+operational tests. No runner uses the VM's services, credentials or state.
+[Offline repository checks](docs/REPOSITORY_CHECKS.md) cover links and content secrets.
+
 Server CI runs from `Server/`; its live suite creates a unique disposable Docker
 project with synthetic credentials and ports on a GitHub-hosted runner. It never
 uses this VMware deployment. Gateway unit tests use temporary SQLite state;

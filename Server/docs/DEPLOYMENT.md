@@ -5,6 +5,11 @@ Use Ubuntu 24.04 LTS on x86-64/ARM64 with Docker Engine and Compose v2. Start wi
 actual usage before sizing a real installation. The Server does not run on the
 Pi Zero 2W. The Pi only needs the existing Gateway client and trusted CA.
 
+For co-hosted development select `scripts/provision.py --deployment cohosted`
+(MQTT TLS 8884, preserving the mock TLS broker on 8883). The default standalone
+profile remains loopback 8883. See [deployment modes](../../docs/DEPLOYMENT_MODES.md)
+for explicit Pi LAN/certificate/firewall steps; no template exposes the LAN automatically.
+
 ## Clean clone
 
 Install Git, OpenSSL, Python 3 and Docker following the
@@ -13,7 +18,7 @@ including the Compose plugin. Use a user authorized to access Docker; Docker
 group membership grants root-equivalent host access. Then:
 
 ```sh
-git clone https://github.com/ng-gbao/DATN-Server.git DATN
+git clone https://github.com/ng-gbao/DATN.git DATN
 cd DATN/Server
 python3 scripts/provision.py --broker-dns mqtt.thesis.example
 docker compose config --quiet

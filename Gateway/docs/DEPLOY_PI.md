@@ -1,5 +1,10 @@
 # Raspberry Pi Zero 2W deployment (not executed on physical hardware)
 
+Current repository: `https://github.com/ng-gbao/DATN.git`. Run Gateway commands
+from `Gateway/`; read [deployment modes](../../docs/DEPLOYMENT_MODES.md) before
+choosing the reachable VM DNS/IP and **host-published** TLS port. The physical
+step is planned Milestone 04, not performed by repository maintenance.
+
 Target: Debian 13 ARM64, Python 3.13.5 in a dedicated venv. The VM benchmark is
 not a Pi benchmark. Do not copy the x86 .venv or extracted VM binaries onto Pi.
 
@@ -29,8 +34,10 @@ not a Pi benchmark. Do not copy the x86 .venv or extracted VM binaries onto Pi.
    read-only receiver account for smoke testing. Local gateway account is read-only
    node/+/data. Create /etc/simugw/gateway.env (root-owned, 0600):
    GW_LOCAL_MQTT_USERNAME, GW_LOCAL_MQTT_PASSWORD, GW_SERVER_MQTT_USERNAME,
-   GW_SERVER_MQTT_PASSWORD. Use the four key=value names from .local/runtime/gateway.env
-   but new secrets; never commit or print their values.
+   GW_SERVER_MQTT_PASSWORD. Use [config/gateway.env.example](../config/gateway.env.example) as the public
+   template; securely supply the real Server publish-only account and local
+   credentials. Empty example passwords cannot authenticate. Never copy test
+   credentials or commit/print the filled environment file.
 7. Install config/simugw-pi.service as /etc/systemd/system/simugw-processing.service.
    Run systemctl daemon-reload, then enable --now simugw-processing.
    StateDirectory and LogsDirectory create writable paths for simugw; source remains
@@ -46,7 +53,8 @@ not a Pi benchmark. Do not copy the x86 .venv or extracted VM binaries onto Pi.
 
 For a full testbed on a Debian ARM machine, install Mosquitto via the distro and
 use scripts/provision.py to generate new local-only test credentials/certificates,
-then scripts/install-user-services.py and scripts/test.sh from a login account.
+then run scripts/ci-test.py for isolated tests from a login account. Install
+user services separately only for a deliberate persistent testbed.
 The downloaded Ubuntu binary fallback in bootstrap.sh is VM-specific.
 User units start with the user manager; unattended boot requires an administrator
 to enable linger or install reviewed system-level units.
@@ -128,7 +136,7 @@ microSD writes; maintain free space, short diagnostic reads and backups. An
 outage beyond capacity refuses new messages explicitly; the present Node PUBACK
 does not prove Gateway acceptance.
 
-Run `tests/unit` on the Pi's installed Python/SQLite, with the existing AT25
+Run `scripts/ci-test.py --unit-only` on the Pi's installed Python/SQLite, with the existing AT25
 version assertion reviewed if the distro uses a newer supported Python patch.
 Run bounded tests for both sensors, TLS/ACL, outbox capacity, Server isolation,
 queue drain, SIGTERM and controlled SIGKILL, checking actual Influx IDs and

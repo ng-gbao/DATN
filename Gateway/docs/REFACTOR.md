@@ -144,13 +144,13 @@ No host OS, system Python, router, external server or unrelated service was chan
   .local/ and runtime files retain restrictive permissions; no new __pycache__
   directories appeared under src/, scripts/ or tests/.
 
-Evidence: [acceptance matrix](../.local/reports/test-results.md),
-[JUnit](../.local/reports/all-tests.xml), [full test log](../.local/reports/all-tests.log),
-[CLI smoke](../.local/reports/cli-smoke.json),
-[preservation checks](../.local/refactor/preservation.json),
-[post-restart replay check](../.local/refactor/replay-after-service-restart.json),
-[unchanged contracts](../.local/refactor/unchanged-contracts.json) and
-[final audit](../.local/refactor/final-audit.json).
+Evidence: `../.local/reports/test-results.md`,
+`../.local/reports/all-tests.xml`, `../.local/reports/all-tests.log`,
+`../.local/reports/cli-smoke.json`,
+`../.local/refactor/preservation.json`,
+`../.local/refactor/replay-after-service-restart.json`,
+`../.local/refactor/unchanged-contracts.json` and
+`../.local/refactor/final-audit.json`.
 
 ## Backup and rollback
 

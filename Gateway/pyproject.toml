@@ -7,3 +7,5 @@ dependencies = ["paho-mqtt>=2,<3", "jsonschema"]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
 cache_dir = ".local/cache/pytest"
+
+markers = ["systemd: opt-in installed VM service checks, excluded from isolated CI"]

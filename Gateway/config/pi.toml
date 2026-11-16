@@ -1,5 +1,7 @@
 [server_mqtt]
 host = "mqtt.example.invalid"
+# Host-published Server TLS port; set 8884 if that is the deliberate VM LAN mapping.
+port = 8883
 ca_cert_path = "/etc/simugw/server-ca.crt"
 [replay]
 sqlite_path = "/var/lib/simugw/replay.sqlite3"
