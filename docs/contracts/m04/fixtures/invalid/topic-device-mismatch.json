@@ -1,0 +1,10 @@
+{
+  "device_id": "node_02",
+  "message_id": "12345678-1234-4234-9234-123456789abc",
+  "timestamp": "2026-01-01T00:00:00.120Z",
+  "measurements": {
+    "aqi": 2.0,
+    "tvoc_ppb": 140,
+    "eco2_ppm": 710
+  }
+}

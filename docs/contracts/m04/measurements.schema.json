@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Milestone 04.1 measurement manifest (documentation artifact, not runtime schema)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "revision",
+    "status",
+    "baseline_commit",
+    "policy",
+    "device_profiles",
+    "transmission_profiles",
+    "measurements"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "datn.m04.telemetry"
+    },
+    "revision": {
+      "const": "04.1"
+    },
+    "status": {
+      "const": "target_not_implemented"
+    },
+    "baseline_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_payload_max_bytes",
+        "max_past_seconds",
+        "max_future_seconds",
+        "replay_ttl_seconds",
+        "environment_max_age_ms",
+        "power_max_age_ms",
+        "ina219_shunt_ohms",
+        "ina219_bus_limit_v",
+        "ina219_shunt_limit_mv",
+        "calibration_offset_limit_c",
+        "diagnostic_flags_are_json_booleans",
+        "partial_measurements_allowed",
+        "source_timestamp_reader_accepts_legacy_precision",
+        "new_publisher_timestamp_fraction_digits",
+        "processed_at_fraction_digits"
+      ],
+      "properties": {
+        "node_payload_max_bytes": {
+          "const": 2048
+        },
+        "max_past_seconds": {
+          "const": 120
+        },
+        "max_future_seconds": {
+          "const": 30
+        },
+        "replay_ttl_seconds": {
+          "const": 600
+        },
+        "environment_max_age_ms": {
+          "const": 6000
+        },
+        "power_max_age_ms": {
+          "const": 2000
+        },
+        "ina219_shunt_ohms": {
+          "const": 0.1
+        },
+        "ina219_bus_limit_v": {
+          "const": 16
+        },
+        "ina219_shunt_limit_mv": {
+          "const": 40
+        },
+        "calibration_offset_limit_c": {
+          "const": 20
+        },
+        "diagnostic_flags_are_json_booleans": {
+          "const": false
+        },
+        "partial_measurements_allowed": {
+          "const": true
+        },
+        "source_timestamp_reader_accepts_legacy_precision": {
+          "const": true
+        },
+        "new_publisher_timestamp_fraction_digits": {
+          "const": 3
+        },
+        "processed_at_fraction_digits": {
+          "const": 3
+        }
+      }
+    },
+    "device_profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_ids",
+          "core_fields",
+          "extended_fields"
+        ],
+        "properties": {
+          "device_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^node_[0-9]{2}$"
+            }
+          },
+          "core_fields": {
+            "$ref": "#/$defs/names"
+          },
+          "extended_fields": {
+            "$ref": "#/$defs/names"
+          }
+        }
+      }
+    },
+    "transmission_profiles": {
+      "const": {
+        "core": {
+          "categories": [
+            "core"
+          ],
+          "minimum_physical_fields": 1,
+          "diagnostics_only_allowed": false
+        },
+        "core_extended": {
+          "categories": [
+            "core",
+            "extended"
+          ],
+          "minimum_measurements": 1,
+          "diagnostics_only_allowed": true,
+          "diagnostics_only_requires_anchor": true
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sensor",
+        "meaning",
+        "unit",
+        "json_type",
+        "influx_type",
+        "minimum",
+        "maximum",
+        "minimum_inclusive",
+        "maximum_inclusive",
+        "availability",
+        "freshness_group",
+        "device_profiles",
+        "category",
+        "compatibility",
+        "current_device_ids",
+        "physical_value",
+        "diagnostics_only_anchor"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "sensor": {
+          "enum": [
+            "bme280",
+            "aht2x",
+            "ens160",
+            "ina219",
+            "sampling"
+          ]
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "enum": [
+            "degC",
+            "%RH",
+            "hPa",
+            "index",
+            "ppb",
+            "ppm",
+            "V",
+            "mA",
+            "mW",
+            "mV",
+            "1",
+            "code",
+            "ms"
+          ]
+        },
+        "json_type": {
+          "enum": [
+            "number",
+            "integer"
+          ]
+        },
+        "influx_type": {
+          "enum": [
+            "float",
+            "integer"
+          ]
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "minimum_inclusive": {
+          "type": "boolean"
+        },
+        "maximum_inclusive": {
+          "type": "boolean"
+        },
+        "availability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "freshness_group": {
+          "enum": [
+            "environment",
+            "power"
+          ]
+        },
+        "device_profiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "enum": [
+            "core",
+            "extended"
+          ]
+        },
+        "compatibility": {
+          "enum": [
+            "existing",
+            "proposed"
+          ]
+        },
+        "current_device_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^node_[0-9]{2}$"
+          }
+        },
+        "physical_value": {
+          "type": "boolean"
+        },
+        "diagnostics_only_anchor": {
+          "type": "boolean"
+        },
+        "enum": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

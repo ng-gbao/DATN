@@ -1,0 +1,12 @@
+{
+  "device_id": "node_01",
+  "message_id": "b0b6b449-8602-44be-9f01-45fdb649e9cc",
+  "timestamp": "2026-01-01T00:00:00.120Z",
+  "measurements": {
+    "temperature_c": 26.4,
+    "humidity_pct": 61.5,
+    "pressure_hpa": 1008.2
+  },
+  "gateway_id": "gw_01",
+  "processed_at": "2026-01-01T00:00:00Z"
+}

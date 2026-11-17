@@ -1,0 +1,542 @@
+{
+  "clock": "2026-01-01T00:00:01.000Z",
+  "freshness_assumptions": "Controlled clock only; never publish these fixed timestamps to active brokers",
+  "server_source_projection": "Source cases are wrapped with fixed gateway_id/processed_at; Server has no original Node topic",
+  "fixtures": [
+    {
+      "path": "legacy-node01.json",
+      "envelope": "source",
+      "contract_scope": "existing_and_target",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Legacy BME280 subset and whole-second timestamp remain accepted",
+      "expected": {
+        "current_gateway": "ACCEPTED",
+        "current_server": "ACCEPTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "legacy-node02.json",
+      "envelope": "source",
+      "contract_scope": "existing_and_target",
+      "transmission_profile": "core",
+      "topic": "node/node_02/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Legacy ENS160 integer-valued 2.0 and six-digit source fraction remain accepted",
+      "expected": {
+        "current_gateway": "ACCEPTED",
+        "current_server": "ACCEPTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "mixed-node01-core.json",
+      "envelope": "source",
+      "contract_scope": "target",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "All 11 Core fields on physical node_01; rejected by baseline",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "mixed-node01-extended.json",
+      "envelope": "source",
+      "contract_scope": "target",
+      "transmission_profile": "core_extended",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "All 30 registered fields; rejected by baseline",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "forwarded-node01-core.json",
+      "envelope": "forwarded",
+      "contract_scope": "target",
+      "transmission_profile": "core",
+      "topic": "gateway/forward",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Exact six-field flat forwarding of mixed-node01-core",
+      "expected": {
+        "current_gateway": "NOT_APPLICABLE",
+        "current_server": "REJECTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "diagnostics-only-node01.json",
+      "envelope": "source",
+      "contract_scope": "target",
+      "transmission_profile": "core_extended",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Fresh failure status without fabricated physical readings",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "ACCEPTED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/missing-message-id.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "missing message id",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/topic-device-mismatch.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "topic device mismatch",
+      "expected": {
+        "current_gateway": "DEVICE_ID_MISMATCH",
+        "current_server": "ACCEPTED",
+        "target": "DEVICE_ID_MISMATCH"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/numeric-string.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "numeric string",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/boolean-measurement.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "boolean measurement",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/null-measurement.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "null measurement",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/unknown-measurement.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "unknown measurement",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ],
+      "intentional_unknown_fields": [
+        "unregistered_field"
+      ]
+    },
+    {
+      "path": "invalid/out-of-range.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "out of range",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/invalid-uuid.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "invalid uuid",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/invalid-timestamp.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "invalid timestamp",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/empty-measurements.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "empty measurements",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/nested-measurement.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "nested measurement",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/source-gateway-metadata.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "source gateway metadata",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "ACCEPTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/unregistered-device.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_03/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "unregistered device",
+      "expected": {
+        "current_gateway": "UNKNOWN_DEVICE",
+        "current_server": "REJECTED",
+        "target": "UNKNOWN_DEVICE"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/forbidden-node02-field.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_02/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "forbidden node02 field",
+      "expected": {
+        "current_gateway": "SENSOR_FIELDS_NOT_ALLOWED",
+        "current_server": "REJECTED",
+        "target": "SENSOR_FIELDS_NOT_ALLOWED"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/fractional-gas-integer.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_02/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "fractional gas integer",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/exclusive-ina219-boundary.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "exclusive ina219 boundary",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/unavailable-with-value.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core_extended",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "unavailable with value",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/diagnostics-without-anchor.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core_extended",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "diagnostics without anchor",
+      "expected": {
+        "current_gateway": "SCHEMA_INVALID",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/expired-timestamp.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "expired timestamp",
+      "expected": {
+        "current_gateway": "TIMESTAMP_OUT_OF_WINDOW",
+        "current_server": "ACCEPTED",
+        "target": "TIMESTAMP_OUT_OF_WINDOW"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/future-timestamp.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "future timestamp",
+      "expected": {
+        "current_gateway": "TIMESTAMP_OUT_OF_WINDOW",
+        "current_server": "ACCEPTED",
+        "target": "TIMESTAMP_OUT_OF_WINDOW"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/processed-at-without-milliseconds.json",
+      "envelope": "forwarded",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "gateway/forward",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Forward processed_at requires exactly three fractional digits",
+      "expected": {
+        "current_gateway": "NOT_APPLICABLE",
+        "current_server": "REJECTED",
+        "target": "SCHEMA_INVALID"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    },
+    {
+      "path": "invalid/duplicate-keys.raw.json",
+      "envelope": "source",
+      "contract_scope": "negative",
+      "transmission_profile": "core",
+      "topic": "node/node_01/data",
+      "qos": 1,
+      "retain": false,
+      "purpose": "Raw syntactically valid JSON text with duplicate member; retain bytes, do not parse and reserialize",
+      "expected": {
+        "current_gateway": "INVALID_JSON",
+        "current_server": "REJECTED",
+        "target": "INVALID_JSON"
+      },
+      "intended_tests": [
+        "Gateway/tests/unit/test_processing.py",
+        "Server/tests/test_core.py"
+      ]
+    }
+  ]
+}

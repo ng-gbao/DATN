@@ -1,5 +1,10 @@
 # Gateway-to-Server MQTT interface
 
+This document describes the implemented baseline. The review-ready
+[Milestone 04.1 target contract](../../docs/contracts/m04/README.md) defines
+additive Core/Extended fields for later implementation; those additions are not
+supported by the current runtime validators.
+
 This document describes the implemented SimuGW interface, using source code,
 schema and checked-in configuration. All identifiers below are mock/configuration
 examples. No live credentials or device identifiers are included.
