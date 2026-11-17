@@ -19,7 +19,10 @@ def payload(device="node_01", rng=None, scenario="normal"):
     if scenario == "range": data["measurements"] = {"temperature_c": 999} if device=="node_01" else {"aqi": 99}
     if scenario in ("stale", "future"):
         data["timestamp"] = (datetime.now(timezone.utc)+timedelta(seconds=-121 if scenario=="stale" else 31)).isoformat().replace("+00:00","Z")
-    if scenario == "sensor": data["measurements"] = {"aqi": 2} if device=="node_01" else {"temperature_c":25}
+    if scenario == "sensor":
+        if device != "node_02":
+            raise ValueError("The sensor-negative scenario requires node_02's gas-only profile")
+        data["measurements"] = {"temperature_c": 25}
     if scenario == "mismatch": data["device_id"] = "node_02" if device=="node_01" else "node_01"
     return json.dumps(data).encode()
 
@@ -31,6 +34,8 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--scenario", choices=SCENARIOS+["mixed","unauthorized"], default="normal")
     a=p.parse_args()
+    if a.scenario == "sensor" and a.device != "node_02":
+        p.error("--scenario sensor requires --device node_02")
     secrets=json.loads(Path(".local/runtime/credentials.json").read_text())
     c=Connection("127.0.0.1",1883,a.device,secrets[a.device])
     if not c.start(): raise SystemExit("Node connect failed")
@@ -38,7 +43,8 @@ def main():
     old=None
     try:
         for i in range(a.count):
-            scenario=rng.choice(SCENARIOS) if a.scenario=="mixed" else a.scenario
+            scenarios = [s for s in SCENARIOS if s != "sensor" or a.device == "node_02"]
+            scenario=rng.choice(scenarios) if a.scenario=="mixed" else a.scenario
             data=old if scenario=="replay" and old else payload(a.device,rng,scenario)
             old=data
             topic=f"node/{a.device}/data" if scenario!="unauthorized" else "node/unknown/data"

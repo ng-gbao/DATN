@@ -42,6 +42,11 @@ def main():
             ".ruff_cache",
         ),
     )
+    # Public contract fixtures only; no parent workspace/runtime state is copied.
+    shutil.copytree(
+        ROOT.parent / "docs/contracts/m04",
+        directory / "tests/fixtures/m04",
+    )
     env = {
         **os.environ,
         "COMPOSE_PROJECT_NAME": name,

@@ -3,6 +3,12 @@
 The [Milestone 04.1 MQTT contract](contracts/m04/README.md) has an offline
 registry/fixture check: `python3 -B tools/check_m04_contract.py`. Its regressions
 run in the existing tools unittest discovery below; no live services are used.
+After backend implementation, use
+`Gateway/.venv/bin/python -B tools/check_m04_contract.py --target` for real
+validators in memory, and `python3 -B tools/generate_m04_runtime.py --check`
+for registry/schema/profile drift. `--current` retains its historical 04.1
+baseline purpose and is expected to fail against extended backends; use it on
+the pinned baseline checkout. Fixture `current_*` expectations remain unchanged.
 
 Run from `/home/shazy/DATN` or the root of another clone. These checks do not
 require live credentials, use production brokers, or operate Docker volumes.

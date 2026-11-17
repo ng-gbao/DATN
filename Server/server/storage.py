@@ -8,6 +8,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener, ProxyHandler
 
+from .telemetry import MEASUREMENTS
+
 
 def _tag(value):
     return (
@@ -42,7 +44,7 @@ def line_protocol(obj):
     values = []
     for key, value in sorted(obj["measurements"].items()):
         encoded = (
-            f"{int(value)}i" if obj["device_id"] == "node_02" else repr(float(value))
+            f"{int(value)}i" if MEASUREMENTS[key]["influx_type"] == "integer" else repr(float(value))
         )
         values.append(f"{key}={encoded}")
     for key, value in (

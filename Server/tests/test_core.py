@@ -42,7 +42,7 @@ def test_valid_devices(device):
         {"processed_at": "2026-11-14T10:00:00.12Z"},
         {"measurements": {}},
         {"measurements": []},
-        {"measurements": {"aqi": 2}},
+        {"device_id": "node_02", "measurements": {"temperature_c": 20}},
         {"measurements": {"humidity_pct": True}},
         {"measurements": {"humidity_pct": None}},
         {"measurements": {"temperature_c": "20"}},

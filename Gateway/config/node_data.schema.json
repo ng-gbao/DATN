@@ -4,7 +4,12 @@
   "title": "IoT Node Telemetry v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["device_id", "message_id", "timestamp", "measurements"],
+  "required": [
+    "device_id",
+    "message_id",
+    "timestamp",
+    "measurements"
+  ],
   "properties": {
     "device_id": {
       "type": "string",
@@ -24,12 +29,204 @@
       "minProperties": 1,
       "additionalProperties": false,
       "properties": {
-        "temperature_c": {"type": "number", "minimum": -40, "maximum": 85},
-        "humidity_pct": {"type": "number", "minimum": 0, "maximum": 100},
-        "pressure_hpa": {"type": "number", "minimum": 300, "maximum": 1100},
-        "aqi": {"type": "integer", "minimum": 1, "maximum": 5},
-        "tvoc_ppb": {"type": "integer", "minimum": 0, "maximum": 65000},
-        "eco2_ppm": {"type": "integer", "minimum": 400, "maximum": 65000}
+        "temperature_c": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": 85
+        },
+        "humidity_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pressure_hpa": {
+          "type": "number",
+          "minimum": 300,
+          "maximum": 1100
+        },
+        "aht2x_temperature_c": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": 85
+        },
+        "aht2x_humidity_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "aqi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "tvoc_ppb": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65000
+        },
+        "eco2_ppm": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 65000
+        },
+        "ina219_load_voltage_v": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 16
+        },
+        "ina219_current_ma": {
+          "type": "number",
+          "exclusiveMinimum": -400,
+          "exclusiveMaximum": 400
+        },
+        "ina219_power_mw": {
+          "type": "number",
+          "exclusiveMinimum": -6400,
+          "exclusiveMaximum": 6400
+        },
+        "bme280_temperature_calibrated_c": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 105
+        },
+        "bme280_temperature_offset_c": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "aht2x_temperature_calibrated_c": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 105
+        },
+        "aht2x_temperature_offset_c": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "ina219_supply_voltage_v": {
+          "type": "number",
+          "exclusiveMinimum": -0.04,
+          "exclusiveMaximum": 16.04
+        },
+        "ina219_shunt_voltage_mv": {
+          "type": "number",
+          "exclusiveMinimum": -40,
+          "exclusiveMaximum": 40
+        },
+        "bme280_present": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "bme280_available": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "aht2x_present": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "aht2x_available": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ens160_present": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ens160_available": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ina219_present": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ina219_available": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ina219_out_of_range": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ens160_status": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            255
+          ]
+        },
+        "ens160_compensation_source_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "environment_sample_age_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6000
+        },
+        "power_sample_age_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        }
       }
     }
   }

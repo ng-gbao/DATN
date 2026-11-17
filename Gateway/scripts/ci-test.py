@@ -38,6 +38,7 @@ def main():
             shutil.copytree(ROOT/name, sandbox/name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         for name in ['pyproject.toml', 'requirements.lock']:
             shutil.copyfile(ROOT/name, sandbox/name)
+        shutil.copytree(ROOT.parent/'docs/contracts/m04', sandbox/'tests/fixtures/m04')
         local, server = free_port(), free_port()
         while local == server:
             server = free_port()

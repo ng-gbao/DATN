@@ -62,7 +62,8 @@ def test_AT06_subscribe_acl(harness):
     ("future","TIMESTAMP_OUT_OF_WINDOW")],ids=["AT07","AT09","AT10","AT11","AT12","AT13","AT14"])
 def test_rejected(harness,scenario,reason):
     h=harness
-    h.send("node_01",payload(scenario=scenario))
+    device = "node_02" if scenario == "sensor" else "node_01"
+    h.send(device,payload(device,scenario=scenario))
     wait_for(lambda:bool(h.events()))
     assert h.events()[-1]["reason_code"]==reason
     wait_for(lambda:h.summary().get("rejected_by_reason")=={reason:1})
@@ -163,7 +164,8 @@ def test_AT23_seed(harness):
     rng=random.Random(42)
     records=[]
     for scenario,reason in zip(scenarios,expected):
-        h.send("node_01",payload(rng=rng,scenario=scenario))
+        device = "node_02" if scenario == "sensor" else "node_01"
+        h.send(device,payload(device,rng=rng,scenario=scenario))
         wait_for(lambda:len([e for e in h.events() if e["reason_code"]!="ACCEPTED"])==len(records)+1)
         actual=h.events()[-1]["reason_code"]
         records.append(dict(scenario=scenario,expected=reason,actual=actual))

@@ -1,6 +1,10 @@
 # Milestone 04.1 MQTT telemetry contract
 
-Status: **ready for technical review; target extensions are not implemented**.
+Status: **approved in PR #9; implemented by Milestone 04.2 backend source**.
+See the [implementation report](implementation-report.md) for verification and
+rollout boundaries. References to current/baseline behavior below describe the
+pinned pre-implementation revision, not a running deployment. The registry's
+04.1 status metadata remains a historical contract artifact.
 Baseline: `main` at `73b91b39406c071b90faaa06f16e0b619d9679e3`.
 Artifact revision: `datn.m04.telemetry / 04.1`. This revision is documentation
 metadata, not a new field on the wire.
@@ -420,6 +424,8 @@ Run from the repository root:
 python3 -B tools/check_m04_contract.py
 python3 -B -m unittest discover -s tools -p 'test_*.py'
 Gateway/.venv/bin/python -B tools/check_m04_contract.py --current
+Gateway/.venv/bin/python -B tools/check_m04_contract.py --target
+python3 -B tools/generate_m04_runtime.py --check
 python3 -B tools/check_links.py
 git diff --check
 ```
@@ -433,7 +439,9 @@ validation/line serialization. It never constructs a Processor, MQTT client,
 TLS connection, inbox or outbox. Its `ACCEPTED` result proves reaching an
 acceptance stub, not durability or live delivery.
 
-`--current` is a **baseline** comparison: mixed packets are expected to fail
+`--target` checks all catalog cases through the implemented Gateway and Server
+validators in memory. `--current` is a **baseline** comparison for the pinned
+pre-04.2 checkout: mixed packets are expected to fail
 today's implementation. Once 04.2 changes those validators, replace that
 baseline comparison with target backend tests; do not change historical catalog
 expectations or use baseline failures to weaken the implementation. The default

@@ -1,5 +1,12 @@
 # SRS — IoT Gateway Processing Testbed
 
+> Milestone 04.2 extends the historical field/profile rules below with the
+> approved [M04 contract](../../docs/contracts/m04/README.md). node_01 supports
+> all 30 registered fields; node_02 retains its three gas fields. Strict UTF-8
+> and diagnostic consistency checks now apply. AT11 uses node_02 temperature
+> as the unauthorized pair. Rate, replay, durable acceptance and delivery
+> boundaries remain unchanged; see the [implementation report](../../docs/contracts/m04/implementation-report.md).
+
 > Structural refactor: paths have been relocated without changing requirements.
 > The original CODEX_TASK and package README are preserved as annexes below.
 > Canonical schema: `config/node_data.schema.json`; defaults: `config/common.toml`.
