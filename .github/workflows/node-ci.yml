@@ -1,0 +1,48 @@
+name: Node CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Node/**'
+      - '.github/workflows/node-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Node/**'
+      - '.github/workflows/node-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: node-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: USB, OTA and INA219 host tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Node
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PlatformIO Core
+        run: python -m pip install platformio==6.2.0
+      - name: Create compile-only private configuration
+        run: cp include/secrets.example.h include/secrets.h
+      - name: Build USB firmware and resolve dependencies
+        run: pio run -e usb
+      - name: Build OTA firmware
+        run: pio run -e ota
+      - name: Run all 30 INA219 host cases
+        shell: pwsh
+        run: ./test/run_power_monitor.ps1
