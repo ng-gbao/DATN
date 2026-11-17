@@ -8,6 +8,9 @@
 #include <esp_sntp.h>
 #include <esp_system.h>
 #include <mqtt_client.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/semphr.h>
+#include <freertos/task.h>
 #include <sys/time.h>
 
 namespace NodeMqtt {
@@ -59,11 +62,14 @@ void worker(void*) {
         }
         if (!client && WiFi.status() == WL_CONNECTED && retry.due(now)) {
             esp_mqtt_client_config_t config{};
-            config.host = NODE_MQTT_HOST; config.port = NODE_MQTT_PORT;
-            config.username = NODE_MQTT_DEVICE_ID; config.password = NODE_MQTT_PASSWORD;
-            config.client_id = clientId; config.protocol_ver = MQTT_PROTOCOL_V_3_1_1;
-            config.disable_auto_reconnect = true; config.network_timeout_ms = 1000;
-            config.keepalive = 30; config.buffer_size = 2304;
+            config.broker.address.hostname = NODE_MQTT_HOST; config.broker.address.port = NODE_MQTT_PORT;
+            config.broker.address.transport = MQTT_TRANSPORT_OVER_TCP;
+            config.credentials.username = NODE_MQTT_DEVICE_ID;
+            config.credentials.authentication.password = NODE_MQTT_PASSWORD;
+            config.credentials.client_id = clientId; config.session.protocol_ver = MQTT_PROTOCOL_V_3_1_1;
+            config.network.disable_auto_reconnect = true; config.network.timeout_ms = 1000;
+            config.session.keepalive = 30; config.buffer.size = 2304;
+            config.outbox.limit = 4096;
             client = esp_mqtt_client_init(&config); attempted = now;
             if (!client) retry.failed(now);
             else if (esp_mqtt_client_register_event(client, MQTT_EVENT_ANY, event, nullptr) != ESP_OK ||

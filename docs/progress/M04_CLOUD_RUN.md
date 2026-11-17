@@ -19,9 +19,11 @@ Last verified commit: baseline 64d6bca8f88b685b5256f27d9aea16f3558fbb8a (ancestr
 
 Tests executed: portable Node host suite (12 telemetry scenarios + 30 existing INA219 cases) and registry drift checks PASS.
 Tests not executed: USB/OTA firmware builds pending GitHub CI; local PlatformIO package retrieval blocked by network 403. Backend suites, end-to-end and release CI remain pending.
-Known defects: baseline Gateway discards QoS/retain metadata; local retain policy missing; Node MQTT absent.
+Known defects: first Node CI exposed the pinned platform 8.0.0 uses Arduino 3.3.12/IDF5 nested MQTT configuration, not IDF4. The adapter is corrected; both firmware rebuilds are pending. Baseline Gateway still discards QoS/retain metadata and local retain prohibition is missing.
 Remaining: 04.3–04.7 in order; each requires identifiable verified checkpoint.
 Next exact action: implement bounded ESP-IDF MQTT QoS1 publisher and portable snapshot/queue tests, then build USB and OTA.
 
 Final target: **Cloud-verified software release candidate. Physical deployment pending.**
 04.8 and 05.0 are not in scope.
+
+04.3 verification: Server baseline 131 unit tests PASS; Gateway official isolated baseline 180 unit tests PASS after installing pip into its dedicated venv. The first direct Gateway run without provisioned test CA was an invalid harness invocation and is superseded by the official isolated runner.
