@@ -124,13 +124,18 @@ def query(ids):
     )
     rows = []
     header = None
+    datatypes = None
     for row in csv.reader(io.StringIO(raw)):
+        if row and row[0] == "#datatype":
+            datatypes = row
         if not row or row[0].startswith("#"):
             continue
         if "_field" in row:
             header = row
         elif header:
-            rows.append(dict(zip(header, row)))
+            value = dict(zip(header, row))
+            value["_value_datatype"] = datatypes[header.index("_value")]
+            rows.append(value)
     return rows
 
 
@@ -325,3 +330,44 @@ def test_arbitrary_gateway_id_and_quarantined_storage_range(gateway):
     rows = stored([obj["message_id"]], 6)
     assert gateway_value(rows[0]["gateway_id"]) == obj["gateway_id"]
     assert "QUARANTINED" in compose("logs", "--no-color", "consumer")
+
+
+def test_m04_mixed_storage_types_and_idempotent_retry(gateway):
+    bundle = ROOT.parent / "docs/contracts/m04"
+    if not bundle.exists():
+        bundle = ROOT / "tests/fixtures/m04"
+    fields = {f["name"]: f for f in json.loads((bundle / "measurements.json").read_text())["measurements"]}
+    objects = []
+    stamp = telemetry("node_01")["timestamp"]
+    for fixture in ("mixed-node01-core.json", "mixed-node01-extended.json", "diagnostics-only-node01.json"):
+        obj = telemetry("node_01", stamp)
+        obj["measurements"] = json.loads((bundle / "fixtures" / fixture).read_text())["measurements"]
+        objects.append(obj)
+    objects.append(telemetry("node_02", stamp))
+    for obj in objects:
+        gateway.publish(json.dumps(obj))
+    ids = [obj["message_id"] for obj in objects]
+    count = sum(len(obj["measurements"]) + 3 for obj in objects)
+    rows = stored(ids, count)
+    for obj in objects:
+        own = {r["_field"]: r for r in rows if r["message_id"] == obj["message_id"]}
+        for name, value in obj["measurements"].items():
+            assert float(own[name]["_value"]) == value
+            assert own[name]["_value_datatype"] == ("long" if fields[name]["influx_type"] == "integer" else "double")
+        assert own["source_timestamp"]["_value"] == stamp
+        assert own["source_message_id"]["_value"] == obj["message_id"]
+        assert own["processed_at"]["_value"] == obj["processed_at"]
+        assert gateway_value(own["processed_at"]["gateway_id"]) == obj["gateway_id"]
+        assert own["processed_at"]["device_id"] == obj["device_id"]
+    # Re-publish case variants and an already-serialized line after the exact
+    # Influx-commit/before-local-mark crash window. Neither may add new points.
+    for obj in objects:
+        gateway.publish(json.dumps(dict(obj, message_id=obj["message_id"].upper())))
+    from server.storage import line_protocol
+    from server.validation import validate
+    expected_line = line_protocol(validate(json.dumps(objects[0]).encode()))
+    sql = "import sqlite3,sys; c=sqlite3.connect('/state/inbox.sqlite3'); row=c.execute('SELECT line FROM inbox WHERE device=? AND message=?',('node_01',sys.argv[1])).fetchone(); assert row[0]==sys.argv[2]; c.execute('UPDATE inbox SET delivered=0 WHERE device=? AND message=?',('node_01',sys.argv[1])); c.commit()"
+    compose("exec", "-T", "consumer", "python", "-c", sql, ids[0], expected_line)
+    compose("restart", "consumer")
+    wait_for(lambda: "healthy" in compose("ps", "--format", "{{.Health}}", "consumer"))
+    assert len(query(ids)) == count

@@ -6,11 +6,13 @@ import time
 import uuid
 from collections import Counter
 from datetime import datetime, timezone
+from decimal import Decimal, DecimalException
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, validators
 from .eventlog import EventLog
 from .outbox import Outbox, OutboxFull
+from .telemetry import MEASUREMENTS, valid_diagnostics, valid_number
 
 def timestamp_checker():
     checker = FormatChecker()
@@ -26,6 +28,18 @@ def timestamp_checker():
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+def telemetry_validator(schema):
+    # JSON Schema integer means an integral number, including Decimal("2.0").
+    # Parse the schema with Decimal too so its exclusive decimal limits are exact.
+    integer = lambda checker, value: (
+        not isinstance(value, bool) and isinstance(value, (int, float, Decimal))
+        and Decimal(str(value)).is_finite()
+        and Decimal(str(value)) == Decimal(str(value)).to_integral_value()
+    )
+    types = Draft202012Validator.TYPE_CHECKER.redefine("integer", integer)
+    validator = validators.extend(Draft202012Validator, type_checker=types)
+    return validator(schema, format_checker=timestamp_checker())
 
 class Bucket:
     def __init__(self, rate, burst, clock=time.monotonic):
@@ -51,7 +65,7 @@ class Processor:
         self.auto_forward = auto_forward
         self.retry_at = self.next_send = 0.0
         self.was_connected = False
-        self.validator = Draft202012Validator(json.loads(Path(config["validation"]["schema_path"]).read_text()), format_checker=timestamp_checker())
+        self.validator = telemetry_validator(json.loads(Path(config["validation"]["schema_path"]).read_text(), parse_float=Decimal))
         self.counts = Counter(received=0, accepted=0, forwarded_confirmed=0, forward_failed=0, retry_attempts=0, delivery_attempts=0,
                               recovered_pending=self.outbox.pending)
         self.rejected = Counter()
@@ -108,10 +122,15 @@ class Processor:
                 return out
             def constant(value):
                 raise ValueError("nonfinite")
-            data = json.loads(payload, parse_constant=constant, object_pairs_hook=pairs)
-        except (ValueError, UnicodeError, RecursionError):
+            text = payload.decode("utf-8")
+            data = json.loads(text, parse_constant=constant, object_pairs_hook=pairs,
+                              parse_float=Decimal)
+        except (ValueError, UnicodeError, RecursionError, DecimalException):
             return result("INVALID_JSON")
         if not self.validator.is_valid(data):
+            return result("SCHEMA_INVALID")
+        if any(name not in MEASUREMENTS or not valid_number(value, MEASUREMENTS[name])
+               for name, value in data["measurements"].items()):
             return result("SCHEMA_INVALID")
         try:
             uid = uuid.UUID(data["message_id"])
@@ -125,6 +144,8 @@ class Processor:
             return result("DEVICE_ID_MISMATCH")
         if set(data["measurements"]) - set(self.c["devices"][device]["allowed_fields"]):
             return result("SENSOR_FIELDS_NOT_ALLOWED")
+        if not valid_diagnostics(data["measurements"]):
+            return result("SCHEMA_INVALID")
         now = self.wall()
         if not -self.c["replay"]["max_future_seconds"] <= now - stamp <= self.c["replay"]["max_past_seconds"]:
             return result("TIMESTAMP_OUT_OF_WINDOW")

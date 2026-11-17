@@ -6,6 +6,8 @@ from datetime import datetime
 from decimal import Decimal, DecimalException
 from uuid import UUID, RFC_4122
 
+from .telemetry import DEVICES, MEASUREMENTS, valid_diagnostics, valid_number
+
 FIELDS = {
     "gateway_id",
     "device_id",
@@ -13,14 +15,6 @@ FIELDS = {
     "timestamp",
     "processed_at",
     "measurements",
-}
-RULES = {
-    "node_01": {
-        "temperature_c": (-40, 85),
-        "humidity_pct": (0, 100),
-        "pressure_hpa": (300, 1100),
-    },
-    "node_02": {"aqi": (1, 5), "tvoc_ppb": (0, 65000), "eco2_ppm": (400, 65000)},
 }
 UTC = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?Z")
 PROCESSED = re.compile(
@@ -76,7 +70,7 @@ def validate(raw: bytes) -> dict:
     if (
         not isinstance(device, str)
         or not re.fullmatch(r"node_[0-9]{2}", device)
-        or device not in RULES
+        or device not in DEVICES
     ):
         raise InvalidMessage("unknown device_id")
     mid = obj["message_id"]
@@ -91,17 +85,12 @@ def validate(raw: bytes) -> dict:
     if (
         not isinstance(readings, dict)
         or not readings
-        or not set(readings) <= RULES[device].keys()
+        or not set(readings) <= set(DEVICES[device])
     ):
         raise InvalidMessage("invalid measurement fields")
     for key, value in readings.items():
-        low, high = RULES[device][key]
-        if (
-            not isinstance(value, Decimal)
-            or not value.is_finite()
-            or not low <= value <= high
-        ):
+        if not valid_number(value, MEASUREMENTS[key]):
             raise InvalidMessage("invalid measurement value")
-        if device == "node_02" and value != value.to_integral_value():
-            raise InvalidMessage("measurement requires an integer-valued number")
+    if not valid_diagnostics(readings):
+        raise InvalidMessage("inconsistent diagnostics or missing diagnostic anchor")
     return obj

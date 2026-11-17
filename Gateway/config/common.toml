@@ -53,7 +53,7 @@ budget_bytes = 268435456
 database_max_bytes = 67108864
 
 [devices.node_01]
-allowed_fields = ["temperature_c", "humidity_pct", "pressure_hpa"]
+allowed_fields = ["temperature_c", "humidity_pct", "pressure_hpa", "aht2x_temperature_c", "aht2x_humidity_pct", "aqi", "tvoc_ppb", "eco2_ppm", "ina219_load_voltage_v", "ina219_current_ma", "ina219_power_mw", "bme280_temperature_calibrated_c", "bme280_temperature_offset_c", "aht2x_temperature_calibrated_c", "aht2x_temperature_offset_c", "ina219_supply_voltage_v", "ina219_shunt_voltage_mv", "bme280_present", "bme280_available", "aht2x_present", "aht2x_available", "ens160_present", "ens160_available", "ina219_present", "ina219_available", "ina219_out_of_range", "ens160_status", "ens160_compensation_source_code", "environment_sample_age_ms", "power_sample_age_ms"]
 
 [devices.node_02]
 allowed_fields = ["aqi", "tvoc_ppb", "eco2_ppm"]

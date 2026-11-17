@@ -304,7 +304,7 @@ def forwarded_bytes(raw):
     return json.dumps(obj, allow_nan=False).encode("utf-8")
 
 
-def current_adapters(manifest, manifest_schema):
+def current_adapters(manifest, manifest_schema, *, target=False):
     """Import pure validators; bypass Processor construction and every DB/client."""
     from jsonschema import Draft202012Validator
     import tomllib
@@ -315,10 +315,15 @@ def current_adapters(manifest, manifest_schema):
     Draft202012Validator.check_schema(manifest_schema)
     Draft202012Validator(manifest_schema).validate(manifest)
     config = tomllib.loads((ROOT / "Gateway/config/common.toml").read_text())
-    validator = Draft202012Validator(
-        read(ROOT / "Gateway/config/node_data.schema.json"),
-        format_checker=timestamp_checker(),
-    )
+    if target:
+        from gateway.processing import telemetry_validator
+        validator = telemetry_validator(decode(
+            (ROOT / "Gateway/config/node_data.schema.json").read_bytes(), decimals=True))
+    else:
+        validator = Draft202012Validator(
+            read(ROOT / "Gateway/config/node_data.schema.json"),
+            format_checker=timestamp_checker(),
+        )
 
     def gateway(raw, topic, clock):
         owner = SimpleNamespace(
@@ -340,7 +345,7 @@ def current_adapters(manifest, manifest_schema):
     return gateway, server, validate, line_protocol
 
 
-def verify_bundle(*, current=False):
+def verify_bundle(*, current=False, target=False):
     manifest, schema = read(BUNDLE / "measurements.json"), read(BUNDLE / "measurements.schema.json")
     check_manifest(manifest, schema)
     documentation = (BUNDLE / "README.md").read_text(encoding="utf-8")
@@ -353,7 +358,7 @@ def verify_bundle(*, current=False):
     require(len(paths) == len(set(paths)), "duplicate fixture path")
     actual = {str(p.relative_to(BUNDLE / "fixtures")) for p in (BUNDLE / "fixtures").rglob("*.json")}
     require(actual == set(paths) | {"index.json"}, "uncatalogued/missing fixture")
-    adapters = current_adapters(manifest, schema) if current else None
+    adapters = current_adapters(manifest, schema, target=target) if current or target else None
     fields_seen = set()
     sizes = {}
     for case in cases:
@@ -387,8 +392,17 @@ def verify_bundle(*, current=False):
             gateway, server, _, _ = adapters
             gw = gateway(raw, case["topic"], catalog["clock"]) if case["envelope"] == "source" else "NOT_APPLICABLE"
             srv = server(forwarded_bytes(raw) if case["envelope"] == "source" else raw)
-            require(gw == expect["current_gateway"], f"{case['path']}: baseline Gateway {gw}")
-            require(srv == expect["current_server"], f"{case['path']}: baseline Server {srv}")
+            if target:
+                expected_gw = expect["target"] if case["envelope"] == "source" else "NOT_APPLICABLE"
+                projected = forwarded_bytes(raw) if case["envelope"] == "source" else raw
+                expected_srv = result(lambda: validate_target(
+                    projected, manifest, envelope="forwarded", topic="gateway/forward"))
+                expected_srv = "ACCEPTED" if expected_srv == "ACCEPTED" else "REJECTED"
+                require(gw == expected_gw, f"{case['path']}: target Gateway {gw}, expected {expected_gw}")
+                require(srv == expected_srv, f"{case['path']}: target Server {srv}, expected {expected_srv}")
+            else:
+                require(gw == expect["current_gateway"], f"{case['path']}: baseline Gateway {gw}")
+                require(srv == expect["current_server"], f"{case['path']}: baseline Server {srv}")
     require(fields_seen == set(registry(manifest)), "positive fixtures do not cover registry")
     core = read(BUNDLE / "fixtures/mixed-node01-core.json")
     full = read(BUNDLE / "fixtures/mixed-node01-extended.json")
@@ -398,7 +412,7 @@ def verify_bundle(*, current=False):
             "Extended fixture inventory")
     forwarded = read(BUNDLE / "fixtures/forwarded-node01-core.json")
     require({key: forwarded[key] for key in SOURCE_KEYS} == core, "forward source preservation")
-    if adapters:
+    if current:
         gateway, _, validate, line_protocol = adapters
         legacy = read(BUNDLE / "fixtures/legacy-node01.json")
         for encoding in ("utf-16", "utf-32", "utf-8-sig"):
@@ -418,16 +432,21 @@ def verify_bundle(*, current=False):
     print("PASS: target acceptance/rejection expectations; no network or state database access")
     if current:
         print("PASS: manifest JSON Schema; actual baseline Processor.process and Server validate; legacy types and encoding gap confirmed in memory")
+    if target:
+        print("PASS: manifest JSON Schema; all fixtures through actual target Gateway and Server validators in memory")
     print("Compact accepted fixture sizes:", json.dumps(sizes, sort_keys=True))
     return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--current", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--current", action="store_true",
                         help="Also check baseline validators in memory; requires existing Gateway jsonschema dependency")
+    modes.add_argument("--target", action="store_true",
+                       help="Check implemented M04.2 validators against target expectations in memory")
     args = parser.parse_args()
-    return verify_bundle(current=args.current)
+    return verify_bundle(current=args.current, target=args.target)
 
 
 if __name__ == "__main__":

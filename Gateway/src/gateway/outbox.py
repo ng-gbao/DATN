@@ -4,10 +4,11 @@ No persisted IN_FLIGHT flag is needed: every retained row is retried after resta
 Only a confirmed broker PUBACK permits deletion. Never run two owners of a file.
 """
 import fcntl
-import json
 import shutil
 import sqlite3
 from pathlib import Path
+
+from .telemetry import dumps_forwarded
 
 
 class OutboxFull(Exception):
@@ -71,7 +72,7 @@ class Outbox:
             raise OutboxFull('Disk reserve reached')
 
     def accept(self, device, mid, now, topic, forwarded):
-        payload = json.dumps(forwarded, allow_nan=False)
+        payload = dumps_forwarded(forwarded)
         size = len(payload.encode('utf-8'))
         self._write_budget(size)
         with self.db:
