@@ -43,6 +43,15 @@ jobs:
         run: pio run -e usb
       - name: Build OTA firmware
         run: pio run -e ota
-      - name: Run all 30 INA219 host cases
-        shell: pwsh
-        run: ./test/run_power_monitor.ps1
+      - name: Verify firmware registry and all portable host cases
+        run: |
+          python ../tools/generate_node_contract.py --check
+          python test/run_host.py
+      - name: Publish USB and OTA firmware build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-firmware
+          path: |
+            Node/.pio/build/usb/firmware.bin
+            Node/.pio/build/ota/firmware.bin
+          if-no-files-found: error

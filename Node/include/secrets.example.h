@@ -15,3 +15,13 @@
 // satisfy the configured uploader's hash check. See ../C3_firmware.md.
 #define OTA_PASSWORD_HASH ""
 #define OTA_PASSWORD ""
+
+// Optional MQTT: same username as logical ID; missing credentials disable MQTT.
+// Local broker is confined to the isolated Node WLAN. Upstream remains TLS.
+#define NODE_MQTT_HOST ""
+#define NODE_MQTT_PORT 1883
+#define NODE_MQTT_DEVICE_ID "node_01"
+#define NODE_MQTT_PASSWORD ""
+// The Pi supplies synchronized UTC to isolated Nodes; public NTP is not required.
+#define NODE_NTP_SERVER "192.168.50.1"
+#define NODE_UTC_MAX_SYNC_AGE_MS 3600000UL
