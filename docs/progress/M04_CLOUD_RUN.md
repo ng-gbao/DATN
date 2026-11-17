@@ -22,13 +22,21 @@
 - Security and both backend workflows passed for 813f83c.
 
 ## Current milestone
-04.4 — implementation/tests verified locally; preparing milestone commit.
-Current phase: checkpoint transport admission/broker policy.
+04.5 — qualifying public deployment preparation.
+Current phase: new-directory preparation, read-only preflight and template safety checks.
 Last verified code commit: 813f83c4b651de0fadcf4f63fac4150543713b4f.
 Next exact action: commit verified 04.4 changes, qualify 04.5 preparation, then build isolated full pipeline for 04.6.
 Not executed: physical MQTT/UTC/radio tests, hardware deployment, final release CI.
 Known unresolved software defects: none in verified 04.3.
-Remaining: 04.4 checkpoint, 04.5–04.7.
+Remaining: 04.5 checkpoint, isolated full pipeline 04.6 and release qualification 04.7.
 
 Final target: **Cloud-verified software release candidate. Physical deployment pending.**
 04.8 and 05.0 are not in scope.
+
+### 04.4 — PASS (isolated transport)
+- Gateway callback → bounded queue → Processor preserves QoS/retain; invalid flags reject before durable insertion without claiming UUIDs.
+- New local/mock broker templates prohibit retained publishes. Existing live configuration untouched.
+- Unit slice185 PASS; full official isolated runner220 PASS, 2 installed-systemd deselected, 88.28s.
+- Live retained attempts, fresh subscriptions, legacy retained-store delivery, QoS0 rejection/same-ID QoS1 acceptance independently verified.
+- Auth/ACL/TLS, replay/outbox capacity/atomicity/crash windows and retry regression included.
+- Test collection initially found duplicate module basenames; unique transport-admission test filename fixed collection. No assertion removed.

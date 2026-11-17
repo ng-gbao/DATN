@@ -68,6 +68,7 @@ def provision(root, local_port=1883, server_port=8883, password_tool=None):
                      f'password_file {runtime}/{name}.passwd', f'acl_file {root}/config/{name}.acl',
                      'persistence false', 'log_dest stdout', 'log_type all', 'connection_messages true']
             lines += (root/'config/broker-limits.conf').read_text().splitlines()
+            lines += ['retain_available false', 'max_qos 1']
             if name == 'server':
                 lines += [f'certfile {runtime}/server.crt', f'keyfile {runtime}/server.key', 'tls_version tlsv1.2']
             (stage/f'{name}.conf').write_text('\n'.join(lines)+'\n')
