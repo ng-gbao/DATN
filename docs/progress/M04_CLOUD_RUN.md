@@ -22,13 +22,13 @@
 - Security and both backend workflows passed for 813f83c.
 
 ## Current milestone
-04.6 — isolated complete software pipeline.
-Current phase: disposable Node→local broker→Gateway→TLS broker→Server→Influx→Grafana harness.
+04.7 — CI optimization and release qualification.
+Current phase: safe dependency caches, final complete regression and CI evidence.
 Last verified code commit: 813f83c4b651de0fadcf4f63fac4150543713b4f.
 Next exact action: commit verified 04.4 changes, qualify 04.5 preparation, then build isolated full pipeline for 04.6.
 Not executed: physical MQTT/UTC/radio tests, hardware deployment, final release CI.
 Known unresolved software defects: none in verified 04.3.
-Remaining: 04.6 end-to-end and dashboard qualification, 04.7 CI/release gate.
+Remaining: 04.7 complete release gate and final CI; hardware deployment remains pending.
 
 Final target: **Cloud-verified software release candidate. Physical deployment pending.**
 04.8 and 05.0 are not in scope.
@@ -47,3 +47,12 @@ Final target: **Cloud-verified software release candidate. Physical deployment p
 - Fifteen repository/tool tests PASS, including no-overwrite/symlink behavior and shell syntax; contract generators/links PASS. Preparation and read-only Cloud inspection executed successfully.
 - Server-first rollout, VMware8884→TLS8883 mapping, CA/SAN verification, health, rollback, channel/interface recovery and time failure procedures documented in deploy/m04/README.md.
 - Physical AP/STA, DHCP, chrony service, nftables, service installation/startup and VMware/Pi deployment NOT EXECUTED and remain hardware acceptance items.
+
+### 04.6 — PASS (actual isolated complete pipeline)
+- Full Server verifier with --m04:161 PASS in161.95s, including all131 unit and30 integration cases.
+- Real local authenticated broker→actual Gateway (separately locked venv)→verified upstream TLS→consumer→Influx→Grafana.
+- All six functional profiles, all required negative categories, storage numeric types/tags/source times, same-time distinct IDs, upstream outage, Gateway SIGKILL/restart, exact outbox bytes, replay and Server dedup verified.
+- Device-selectable additive dashboard covers Core, calibrated/raw temperatures, availability/status/sample-age and peripheral-rail monitoring; both device selections query successfully. Legacy dashboard unchanged.
+- Bounded Server workload200 stored /20 duplicates /20 rejects /0 pending, healthy,139.0 confirmed unique messages/s over1.439s (synthetic Cloud burst only).
+- First Grafana startup permission failure repaired by normalizing public assets only. No real credential/runtime state copied; all test volumes retained. Environment resume did not erase verified log evidence.
+- Details and exact command: docs/progress/M04_INTEGRATION.md.

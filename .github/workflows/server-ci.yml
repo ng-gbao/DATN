@@ -54,8 +54,12 @@ jobs:
             exit 1
           fi
 
-      - name: Fresh stack, full live suite, backup/restore and bounded load
-        run: python -m scripts.verify
+      - name: Install separately locked Gateway runtime for full pipeline
+        run: |
+          python -m venv ../Gateway/.venv
+          ../Gateway/.venv/bin/python -m pip install -r ../Gateway/requirements.lock
+      - name: Fresh stack, full pipeline, backup/restore and bounded load
+        run: python -m scripts.verify --m04 --gateway-python ../Gateway/.venv/bin/python
 
       - name: Upload measured synthetic load evidence
         if: success()

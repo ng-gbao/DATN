@@ -26,6 +26,12 @@ def main():
         action="store_true",
         help="Keep disposable stack and files for diagnosis",
     )
+    parser.add_argument(
+        "--m04",
+        action="store_true",
+        help="Include isolated local broker and locked Gateway process",
+    )
+    parser.add_argument("--gateway-python", type=Path)
     args = parser.parse_args()
     name = "datn-verify-" + uuid.uuid4().hex[:10]
     directory = ROOT / "work" / name
@@ -40,8 +46,17 @@ def main():
             "__pycache__",
             ".pytest_cache",
             ".ruff_cache",
+            ".venv",
+            ".local",
+            ".tools",
+            ".m04",
         ),
     )
+    # Public bind-mounted Grafana assets must be readable by its distinct UID,
+    # even when the source checkout uses a private umask. No secret is chmodded.
+    for asset in (directory / "grafana").rglob("*"):
+        asset.chmod(0o755 if asset.is_dir() else 0o644)
+    (directory / "grafana").chmod(0o755)
     # Public contract fixtures only; no parent workspace/runtime state is copied.
     shutil.copytree(
         ROOT.parent / "docs/contracts/m04",
@@ -70,6 +85,15 @@ def main():
     print(f"Disposable project {name} in {directory}", flush=True)
     try:
         run(sys.executable, "scripts/provision.py")
+        if args.m04:
+            from scripts.m04_pipeline import prepare
+
+            gateway_python = Path(
+                os.path.abspath(
+                    args.gateway_python or ROOT.parent / "Gateway/.venv/bin/python"
+                )
+            )
+            prepare(directory, env, gateway_python, free_port())
         # Keep the disposable project's non-secret settings reproducible for
         # diagnosis with ordinary `cd ...; docker compose ...` commands.
         settings = {
@@ -89,6 +113,8 @@ def main():
                 "MQTT_HOST",
             )
         }
+        if args.m04:
+            settings["COMPOSE_PROFILES"] = "m04"
         with (directory / ".env").open("a") as stream:
             stream.write(
                 "\n"
@@ -138,7 +164,7 @@ def main():
     finally:
         if not args.keep:
             subprocess.run(
-                ["docker", "compose", "down", "-v", "--remove-orphans"],
+                ["docker", "compose", "down", "--remove-orphans"],
                 cwd=directory,
                 env=env,
                 check=True,
