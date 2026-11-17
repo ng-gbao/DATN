@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+include/secrets.h
+.env
+.env.*
+*.local.ini
+__pycache__/
