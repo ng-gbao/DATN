@@ -1,0 +1,10 @@
+[Unit]
+Description=DATN Node DHCP only
+Requires=datn-node-ap.service
+After=datn-node-ap.service
+[Service]
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/datn-node-network/dnsmasq.conf --pid-file=
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

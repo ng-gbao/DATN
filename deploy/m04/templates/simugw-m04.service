@@ -1,0 +1,21 @@
+[Unit]
+Description=DATN durable Gateway processing
+Requires=datn-local-broker.service
+After=datn-local-broker.service network-online.target
+[Service]
+User=simugw
+Group=simugw
+WorkingDirectory=/opt/DATN/Gateway
+EnvironmentFile=/etc/simugw/gateway.env
+ExecStart=/opt/DATN/Gateway/.venv/bin/python -m gateway --config /etc/simugw/gateway.toml
+Environment=PYTHONPATH=/opt/DATN/Gateway/src
+StateDirectory=simugw
+LogsDirectory=simugw
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Reviewed DATN Node AP interface (single-radio STA/AP)
+After=NetworkManager.service
+Before=datn-hostapd.service datn-dhcp.service datn-local-broker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /etc/datn-node-network/create-ap.sh --execute
+RemainAfterExit=yes
+# No ExecStop interface deletion; preserve observed state for recovery.
+
+[Install]
+WantedBy=multi-user.target

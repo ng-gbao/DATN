@@ -1,0 +1,10 @@
+[Unit]
+Description=DATN Node WLAN hostapd
+Requires=datn-node-ap.service
+After=datn-node-ap.service
+[Service]
+ExecStart=/usr/sbin/hostapd /etc/datn-node-network/hostapd.conf
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

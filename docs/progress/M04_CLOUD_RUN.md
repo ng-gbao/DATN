@@ -22,13 +22,13 @@
 - Security and both backend workflows passed for 813f83c.
 
 ## Current milestone
-04.5 — qualifying public deployment preparation.
-Current phase: new-directory preparation, read-only preflight and template safety checks.
+04.6 — isolated complete software pipeline.
+Current phase: disposable Node→local broker→Gateway→TLS broker→Server→Influx→Grafana harness.
 Last verified code commit: 813f83c4b651de0fadcf4f63fac4150543713b4f.
 Next exact action: commit verified 04.4 changes, qualify 04.5 preparation, then build isolated full pipeline for 04.6.
 Not executed: physical MQTT/UTC/radio tests, hardware deployment, final release CI.
 Known unresolved software defects: none in verified 04.3.
-Remaining: 04.5 checkpoint, isolated full pipeline 04.6 and release qualification 04.7.
+Remaining: 04.6 end-to-end and dashboard qualification, 04.7 CI/release gate.
 
 Final target: **Cloud-verified software release candidate. Physical deployment pending.**
 04.8 and 05.0 are not in scope.
@@ -40,3 +40,10 @@ Final target: **Cloud-verified software release candidate. Physical deployment p
 - Live retained attempts, fresh subscriptions, legacy retained-store delivery, QoS0 rejection/same-ID QoS1 acceptance independently verified.
 - Auth/ACL/TLS, replay/outbox capacity/atomicity/crash windows and retry regression included.
 - Test collection initially found duplicate module basenames; unique transport-admission test filename fixed collection. No assertion removed.
+
+### 04.5 — PASS (deployment preparation only)
+- Fourteen public templates: persistent AP creation, NetworkManager handoff, same-radio channel policy, hostapd, DHCP-only dnsmasq, synchronized-only chrony, segmented Node WLAN, authenticated AP/loopback broker, Gateway profile and least-privilege service units.
+- Preparation writes only a new directory, rejects existing/symlinked destinations; no credentials generated. Read-only inspection records OBSERVED/UNVERIFIED/UNAVAILABLE, never fabricates readiness.
+- Fifteen repository/tool tests PASS, including no-overwrite/symlink behavior and shell syntax; contract generators/links PASS. Preparation and read-only Cloud inspection executed successfully.
+- Server-first rollout, VMware8884→TLS8883 mapping, CA/SAN verification, health, rollback, channel/interface recovery and time failure procedures documented in deploy/m04/README.md.
+- Physical AP/STA, DHCP, chrony service, nftables, service installation/startup and VMware/Pi deployment NOT EXECUTED and remain hardware acceptance items.
