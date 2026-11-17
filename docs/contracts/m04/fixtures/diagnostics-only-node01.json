@@ -1,0 +1,19 @@
+{
+  "device_id": "node_01",
+  "message_id": "b42cf105-8432-45d8-b97b-f65ef2194b6f",
+  "timestamp": "2026-01-01T00:00:00.120Z",
+  "measurements": {
+    "bme280_present": 0,
+    "bme280_available": 0,
+    "aht2x_present": 0,
+    "aht2x_available": 0,
+    "ens160_present": 0,
+    "ens160_available": 0,
+    "ina219_present": 0,
+    "ina219_available": 0,
+    "ina219_out_of_range": 0,
+    "ens160_status": 255,
+    "ens160_compensation_source_code": 0,
+    "environment_sample_age_ms": 12
+  }
+}

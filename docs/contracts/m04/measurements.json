@@ -1,0 +1,818 @@
+{
+  "contract_id": "datn.m04.telemetry",
+  "revision": "04.1",
+  "status": "target_not_implemented",
+  "baseline_commit": "73b91b39406c071b90faaa06f16e0b619d9679e3",
+  "policy": {
+    "node_payload_max_bytes": 2048,
+    "max_past_seconds": 120,
+    "max_future_seconds": 30,
+    "replay_ttl_seconds": 600,
+    "environment_max_age_ms": 6000,
+    "power_max_age_ms": 2000,
+    "ina219_shunt_ohms": 0.1,
+    "ina219_bus_limit_v": 16,
+    "ina219_shunt_limit_mv": 40,
+    "calibration_offset_limit_c": 20,
+    "diagnostic_flags_are_json_booleans": false,
+    "partial_measurements_allowed": true,
+    "source_timestamp_reader_accepts_legacy_precision": true,
+    "new_publisher_timestamp_fraction_digits": 3,
+    "processed_at_fraction_digits": 3
+  },
+  "device_profiles": {
+    "esp32_c3_combined": {
+      "device_ids": [
+        "node_01"
+      ],
+      "core_fields": [
+        "temperature_c",
+        "humidity_pct",
+        "pressure_hpa",
+        "aht2x_temperature_c",
+        "aht2x_humidity_pct",
+        "aqi",
+        "tvoc_ppb",
+        "eco2_ppm",
+        "ina219_load_voltage_v",
+        "ina219_current_ma",
+        "ina219_power_mw"
+      ],
+      "extended_fields": [
+        "bme280_temperature_calibrated_c",
+        "bme280_temperature_offset_c",
+        "aht2x_temperature_calibrated_c",
+        "aht2x_temperature_offset_c",
+        "ina219_supply_voltage_v",
+        "ina219_shunt_voltage_mv",
+        "bme280_present",
+        "bme280_available",
+        "aht2x_present",
+        "aht2x_available",
+        "ens160_present",
+        "ens160_available",
+        "ina219_present",
+        "ina219_available",
+        "ina219_out_of_range",
+        "ens160_status",
+        "ens160_compensation_source_code",
+        "environment_sample_age_ms",
+        "power_sample_age_ms"
+      ]
+    },
+    "ens160_legacy": {
+      "device_ids": [
+        "node_02"
+      ],
+      "core_fields": [
+        "aqi",
+        "tvoc_ppb",
+        "eco2_ppm"
+      ],
+      "extended_fields": []
+    }
+  },
+  "transmission_profiles": {
+    "core": {
+      "categories": [
+        "core"
+      ],
+      "minimum_physical_fields": 1,
+      "diagnostics_only_allowed": false
+    },
+    "core_extended": {
+      "categories": [
+        "core",
+        "extended"
+      ],
+      "minimum_measurements": 1,
+      "diagnostics_only_allowed": true,
+      "diagnostics_only_requires_anchor": true
+    }
+  },
+  "measurements": [
+    {
+      "name": "temperature_c",
+      "sensor": "bme280",
+      "meaning": "Raw BME280 temperature; never AHT2x fallback or offset-adjusted temperature",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -40,
+      "maximum": 85,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "bme280_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_01"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "humidity_pct",
+      "sensor": "bme280",
+      "meaning": "BME280 relative humidity",
+      "unit": "%RH",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": 0,
+      "maximum": 100,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "bme280_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_01"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "pressure_hpa",
+      "sensor": "bme280",
+      "meaning": "BME280 atmospheric pressure",
+      "unit": "hPa",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": 300,
+      "maximum": 1100,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "bme280_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_01"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "aht2x_temperature_c",
+      "sensor": "aht2x",
+      "meaning": "Raw AHT2x temperature",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -40,
+      "maximum": 85,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "aht2x_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "aht2x_humidity_pct",
+      "sensor": "aht2x",
+      "meaning": "AHT2x relative humidity",
+      "unit": "%RH",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": 0,
+      "maximum": 100,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "aht2x_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "aqi",
+      "sensor": "ens160",
+      "meaning": "ENS160 air-quality category, not a continuous concentration",
+      "unit": "index",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "ensOK true, status == 0, AQI in 1..5; omit during warm-up or invalid status",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined",
+        "ens160_legacy"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_02"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "tvoc_ppb",
+      "sensor": "ens160",
+      "meaning": "ENS160 total volatile organic compounds",
+      "unit": "ppb",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 65000,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "ensOK true and status == 0; independently omit value outside registry bounds",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined",
+        "ens160_legacy"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_02"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "eco2_ppm",
+      "sensor": "ens160",
+      "meaning": "ENS160 equivalent CO2 estimate, not a direct CO2 sensor",
+      "unit": "ppm",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 400,
+      "maximum": 65000,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "ensOK true and status == 0; independently omit value outside registry bounds",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined",
+        "ens160_legacy"
+      ],
+      "category": "core",
+      "compatibility": "existing",
+      "current_device_ids": [
+        "node_02"
+      ],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "ina219_load_voltage_v",
+      "sensor": "ina219",
+      "meaning": "VIN- voltage of downstream peripheral rail relative to ground",
+      "unit": "V",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": 0,
+      "maximum": 16,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false,
+      "availability": "ina219_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "ina219_current_ma",
+      "sensor": "ina219",
+      "meaning": "Signed downstream peripheral rail current, positive VIN+ to VIN-; excludes upstream ESP32 board consumption",
+      "unit": "mA",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -400,
+      "maximum": 400,
+      "minimum_inclusive": false,
+      "maximum_inclusive": false,
+      "availability": "ina219_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "ina219_power_mw",
+      "sensor": "ina219",
+      "meaning": "Signed downstream peripheral rail power = load voltage V * current mA; not total board power",
+      "unit": "mW",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -6400,
+      "maximum": 6400,
+      "minimum_inclusive": false,
+      "maximum_inclusive": false,
+      "availability": "ina219_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "core",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "bme280_temperature_calibrated_c",
+      "sensor": "bme280",
+      "meaning": "Same-sample raw temperature plus configured offset; proposed engineering range",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -60,
+      "maximum": 105,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "bme280_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "bme280_temperature_offset_c",
+      "sensor": "bme280",
+      "meaning": "Configured software offset; observed configuration, not a temperature measurement",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -20,
+      "maximum": 20,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Known current configuration; independent of sensor presence",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "aht2x_temperature_calibrated_c",
+      "sensor": "aht2x",
+      "meaning": "Same-sample raw temperature plus configured offset; proposed engineering range",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -60,
+      "maximum": 105,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "aht2x_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "aht2x_temperature_offset_c",
+      "sensor": "aht2x",
+      "meaning": "Configured software offset; observed configuration, not a temperature measurement",
+      "unit": "degC",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -20,
+      "maximum": 20,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Known current configuration; independent of sensor presence",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "ina219_supply_voltage_v",
+      "sensor": "ina219",
+      "meaning": "Calculated VIN+ = load voltage + shunt voltage / 1000; upstream of measured peripheral rail",
+      "unit": "V",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -0.04,
+      "maximum": 16.04,
+      "minimum_inclusive": false,
+      "maximum_inclusive": false,
+      "availability": "ina219_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "ina219_shunt_voltage_mv",
+      "sensor": "ina219",
+      "meaning": "Signed VIN+ minus VIN- shunt voltage",
+      "unit": "mV",
+      "json_type": "number",
+      "influx_type": "float",
+      "minimum": -40,
+      "maximum": 40,
+      "minimum_inclusive": false,
+      "maximum_inclusive": false,
+      "availability": "ina219_available == 1 at acquisition; omit on failure or stale sample",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": true,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "bme280_present",
+      "sensor": "bme280",
+      "meaning": "I2C address acknowledgment at latest observation; does not prove a valid measurement",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh presence observation; 0 absent, 1 responding; omit if never observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "bme280_available",
+      "sensor": "bme280",
+      "meaning": "Latest completed acquisition passed firmware validity checks; individual contract bounds still apply",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh completed acquisition/status; 0 unavailable, 1 valid; omit if not yet observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "aht2x_present",
+      "sensor": "aht2x",
+      "meaning": "I2C address acknowledgment at latest observation; does not prove a valid measurement",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh presence observation; 0 absent, 1 responding; omit if never observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "aht2x_available",
+      "sensor": "aht2x",
+      "meaning": "Latest completed acquisition passed firmware validity checks; individual contract bounds still apply",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh completed acquisition/status; 0 unavailable, 1 valid; omit if not yet observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ens160_present",
+      "sensor": "ens160",
+      "meaning": "I2C address acknowledgment at latest observation; does not prove a valid measurement",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh presence observation; 0 absent, 1 responding; omit if never observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ens160_available",
+      "sensor": "ens160",
+      "meaning": "Latest completed acquisition passed firmware validity checks; individual contract bounds still apply",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh completed acquisition/status; 0 unavailable, 1 valid; omit if not yet observed",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ina219_present",
+      "sensor": "ina219",
+      "meaning": "I2C address acknowledgment at latest observation; does not prove a valid measurement",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh presence observation; 0 absent, 1 responding; omit if never observed",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ina219_available",
+      "sensor": "ina219",
+      "meaning": "Latest completed acquisition passed firmware validity checks; individual contract bounds still apply",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh completed acquisition/status; 0 unavailable, 1 valid; omit if not yet observed",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ina219_out_of_range",
+      "sensor": "ina219",
+      "meaning": "Latest acquisition exceeded configured bus/shunt range",
+      "unit": "1",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Fresh power acquisition status; 0 no range error, 1 range error; 0 does not imply available",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ens160_status",
+      "sensor": "ens160",
+      "meaning": "Two-bit firmware validity status; 255 explicitly means no successful status read",
+      "unit": "code",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Latest completed environmental cycle; only status 0 permits gas measurements",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": true,
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        255
+      ]
+    },
+    {
+      "name": "ens160_compensation_source_code",
+      "sensor": "ens160",
+      "meaning": "Compensation selection for latest cycle: 0 none, 1 raw AHT2x, 2 raw BME280",
+      "unit": "code",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Known selection in latest completed environmental cycle; none does not reset earlier hardware compensation",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": false,
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "environment_sample_age_ms",
+      "sensor": "sampling",
+      "meaning": "Snapshot time minus latest completed environmental batch time; shared batch, not individual conversion times",
+      "unit": "ms",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Completed environmental batch timestamp exists; omit before first completion",
+      "freshness_group": "environment",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": false
+    },
+    {
+      "name": "power_sample_age_ms",
+      "sensor": "sampling",
+      "meaning": "Snapshot time minus latest successful power conversion completion",
+      "unit": "ms",
+      "json_type": "integer",
+      "influx_type": "integer",
+      "minimum": 0,
+      "maximum": 2000,
+      "minimum_inclusive": true,
+      "maximum_inclusive": true,
+      "availability": "Successful power sample timestamp exists and is fresh; omit after failure or before first success",
+      "freshness_group": "power",
+      "device_profiles": [
+        "esp32_c3_combined"
+      ],
+      "category": "extended",
+      "compatibility": "proposed",
+      "current_device_ids": [],
+      "physical_value": false,
+      "diagnostics_only_anchor": false
+    }
+  ]
+}

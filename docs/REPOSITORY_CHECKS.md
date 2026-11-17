@@ -1,5 +1,9 @@
 # Reproducible repository checks
 
+The [Milestone 04.1 MQTT contract](contracts/m04/README.md) has an offline
+registry/fixture check: `python3 -B tools/check_m04_contract.py`. Its regressions
+run in the existing tools unittest discovery below; no live services are used.
+
 Run from `/home/shazy/DATN` or the root of another clone. These checks do not
 require live credentials, use production brokers, or operate Docker volumes.
 
