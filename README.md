@@ -97,3 +97,17 @@ broker/service tests and the bounded milestone scripts are local operational
 tests and must be scheduled deliberately. The latter add synthetic telemetry and
 verify actual Influx persistence and Grafana queries. See the migration report
 for executed results and backup/rollback details.
+
+## M04 cloud release candidate
+
+The [campaign checkpoint](docs/progress/M04_CLOUD_RUN.md) records sequential
+04.3–04.7 verification. [Integration evidence](docs/progress/M04_INTEGRATION.md)
+uses isolated resources only. [Deployment preparation](deploy/m04/README.md)
+never installs services or changes hardware networking. Firmware
+[MQTT behavior](Node/MQTT.md) preserves OTA/HTTP/sensor/OLED operation.
+
+Fast feedback: `python3 tools/verify_release.py`. Complete local gate (requires
+PlatformIO registry access): `python3 tools/verify_release.py --full`.
+Cloud firmware builds and all release workflows must pass before qualification.
+**Cloud-verified software release candidate. Physical deployment pending.**
+This does not complete Milestone04.8 or05.0.

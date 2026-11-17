@@ -3,14 +3,8 @@ name: Node CI
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'Node/**'
-      - '.github/workflows/node-ci.yml'
   push:
     branches: [main]
-    paths:
-      - 'Node/**'
-      - '.github/workflows/node-ci.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,8 +29,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install PlatformIO Core
-        run: python -m pip install platformio==6.2.0
+          cache: pip
+          cache-dependency-path: Node/requirements-build.txt
+      - name: Cache public PlatformIO dependencies only
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio/packages
+            ~/.platformio/platforms
+            Node/.pio/libdeps
+          key: ${{ runner.os }}-pio-${{ hashFiles('Node/platformio.ini', 'Node/requirements-build.txt') }}
+      - name: Install pinned PlatformIO Core
+        run: python -m pip install -r requirements-build.txt
       - name: Create compile-only private configuration
         run: cp include/secrets.example.h include/secrets.h
       - name: Build USB firmware and resolve dependencies
@@ -47,6 +51,10 @@ jobs:
         run: |
           python ../tools/generate_node_contract.py --check
           python test/run_host.py
+      - name: Record firmware digests and resolved toolchain
+        run: |
+          sha256sum .pio/build/usb/firmware.bin .pio/build/ota/firmware.bin > .pio/firmware-SHA256SUMS
+          pio pkg list -e usb > .pio/resolved-packages.txt
       - name: Publish USB and OTA firmware build evidence
         uses: actions/upload-artifact@v4
         with:
@@ -54,4 +62,6 @@ jobs:
           path: |
             Node/.pio/build/usb/firmware.bin
             Node/.pio/build/ota/firmware.bin
+            Node/.pio/firmware-SHA256SUMS
+            Node/.pio/resolved-packages.txt
           if-no-files-found: error

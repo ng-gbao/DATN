@@ -24,8 +24,8 @@
 ## Current milestone
 04.7 — CI optimization and release qualification.
 Current phase: safe dependency caches, final complete regression and CI evidence.
-Last verified code commit: 813f83c4b651de0fadcf4f63fac4150543713b4f.
-Next exact action: commit verified 04.4 changes, qualify 04.5 preparation, then build isolated full pipeline for 04.6.
+Last verified code commit: 2ca88f2583cb3df922f8be28ebc32089eae41282 (M04.6).
+Next exact action: push the 04.7 release-gate checkpoint, inspect all four CI results, repair failures, record final qualification and mark PR ready only after green.
 Not executed: physical MQTT/UTC/radio tests, hardware deployment, final release CI.
 Known unresolved software defects: none in verified 04.3.
 Remaining: 04.7 complete release gate and final CI; hardware deployment remains pending.
@@ -56,3 +56,11 @@ Final target: **Cloud-verified software release candidate. Physical deployment p
 - Bounded Server workload200 stored /20 duplicates /20 rejects /0 pending, healthy,139.0 confirmed unique messages/s over1.439s (synthetic Cloud burst only).
 - First Grafana startup permission failure repaired by normalizing public assets only. No real credential/runtime state copied; all test volumes retained. Environment resume did not erase verified log evidence.
 - Details and exact command: docs/progress/M04_INTEGRATION.md.
+
+### 04.7 — IN PROGRESS (release CI pending)
+- Fast gate PASS:18 repository/tool tests,42 Node host scenarios,185 Gateway unit tests,131 Server unit tests, target contract, generated runtime/Node/dashboard consistency, lint and194 links.
+- Full local history security scan/self-test PASS; staged scan required before release commit.
+- Safe public PlatformIO dependency cache and Node pip cache added; Server pip cache includes Gateway lock. No private header/compiled-object cache. Security obsolete runs cancel safely; independent workflows remain concurrent.
+- Branch protection/rulesets403: administrative policy unavailable. No new path skipping; Node workflow always reports its existing named check. No speedup claimed yet.
+- Browser logged in/rendered additive M04 dashboard:18 visible queries,0 errors. Actual all-panel API coverage already passed for both devices.
+- Final release instructions, exact commands, checkpoint/file inventory, roll-forward/rollback and hardware checklist: docs/progress/M04_RELEASE.md.
