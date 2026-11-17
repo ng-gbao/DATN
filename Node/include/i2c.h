@@ -77,4 +77,3 @@ void scanI2C();
 void updateI2C();
 void printDiagnostics();
 }  // namespace I2C
-
