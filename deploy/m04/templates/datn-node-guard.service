@@ -1,0 +1,14 @@
+[Unit]
+Description=Reviewed additive DATN Node segmentation (never flush existing policy)
+Requires=datn-node-ap.service
+After=datn-node-ap.service
+Before=datn-local-broker.service datn-dhcp.service simugw-m04.service
+[Service]
+Type=oneshot
+# An existing table needs operator reconciliation; never replace it silently.
+ExecStartPre=/bin/sh -c '! /usr/sbin/nft list table inet datn_node_guard >/dev/null 2>&1'
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/datn-node-guard.nft
+RemainAfterExit=yes
+# No ExecStop: stopping this unit must not remove an active guard.
+[Install]
+WantedBy=multi-user.target

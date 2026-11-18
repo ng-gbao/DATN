@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -55,6 +56,9 @@ jobs:
         run: |
           sha256sum .pio/build/usb/firmware.bin .pio/build/ota/firmware.bin > .pio/firmware-SHA256SUMS
           pio pkg list -e usb > .pio/resolved-packages.txt
+      - name: Verify release source, templates and firmware checksums
+        working-directory: .
+        run: python -m deploy.m04.release --firmware-directory Node/.pio --artifact-commit "$(git rev-parse HEAD)" --output Node/.pio/release.json
       - name: Publish USB and OTA firmware build evidence
         uses: actions/upload-artifact@v4
         with:
@@ -64,4 +68,5 @@ jobs:
             Node/.pio/build/ota/firmware.bin
             Node/.pio/firmware-SHA256SUMS
             Node/.pio/resolved-packages.txt
+            Node/.pio/release.json
           if-no-files-found: error

@@ -138,3 +138,27 @@ Software qualification: `python3 -m unittest discover -s tools -p 'test_*.py'`;
 `python3 deploy/m04/prepare.py --output NEW_DIRECTORY`; shell syntax is tested.
 Physical radio, DHCP, chrony serving, privileged firewall rules, startup ordering,
 reboot persistence and VMware connectivity remain hardware acceptance items.
+
+## M04.8–04.9 operator package
+
+The [M05 rollout runbook](../../docs/deployment/M05_HARDWARE_ROLLOUT.md) gives the
+Server → Pi → ESP32 sequence, private configuration, backups and rollback.
+`python3.13 -m deploy.m04.validate` validates a prepared public package;
+`python3.13 -m deploy.m04.install --directory NEW_PREPARED_DIRECTORY` prints a
+no-overwrite installation plan. `python3.13 -m deploy.m04.activate` prints the
+separately gated activation commands. Execution is reserved for operator-approved
+M05 on hardware; neither tool installs or starts anything by default.
+
+Copy [acceptance.example.toml](acceptance.example.toml) privately and resolve the
+actual host's paths/endpoints. `python3.13 -m deploy.m04.acceptance --config PATH
+--group server --group gateway --group node --json` performs only read-only probes.
+Choose groups independently; unavailable remote evidence remains UNVERIFIED.
+End-to-end checks take a real observed UUID/device/time; no telemetry is published.
+Reports contain statuses/guidance, not raw private configuration or credentials.
+
+`python3.13 -m deploy.m04.release` inventories the actual clean source, contract
+and public template hashes. Optional firmware/checksum/provenance and image
+arguments add observed artifact identities; missing evidence stays UNVERIFIED.
+Node CI uploads a source/firmware manifest with both compile-only firmware images.
+The installer refuses existing differing files, so manual experimental APs must
+be reconciled first. Activation also refuses active legacy service owners.
