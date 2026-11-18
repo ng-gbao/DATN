@@ -2,8 +2,12 @@
 
 **Cloud-verified software release candidate. Physical deployment pending.**
 
-Qualification is conditional on the final release workflows being green; the
-live CI result and exact head are recorded in M04_CLOUD_RUN.md and PR11.
+Milestone 04.7 software qualification is **PASS** for implementation checkpoint
+`d067c32d53700166a8b13bc4e2e0f8f2465f94eb`. All four GitHub workflows, their job
+steps and expected artifacts were verified live on 2026-11-18. See the
+[campaign report](M04_CLOUD_RUN.md) for exact CI links, counts and limitations.
+The subsequent closeout edits reports only; its head must have green checks
+before PR #11 is marked ready for review.
 This does not complete04.8 or05.0. No auto-merge or hardware deployment is enabled.
 
 ## Milestone inventory and evidence
@@ -14,10 +18,10 @@ This does not complete04.8 or05.0. No auto-merge or hardware deployment is enabl
 | 04.4 | 1a54c88 |185 unit /220 full isolated Gateway PASS;2 installed-systemd deselected |
 | 04.5 | 164a4e3 | new-directory/no-overwrite preparation,14 public templates, read-only inspection and15 repository checks PASS |
 | 04.6 | 2ca88f2583cb3df922f8be28ebc32089eae41282 |161 Server cases PASS, including30 live integration; full source-to-Grafana pipeline, typed storage, restart/outbox/inbox and dashboard selection |
-| 04.7 | final CI/checkpoint recorded in campaign log |18 repository checks, fast feedback gate, full security/history scan and final CI required |
+| 04.7 | d067c32d53700166a8b13bc4e2e0f8f2465f94eb | All four workflows PASS; 18 repository checks, firmware/host/backend/pipeline gates, full security/history and artifacts verified |
 
-Baseline is64d6bca8f88b685b5256f27d9aea16f3558fbb8a; prerequisite PR10 is merged
-and its expected headad8ef660c4dafd5c3bca5ffcf06c4958aba85aad is verified ancestry.
+Baseline is `64d6bca8f88b685b5256f27d9aea16f3558fbb8a`; prerequisite PR #10 is merged
+and its expected head `ad8ef660c4dafd5c3bca5ffcf06c4958aba85aad` is verified ancestry.
 The pre-existing audit is absent from the fresh Cloud checkout; no existing audit
 file was changed/deleted, and its historical hash is not presented as reverified.
 
@@ -76,8 +80,9 @@ be inspected safely. Cheap unit checks remain at fast and packaging gates.
 Observed cold dependency/build baseline for identical firmware source813f83c:
 USB167.04s, OTA69.13s on Ubuntu24.04 GitHub runner, platform8.0.0, Arduino3.3.12,
 RISC-V toolchain14.2.0+20260121. Later cache observations belong in the campaign
-log with the actual run/commit. No speedup is claimed without comparable data;
-runner/network variation and fresh build work remain. Gateway baseline212 cases
+log with the actual run/commit. The qualified d067c32 run also reported a dependency-cache miss, then saved it;
+USB took 176.06s and OTA 52.36s. Neither cold result demonstrates a cache speedup.
+Runner/network variation and fresh build work remain. Gateway baseline212 cases
 81.60s versus extended220 cases88.28s is different work, not a speedup comparison.
 
 ## Hardware prerequisites and acceptance
@@ -117,3 +122,21 @@ credential, production sensor data or live history was modified. Generated test
 volumes are retained, including restore-test volumes. Native/physical deployment,
 privileged nftables validation and actual Wi-Fi/time/OTA acquisition acceptance
 are explicitly not Cloud-tested.
+
+## Review disposition
+
+All software milestones 04.3–04.7 are implemented, unit/host-tested,
+integration-tested and CI-verified at the qualified checkpoint. The final report
+closeout is documentation only and receives its own PR checks before readiness.
+No software release blocker remains in the executed acceptance evidence.
+
+Hardware-tested: **not claimed**. Physical ESP32-C3/Pi/Ubuntu deployment,
+AP/STA/DHCP/NTP/VMware/firewall validation, real sensor calibration and installed
+systemd/reboot acceptance remain pending deliberate hardware qualification.
+Local PlatformIO network access and branch-protection administration remain
+unavailable; neither was bypassed. The separate historical untracked audit was
+not available in this clone and cannot be independently hash-certified.
+
+The Server-first checklist, rollback instructions, durable-state protections and
+remaining hardware prerequisites above remain mandatory for any later rollout.
+PR #11 must remain unmerged for technical review. No 04.8/05.0 completion is claimed.
