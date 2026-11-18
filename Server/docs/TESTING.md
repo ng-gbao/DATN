@@ -14,12 +14,12 @@ work/venv/bin/python -m scripts.verify
 generates fresh credentials/certificates, uses unique project/image names and
 available loopback ports, overrides org/bucket names to exercise configuration,
 builds/starts the complete stack, runs all tests and the bounded load smoke, then
-removes only its disposable project's containers/volumes. Existing deployments
+removes only its disposable project's containers/networks and retains all volumes. Existing deployments
 are untouched. On failure it prints bounded diagnostics. `--keep` retains the
 test project for diagnosis; the printed directory and project name identify it.
 Its ignored `.env` records the selected ports/project/image; use `cd` into that
-directory before inspecting it with Compose. Clean up with `docker compose down -v`
-from that disposable directory when done.
+directory before inspecting it with Compose. Stop its containers with `docker compose down`
+from that disposable directory when done; volume deletion requires a separate operator decision.
 Behind a trusted development proxy pass `--build-ca /path/to/ca-bundle.pem`;
 TLS validation remains enabled. CI runs the same runner on Ubuntu 24.04.
 
@@ -92,3 +92,12 @@ Cloud Docker tests exercise software on a single host. Ubuntu/VMware host setup,
 real firewall rules, remote Pi networking, production CA issuance and real sensor
 operation require verification on the deployment hardware. No public deployment
 or external infrastructure changes are part of this PR.
+
+## M04 complete-pipeline qualification
+
+Use `python -m scripts.verify --m04 --gateway-python ../Gateway/.venv/bin/python`
+from Server after installing the separately locked Gateway environment. The
+isolated runner copies only public Gateway runtime/configuration, creates new
+local broker credentials, runs the actual Gateway process and verifies complete
+source-to-Grafana behavior. Both source and restore-test Docker volumes remain.
+See [campaign integration evidence](../../docs/progress/M04_INTEGRATION.md).

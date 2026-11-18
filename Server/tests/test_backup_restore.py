@@ -50,6 +50,7 @@ def test_offline_backup_and_restore_into_new_project(monkeypatch):
     target = "datn-restore-" + uuid.uuid4().hex[:10]
     env = {
         **os.environ,
+        "COMPOSE_PROFILES": "",
         "MQTT_PORT": str(free_port()),
         "GRAFANA_PORT": str(free_port()),
     }
@@ -130,5 +131,5 @@ def test_offline_backup_and_restore_into_new_project(monkeypatch):
             )
     finally:
         subprocess.run(
-            [*compose, "down", "-v", "--remove-orphans"], cwd=ROOT, env=env, check=True
+            [*compose, "down", "--remove-orphans"], cwd=ROOT, env=env, check=True
         )

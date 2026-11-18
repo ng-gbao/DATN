@@ -1,0 +1,14 @@
+# Merge through the existing Gateway config loader; do not replace common.toml.
+[local_mqtt]
+host = "127.0.0.1"
+port = 1883
+[server_mqtt]
+host = "REPLACE_WITH_VERIFIED_SERVER_SAN_HOSTNAME"
+# Existing DATN VMware mapping: host 8884 -> container TLS listener 8883.
+port = 8884
+tls_enabled = true
+ca_cert_path = "/etc/simugw/server-ca.crt"
+[replay]
+sqlite_path = "/var/lib/simugw/replay.sqlite3"
+[logging]
+log_path = "/var/log/simugw/gateway.jsonl"

@@ -6,6 +6,7 @@
 #include "power_monitor.h"
 #include "display.h"
 #include "led.h"
+#include "mqtt.h"
 
 constexpr char FIRMWARE_VERSION[] = "1.2.0";
 
@@ -47,6 +48,7 @@ void setup() {
     Sensors::begin();
     PowerMonitor::begin();
     Display::begin();
+    NodeMqtt::begin();
 }
 
 void loop() {
@@ -55,6 +57,7 @@ void loop() {
     Sensors::update();
     PowerMonitor::update();
     Display::update();
+    NodeMqtt::update();
     I2C::updateI2C();
     LED::update();
     delay(2);

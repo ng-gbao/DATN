@@ -4,3 +4,8 @@ secrets
 work
 **/__pycache__
 .pytest_cache
+
+.m04
+.venv
+.local
+.tools

@@ -86,7 +86,7 @@ class Processor:
                                        outcome="rejected", reason_code=reason, count=count,
                                        latency_ms=0))
 
-    def process(self, topic, payload):
+    def process(self, topic, payload, qos=1, retain=False):
         start = self.clock()
         self.counts["received"] += 1
         device = mid = None
@@ -110,6 +110,10 @@ class Processor:
             return result("UNKNOWN_DEVICE")
         if not self.buckets[device].take():
             return result("RATE_LIMIT_EXCEEDED")
+        if qos != 1:
+            return result("SOURCE_QOS_NOT_SUPPORTED")
+        if retain:
+            return result("RETAINED_PUBLICATION")
         if len(payload) > self.c["validation"]["max_payload_bytes"]:
             return result("PAYLOAD_TOO_LARGE")
         try:

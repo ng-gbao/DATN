@@ -37,11 +37,11 @@ def main():
     try:
         while not stop:
             try:
-                topic, payload = messages.get(timeout=processor.wait_timeout(config["outbox"]["poll_interval_seconds"]))
+                topic, payload, qos, retain = messages.get(timeout=processor.wait_timeout(config["outbox"]["poll_interval_seconds"]))
             except queue.Empty:
                 pass
             else:
-                processor.process(topic, payload)
+                processor.process(topic, payload, qos, retain)
             for reason, count in messages.rejected().items():
                 processor.reject_ingress(reason, count)
             processor.drain()

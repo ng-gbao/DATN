@@ -1,0 +1,17 @@
+[Unit]
+Description=DATN authenticated Node-facing MQTT
+Requires=datn-node-ap.service
+After=datn-node-ap.service
+[Service]
+User=mosquitto
+Group=mosquitto
+ExecStart=/usr/sbin/mosquitto -c /etc/datn-node-network/mosquitto.conf
+StateDirectory=datn-local-broker
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

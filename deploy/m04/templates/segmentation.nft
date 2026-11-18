@@ -1,0 +1,16 @@
+# Review against existing firewall policy; never flush the current ruleset.
+table inet datn_node_guard {
+  chain input {
+    type filter hook input priority 0; policy accept;
+    iifname "wlan1" ct state established,related accept
+    iifname "wlan1" udp dport { 67, 123, 5353 } accept
+    iifname "wlan1" tcp dport 1883 accept
+    iifname "wlan1" ip protocol icmp accept
+    iifname "wlan1" drop
+  }
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    iifname "wlan1" oifname "wlan0" drop
+    iifname "wlan0" oifname "wlan1" ct state new drop
+  }
+}

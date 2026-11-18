@@ -59,14 +59,14 @@ import queue
 
 def test_F03_queue_bytes_burst_and_oversize():
     q = Ingress(2048, 5000, 1000)
-    msg = SimpleNamespace(topic='node/node_01/data', payload=b'x'*2048)
+    msg = SimpleNamespace(topic='node/node_01/data', payload=b'x'*2048, qos=1, retain=False)
     assert q.put(msg) and q.put(msg)
     assert not q.put(msg)
-    assert not q.put(SimpleNamespace(topic=msg.topic, payload=b'x'*2049))
+    assert not q.put(SimpleNamespace(topic=msg.topic, payload=b'x'*2049, qos=1, retain=False))
     assert q.summary()['peak_queued_bytes'] <= 5000
     assert q.rejected() == {'INGRESS_QUEUE_FULL':1, 'PAYLOAD_TOO_LARGE':1}
     assert q.rejected() == {}
-    assert q.get() == (msg.topic,msg.payload)
+    assert q.get() == (msg.topic,msg.payload,1,False)
     assert q.put(msg)
     q.get(); q.get()
     assert q.summary()['queued_bytes'] == 0
@@ -74,7 +74,7 @@ def test_F03_queue_bytes_burst_and_oversize():
 
 def test_F03_queue_count_and_accounting(config):
     q = Ingress(2048, 100000, 1)
-    msg = SimpleNamespace(topic='node/node_01/data', payload=b'{')
+    msg = SimpleNamespace(topic='node/node_01/data', payload=b'{', qos=1, retain=False)
     assert q.put(msg)
     for _ in range(10000): assert not q.put(msg)
     p = Processor(config, lambda d:pytest.fail('Rejected ingress forwarded'))
