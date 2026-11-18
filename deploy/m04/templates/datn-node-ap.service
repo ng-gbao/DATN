@@ -1,12 +1,16 @@
 [Unit]
 Description=Reviewed DATN Node AP interface (single-radio STA/AP)
-After=NetworkManager.service
+After=NetworkManager.service network-online.target
+Requires=NetworkManager.service
+Wants=network-online.target NetworkManager-wait-online.service
 Before=datn-hostapd.service datn-dhcp.service datn-local-broker.service
 
 [Service]
 Type=oneshot
 ExecStart=/bin/sh /etc/datn-node-network/create-ap.sh --execute
 RemainAfterExit=yes
+Restart=on-failure
+RestartSec=10
 # No ExecStop interface deletion; preserve observed state for recovery.
 
 [Install]

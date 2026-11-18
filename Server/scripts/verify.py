@@ -32,7 +32,10 @@ def main():
         help="Include isolated local broker and locked Gateway process",
     )
     parser.add_argument("--gateway-python", type=Path)
+    parser.add_argument("--rehearsal", action="store_true", help="Also qualify isolated service replacement, shutdown and retained volumes")
     args = parser.parse_args()
+    if args.rehearsal and not args.m04:
+        parser.error("--rehearsal requires --m04 and its isolated Gateway")
     name = "datn-verify-" + uuid.uuid4().hex[:10]
     directory = ROOT / "work" / name
     shutil.copytree(
@@ -77,6 +80,8 @@ def main():
         "MQTT_BIND_ADDRESS": "127.0.0.1",
         "GRAFANA_BIND_ADDRESS": "127.0.0.1",
         "MQTT_HOST": "mosquitto",
+        "RUN_DEPLOYMENT_REHEARSAL": "1" if args.rehearsal else "0",
+        "M04_OPERATOR_ROOT": str(ROOT.parent),
     }
 
     def run(*command, **kwargs):

@@ -1,7 +1,7 @@
 [Unit]
 Description=DATN authenticated Node-facing MQTT
-Requires=datn-node-ap.service
-After=datn-node-ap.service
+Requires=datn-node-ap.service datn-node-guard.service
+After=datn-node-ap.service datn-node-guard.service
 [Service]
 User=mosquitto
 Group=mosquitto

@@ -56,13 +56,18 @@ def test_replay_expiry(config):
     assert p.process("node/node_01/data",json.dumps(raw).encode())=="FORWARDED_CONFIRMED"
     p.close()
 
-def test_AT18_independent_quota(processor):
-    p,out=processor
+def test_AT18_independent_quota(config):
+    # Quota isolation is a zero-elapsed burst. Disk/CPU scheduling must not
+    # refill the bucket while the test constructs eleven durable messages.
+    p=Processor(config,lambda data:"FORWARDED_CONFIRMED",clock=lambda:0.)
     rng=random.Random(20)
-    reasons=[p.process("node/node_01/data",payload(rng=rng)) for _ in range(11)]
-    assert reasons.count("FORWARDED_CONFIRMED")==10
-    assert reasons[-1]=="RATE_LIMIT_EXCEEDED"
-    assert p.process("node/node_02/data",payload("node_02",rng))=="FORWARDED_CONFIRMED"
+    try:
+        reasons=[p.process("node/node_01/data",payload(rng=rng)) for _ in range(11)]
+        assert reasons.count("FORWARDED_CONFIRMED")==10
+        assert reasons[-1]=="RATE_LIMIT_EXCEEDED"
+        assert p.process("node/node_02/data",payload("node_02",rng))=="FORWARDED_CONFIRMED"
+    finally:
+        p.close()
 
 def test_forward_failure_accounting(config):
     p=Processor(config,lambda d:"FORWARD_TIMEOUT")

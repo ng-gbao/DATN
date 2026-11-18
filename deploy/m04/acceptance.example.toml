@@ -1,0 +1,32 @@
+# Copy privately, chmod0600, and resolve on each intended host. No publishing occurs.
+# Missing local evidence stays UNVERIFIED; run each role on its own host.
+[server]
+directory = "/opt/DATN/Server"
+project = "datn-server"
+expected_host_port = 8884
+bucket = "telemetry"
+grafana_url = "http://127.0.0.1:3000"
+grafana_username = "admin"
+grafana_password_file = "/opt/DATN/Server/secrets/grafana_password"
+[server.mqtt]
+host = "REPLACE_WITH_VERIFIED_SAN_HOSTNAME"
+port = 8884
+tls = true
+ca_file = "/etc/simugw/server-ca.crt"
+username = "gateway"
+password_file = "/etc/simugw/acceptance-upstream-password"
+[gateway]
+python = "/opt/DATN/Gateway/.venv/bin/python"
+summary_file = "/var/log/simugw/gateway.summary.json"
+events_file = "/var/log/simugw/gateway.jsonl"
+leases_file = "/var/lib/misc/dnsmasq.leases"
+[gateway.mqtt]
+host = "127.0.0.1"
+port = 1883
+tls = false
+username = "gateway_local"
+password_file = "/etc/simugw/acceptance-local-password"
+[node]
+url = "http://REPLACE_WITH_OBSERVED_DHCP_ADDRESS"
+expected_version = "1.2.0"
+required_sensors = ["bme280", "aht2x", "ens160"]

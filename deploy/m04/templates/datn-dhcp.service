@@ -1,7 +1,7 @@
 [Unit]
 Description=DATN Node DHCP only
-Requires=datn-node-ap.service
-After=datn-node-ap.service
+Requires=datn-node-ap.service datn-hostapd.service datn-node-guard.service
+After=datn-node-ap.service datn-hostapd.service datn-node-guard.service
 [Service]
 ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/datn-node-network/dnsmasq.conf --pid-file=
 Restart=on-failure

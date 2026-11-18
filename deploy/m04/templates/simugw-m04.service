@@ -1,12 +1,14 @@
 [Unit]
 Description=DATN durable Gateway processing
 Requires=datn-local-broker.service
-After=datn-local-broker.service network-online.target
+Wants=network-online.target chrony.service
+After=datn-local-broker.service network-online.target chrony.service
 [Service]
 User=simugw
 Group=simugw
 WorkingDirectory=/opt/DATN/Gateway
 EnvironmentFile=/etc/simugw/gateway.env
+ExecStartPre=/usr/bin/chronyc waitsync 1 0.5
 ExecStart=/opt/DATN/Gateway/.venv/bin/python -m gateway --config /etc/simugw/gateway.toml
 Environment=PYTHONPATH=/opt/DATN/Gateway/src
 StateDirectory=simugw
