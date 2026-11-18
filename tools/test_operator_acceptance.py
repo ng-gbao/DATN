@@ -60,7 +60,9 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(values["e2e.grafana_query"], "PASS")
 
     def test_partial_visibility_and_missing_configuration(self):
-        values = a.checks({}, ["server", "gateway", "node", "e2e"])
+        # Fixture absence must not depend on chrony/ss installed on the CI host.
+        with patch.object(a, "run", side_effect=FileNotFoundError()):
+            values = a.checks({}, ["server", "gateway", "node", "e2e"])
         self.assertNotIn("PASS", [v["status"] for v in values])
         self.assertIn("UNVERIFIED", [v["status"] for v in values])
 
