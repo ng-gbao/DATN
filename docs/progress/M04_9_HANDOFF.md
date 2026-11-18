@@ -1,8 +1,12 @@
 # M04.9 physical deployment handoff
 
-Implementation and focused fixture qualification are complete. Final release
-qualification remains pending exact-head CI and firmware artifact verification;
-the campaign checkpoint records that gate. M05 physical deployment is NOT STARTED.
+**M04.8–M04.9: Cloud-verified deployment readiness. PASS.**
+**M05.0: Physical hardware deployment pending.**
+
+Qualified implementation:d00582f361c830fd365345631c19ab06d75b04b8, all four
+workflows PASS. The [campaign checkpoint](M04_8_9_CLOUD_RUN.md) records exact CI
+links, counts, artifact identities, fixes and limitations. A report-only closeout
+must retain green checks before review readiness. Physical deployment is NOT STARTED.
 
 ## Deliverable package
 
@@ -47,7 +51,7 @@ only with mocks, never against Cloud systemd.
 M04.8 component evidence:220 Gateway PASS/2 installed-systemd deselected,42 Node
 host scenarios,161 previous Server tests plus repaired operational test PASS;
 all11 live Server/e2e operator probes PASS, lint/contract/generators/links PASS.
-Final complete CI repeats the expanded162-case Server suite and real USB/OTA builds.
+Final complete CI passed all162 Server cases together and real USB/OTA builds.
 Local PlatformIO registry is blocked; no local firmware compilation is claimed.
 
 Unavailable in Cloud: physical radio/regulatory/channel combinations, actual Pi

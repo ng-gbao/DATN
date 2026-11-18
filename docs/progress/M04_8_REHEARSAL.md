@@ -1,5 +1,10 @@
 # M04.8 deployment rehearsal
 
+**M04.8: PASS (Cloud software rehearsal).** Final combined CI at
+d00582f361c830fd365345631c19ab06d75b04b8 passed all162 Server cases together,
+220 Gateway cases,42 Node host cases, USB/OTA builds and security/tool checks.
+Exact links are in the [campaign checkpoint](M04_8_9_CLOUD_RUN.md).
+
 Software rehearsal qualified on 2026-11-18 in managed Debian13 x86-64 Cloud;
 physical Pi/Ubuntu VMware/ESP32 deployment is not claimed. PR #11 remains unchanged
 at95646bb; this branch depends on it while it remains unmerged.
@@ -31,7 +36,7 @@ directories. The stored data was unchanged. Both causes were fixed: compare all
 stored event fields/tags/types, excluding only query metadata; recognize private
 ancestor protection without chmod/copying existing secrets. A focused real
 operational rerun then **passed in62.33s** with all11 Server/end-to-end operator
-probes PASS. Final CI repeats all162 cases together; no failing assertion is skipped.
+probes PASS. Final CI passed all162 cases together; no failing assertion is skipped.
 
 The Gateway quota unit test exposed wall-clock refill under concurrent Docker
 load. It now injects a fixed monotonic clock for the zero-elapsed per-device burst,
