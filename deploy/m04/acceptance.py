@@ -3,7 +3,7 @@
 import argparse
 import base64
 import csv
-from datetime import datetime, timezone
+from datetime import datetime
 import io
 import ipaddress
 import json
