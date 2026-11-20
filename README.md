@@ -1,4 +1,4 @@
-# DATN — IoT graduation thesis
+# DATN: IoT Node - IoT Gateway - Server
 
 One repository contains three independently deployed components:
 
