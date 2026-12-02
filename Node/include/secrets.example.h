@@ -1,6 +1,6 @@
 #pragma once
 
-// Copy to secrets.h only if it is absent; keep all five string macros defined.
+// Copy to secrets.h only if it is absent; keep all string macros defined.
 // secrets.h is Git-ignored. Never commit Wi-Fi passwords or OTA passwords/hashes.
 // Empty credentials let the firmware compile with Wi-Fi and OTA disabled.
 #define WIFI_SSID ""
@@ -15,3 +15,9 @@
 // satisfy the configured uploader's hash check. See ../C3_firmware.md.
 #define OTA_PASSWORD_HASH ""
 #define OTA_PASSWORD ""
+
+// MQTT username must equal device ID. Use the existing Local Mosquitto password.
+// Empty password disables telemetry; Wi-Fi, sensors, HTTP and OTA still work.
+#define MQTT_DEVICE_ID "node_01"
+#define MQTT_USERNAME "node_01"
+#define MQTT_PASSWORD ""

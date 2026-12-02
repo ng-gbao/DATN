@@ -6,8 +6,9 @@
 #include "power_monitor.h"
 #include "display.h"
 #include "led.h"
+#include "telemetry.h"
 
-constexpr char FIRMWARE_VERSION[] = "1.2.0";
+constexpr char FIRMWARE_VERSION[] = "1.3.0";
 
 namespace {
 bool buttonDiagnostics = false;
@@ -47,6 +48,7 @@ void setup() {
     Sensors::begin();
     PowerMonitor::begin();
     Display::begin();
+    telemetryBegin();
 }
 
 void loop() {
@@ -54,6 +56,7 @@ void loop() {
     handleDiagnostics();
     Sensors::update();
     PowerMonitor::update();
+    telemetryUpdate();
     Display::update();
     I2C::updateI2C();
     LED::update();
