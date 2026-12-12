@@ -3,7 +3,7 @@
 One repository contains three independently deployed components:
 
 ```text
-Node/ (future ESP32 firmware; Python mocks available today)
+Node/ (ESP32-C3 firmware 1.3.0, physical sensor telemetry)
   → Gateway/ local authenticated MQTT → validation and replay protection
   → SQLite durable outbox → verified MQTT TLS
   → Server/ Mosquitto → durable consumer → InfluxDB → Grafana
@@ -11,15 +11,22 @@ Node/ (future ESP32 firmware; Python mocks available today)
 
 | Directory | Purpose | Deployment |
 | --- | --- | --- |
-| [Gateway](Gateway/README.md) | Processing, security checks, durable forwarding, mock nodes and tests | Python 3.13, Mosquitto, three systemd user services on this VM; Raspberry Pi target |
+| [Gateway](Gateway/README.md) | Processing, security checks, durable forwarding, mock nodes and tests | Raspberry Pi native runtime `/opt/simugw`; VM simulation retained |
 | [Server](Server/README.md) | MQTT TLS, consumer, telemetry storage and dashboards | Docker Compose project `datn-server` |
-| [Node](Node/README.md) | Future ESP32 firmware | Placeholder |
+| [Node](Node/README.md) | ESP32-C3 sensor firmware with MQTT and local SNTP | Firmware 1.3.0 verified on real hardware |
 | [docs](docs/) | Cross-component reports | [Migration](docs/MONOREPO_MIGRATION.md), [original integration](docs/INTEGRATION_REPORT.md) |
 
 The private repository is `ng-gbao/DATN`; PR #5 completed the monorepo migration.
 Clone with `git clone https://github.com/ng-gbao/DATN.git`.
 See [deployment modes](docs/DEPLOYMENT_MODES.md) for fresh co-hosted versus Pi-to-VM
 configuration and [historical reports](docs/HISTORY.md) for execution-time paths.
+
+This branch, `deploy/verified-hardware-20261203`, preserves the exact implementation
+verified on the physical ESP32-C3, Raspberry Pi and Ubuntu VMware Server. See the
+[consolidated deployment report](DATN_DEPLOYMENT_REPORT.md) for real data evidence,
+Outbox/replay/reboot results, operating commands and explicitly skipped checks.
+Later software qualification changes on `main` are not folded into this hardware
+snapshot. Credentials, firmware binaries and live databases remain untracked.
 
 ## Gateway deployment
 
@@ -98,9 +105,11 @@ tests and must be scheduled deliberately. The latter add synthetic telemetry and
 verify actual Influx persistence and Grafana queries. See the migration report
 for executed results and backup/rollback details.
 
-## M04 cloud release candidate
+## M06.3 integration and earlier M04 software checks
 
-The [campaign checkpoint](docs/progress/M04_CLOUD_RUN.md) records sequential
+The [M06.3 integration report](docs/INTEGRATION_M06_3.md) records the local
+integrated candidate and the remaining physical Wi-Fi qualification. The
+[historical M04 campaign checkpoint](docs/progress/M04_CLOUD_RUN.md) records sequential
 04.3–04.7 verification. [Integration evidence](docs/progress/M04_INTEGRATION.md)
 uses isolated resources only. [Deployment preparation](deploy/m04/README.md)
 never installs services or changes hardware networking. Firmware
@@ -109,5 +118,3 @@ never installs services or changes hardware networking. Firmware
 Fast feedback: `python3 tools/verify_release.py`. Complete local gate (requires
 PlatformIO registry access): `python3 tools/verify_release.py --full`.
 Cloud firmware builds and all release workflows must pass before qualification.
-**Cloud-verified software release candidate. Physical deployment pending.**
-This does not complete Milestone04.8 or05.0.

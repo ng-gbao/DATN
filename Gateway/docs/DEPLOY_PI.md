@@ -152,3 +152,39 @@ Use the exact safe code rollback sequence in
 stop the owner, verify zero pending, back up the latest state, then restore old
 source. If pending cannot drain, freeze and preserve the new code plus complete
 SQLite state; do not resume the old processor over pending records.
+
+
+## Verified native Wi-Fi and AP files
+
+These source files describe the layout used on the qualified hardware and the
+M06.3 integration candidate. The candidate Wi-Fi Manager includes the locally
+tested M06.2.1 cooldown. Physical Wi-Fi failover and offline cold boot remain
+pending. Installation and service activation are separate operator actions.
+
+| Tracked file | Native destination |
+|---|---|
+| [Wi-Fi Manager](../scripts/datn-wifi-manager.py) | `/usr/local/sbin/datn-wifi-manager.py` |
+| [Wi-Fi Manager unit](../config/datn-wifi-manager.service) | `/etc/systemd/system/datn-wifi-manager.service` |
+| [AP initialization](../scripts/datn-ap-init.sh) | `/usr/local/sbin/datn-ap-init.sh` |
+| [AP initialization unit](../config/datn-ap-init.service) | `/etc/systemd/system/datn-ap-init.service` |
+| [AP channel synchronization](../scripts/datn-ap-channel.sh) | `/usr/local/sbin/datn-ap-channel.sh` |
+| [hostapd drop-in](../config/hostapd.service.d/datn.conf) | `/etc/systemd/system/hostapd.service.d/datn.conf` |
+| [AP ordering drop-in](../config/datn-ap-dependent.conf) | `/etc/systemd/system/{dnsmasq,mosquitto}.service.d/datn.conf` and `/etc/systemd/system/chrony.service.d/datn-ap.conf` |
+| [Chrony AP supplement](../config/chrony-ap.conf) | `/etc/chrony/conf.d/datn.conf` |
+
+Use the existing [M04 public templates](../../deploy/m04/README.md) as a
+reference for hostapd, DHCP, authenticated local Mosquitto, ACLs, and interface
+ownership. The M04 bundle has separate service names and installation paths.
+Review the native service layout before applying any template, and preserve live
+private configuration. The channel hook updates only the `channel=` entry in
+the installed hostapd configuration when called with `--apply`. An offline AP
+start uses channel 6. The public scripts expect `wlan0`, virtual `wlan1`, and the
+isolated `192.168.50.0/24` topology. Confirm hardware support, regulatory
+country, saved upstream profiles, AP PSK, DHCP lease scope, trusted upstream
+time, protected credentials and CA, and the LAN-bound Server endpoint privately.
+On the verified Pi, memory-controller enforcement required reviewing the
+kernel boot configuration. Verify effective cgroup limits before rollout.
+
+From `Gateway/`, run the isolated policy harness with
+`python3.13 -B tests/wifi_manager_regression.py`. It uses mocked commands and
+monotonic time against the repository source.

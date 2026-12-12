@@ -1,0 +1,14 @@
+[Unit]
+Description=DATN Virtual Wi-Fi AP Initialization
+Wants=NetworkManager.service
+After=NetworkManager.service
+Before=hostapd.service dnsmasq.service mosquitto.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/datn-ap-init.sh
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
