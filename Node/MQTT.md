@@ -1,4 +1,19 @@
-# Core MQTT publisher (M04.3)
+# ESP32-C3 MQTT publishers
+
+The integration candidate builds the verified firmware 1.3.0 publisher from
+[src/telemetry.cpp](src/telemetry.cpp). It uses the private `MQTT_DEVICE_ID`,
+`MQTT_USERNAME`, and `MQTT_PASSWORD` settings documented in the
+[firmware guide](C3_firmware.md#mqtt-telemetry-and-isolated-network-time).
+PlatformIO builds the same publisher for USB and OTA. The SDK's bounded
+outbox retains an immutable QoS 1 payload during retransmission.
+
+## Historical M04.3 reference
+
+The earlier publisher described below is preserved in main's history. Its
+portable registry, serialization and queue tests remain as host-side reference
+coverage. The test runner also exercises the firmware's shared INA219
+implementation. The reference queue cases do not exercise the active ESP-IDF
+outbox used by 1.3.0.
 
 The pinned espressif32 8.0.0 Arduino toolchain supplies ESP-IDF esp-mqtt.
 `esp_mqtt_client_enqueue(..., qos=1, retain=0, store=true)` is non-network-blocking;

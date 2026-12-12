@@ -1,9 +1,9 @@
-# ESP32-C3 firmware v1.2.0
+# ESP32-C3 firmware v1.3.0
 
 Technical reference for the implementation in `src/`. See [README.md](README.md)
 for the module map and a short build/test walkthrough. This firmware provides
-local sensing, display, Wi-Fi, HTTP diagnostics and authenticated OTA; MQTT and
-Gateway/Server connectivity are future work.
+local sensing, display, Wi-Fi, HTTP diagnostics, authenticated OTA and MQTT Core
+telemetry through the Raspberry Pi Gateway.
 
 ## Hardware and dependencies
 
@@ -136,7 +136,7 @@ if (-not (Test-Path -LiteralPath include/secrets.h)) {
 }
 ```
 
-Keep all five string macros defined in `include/secrets.h`:
+Keep all eight string macros defined in `include/secrets.h`:
 
 | Macro | Meaning |
 | --- | --- |
@@ -145,6 +145,9 @@ Keep all five string macros defined in `include/secrets.h`:
 | `OTA_HOSTNAME` | Device hostname without `.local`; example default is `esp32-c3` |
 | `OTA_PASSWORD_HASH` | OTA password digest; takes precedence over `OTA_PASSWORD` |
 | `OTA_PASSWORD` | Firmware plaintext-password fallback when the hash is empty |
+| `MQTT_DEVICE_ID` | `node_01` for this mixed-sensor assembly |
+| `MQTT_USERNAME` | Must equal `MQTT_DEVICE_ID` |
+| `MQTT_PASSWORD` | Existing Local Mosquitto password; empty disables telemetry |
 
 Empty Wi-Fi and OTA credentials in the example allow both environments to
 compile without real credentials. Empty OTA hash and password disable OTA;
@@ -174,6 +177,31 @@ set `ESP32_OTA_HOST` in the local upload process. This override accepts a hostna
 or IPv4 address. Keep the PC and board on a reachable LAN with mDNS available
 when using `.local`. With OTA disabled, use the DHCP IP for HTTP because this
 firmware does not start mDNS independently.
+
+## MQTT telemetry and isolated-network time
+
+The built-in ESP-IDF MQTT client publishes MQTT 3.1.1, QoS 1, retain=false to
+`192.168.50.1:1883`, topic `node/node_01/data`, every 10 seconds. Its client ID
+includes the logical identity and chip MAC to avoid collisions. No additional
+MQTT dependency is required. It reconnects automatically after a network outage.
+
+The four-field envelope and the 11 possible Core measurement fields follow the
+[approved contract](../docs/contracts/m04/README.md). Environmental samples must
+be at most 6000 ms old; power samples at most 2000 ms. Each numeric value must
+also satisfy its registry bounds. Missing, invalid, stale and out-of-range
+values are omitted; an empty snapshot is skipped. Core temperatures are raw
+sensor values, matching their field names. Calibration values remain available
+through existing diagnostics.
+
+SNTP uses only `192.168.50.1`, where the Pi serves synchronized time on its AP
+interface. The Node needs no Internet route, DNS, NAT or IP forwarding. Nothing
+is published until a time-sync callback confirms UTC. Each new snapshot gets
+one random UUIDv4 and a `YYYY-MM-DDTHH:MM:SS.sssZ` timestamp. At most one snapshot
+is queued in RAM, with a 4096-byte MQTT outbox cap. SDK retries retain its original
+bytes, ID and timestamp; sufficiently delayed ingress can be rejected as stale
+by the Gateway. Node RAM state does not survive power loss. Durable storage starts
+at Gateway acceptance, and a Node broker PUBACK does not establish that acceptance
+or InfluxDB persistence.
 
 ## HTTP API
 
@@ -322,11 +350,11 @@ try {
 the old `ESP32_OTA_IP` variable is not read. These environment variables are not
 required for builds, and `.env` files are not automatically loaded by this wrapper.
 
-## Known limitations and future integration
+## Known limitations
 
-- MQTT publishing, broker credentials, topic/QoS handling and Gateway/Server
-  integration are not implemented. Future MQTT work needs a separate design and
-  validation; the current HTTP JSON is a local diagnostic interface.
+- Firmware builds do not establish physical MQTT or sensor operation. See the
+  [deployment report](../DATN_DEPLOYMENT_REPORT.md) for actual hardware evidence
+  and outstanding integration requirements.
 - Hardware wiring, sensor calibration, INA219 accuracy, button/display behavior
   and USB/OTA uploads require board testing. Successful builds and host tests do
   not establish hardware readiness.

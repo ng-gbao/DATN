@@ -1,6 +1,6 @@
 # ESP32-C3 Node firmware
 
-Firmware **v1.2.0** targets the **ESP32-C3-DevKitM-1** with a 160 MHz CPU and
+Firmware **v1.3.0** targets the **ESP32-C3-DevKitM-1** with a 160 MHz CPU and
 4 MB flash, using Arduino and PlatformIO. It reads BME280 temperature, humidity
 and pressure; AHT2x temperature and humidity; ENS160 air-quality data; and INA219
 voltage, combined load current and power. A 128x64 SSD1306 OLED shows Sensors,
@@ -8,8 +8,10 @@ Network and Power pages, selected by a button. The onboard RGB LED indicates
 Wi-Fi and OTA status.
 
 The firmware supports Wi-Fi station mode, a local HTTP status API and
-password-authenticated ArduinoOTA updates. **MQTT telemetry publishing, Gateway
-integration and Server connectivity are not implemented.**
+password-authenticated ArduinoOTA updates. Core sensor telemetry uses authenticated
+MQTT 3.1.1/QoS 1 to the Raspberry Pi, which forwards over verified TLS to the Server.
+Build verification and physical deployment results are recorded separately in the
+[deployment report](../DATN_DEPLOYMENT_REPORT.md).
 
 ## Architecture and files
 
@@ -26,6 +28,7 @@ the status LED. Sensor conversion waits span loop iterations.
 | [`src/display.cpp`](src/display.cpp) | OLED pages, button debounce and display diagnostics |
 | [`src/led.cpp`](src/led.cpp) | Wi-Fi and OTA LED patterns |
 | [`src/ota.cpp`](src/ota.cpp) | Wi-Fi connection/reconnection, HTTP handlers and authenticated OTA |
+| [`src/telemetry.cpp`](src/telemetry.cpp) | Core sensor snapshots, local SNTP, UUIDv4 and bounded QoS 1 publishing |
 | [`include/`](include/) | Module interfaces; [`i2c.h`](include/i2c.h) holds board pins, offsets and shunt settings |
 | [`include/secrets.example.h`](include/secrets.example.h) | Safe template for the ignored local `include/secrets.h` |
 | [`platformio.ini`](platformio.ini), [`partitions.csv`](partitions.csv) | Build environments, dependencies and dual-slot OTA flash layout |
@@ -45,8 +48,8 @@ if (-not (Test-Path -LiteralPath include/secrets.h)) {
 }
 ```
 
-The template defines all five required macros. Empty credentials allow builds
-with Wi-Fi and OTA disabled. For hardware use, edit only the ignored local
+The template defines the Wi-Fi, OTA and MQTT macros. Empty credentials allow builds
+with those services disabled. For hardware use, edit only the ignored local
 header; see [private configuration and OTA requirements](C3_firmware.md#private-configuration).
 
 ```powershell
@@ -71,8 +74,15 @@ for managed-Core selection, COM4 overrides and separate upload procedures.
 
 ## Local operation
 
-Configure `WIFI_SSID` and `WIFI_PASSWORD` in the private header and rebuild. The
-board uses DHCP. While connected, it serves HTTP on port 80:
+Configure the existing `hikari` Wi-Fi credentials and the existing `node_01`
+MQTT password in the private header and rebuild. MQTT username and device ID
+must both be `node_01` for this mixed-sensor assembly. The board uses DHCP and
+publishes to `192.168.50.1:1883`, topic `node/node_01/data`, every 10 seconds.
+It waits for synchronized UTC from the Pi's NTP listener at `192.168.50.1:123`;
+no Node Internet route or DNS is required. Stale or invalid physical readings
+are omitted, and an empty snapshot is skipped. Serial reports queued UUIDs and
+broker PUBACKs; confirm database storage separately. While connected, it also
+serves HTTP on port 80:
 
 - `GET /`: plain-text firmware identification and the status route.
 - `GET /stats`: JSON system, Wi-Fi, OTA partition, sensor, power and display status.
@@ -83,4 +93,4 @@ page. When authenticated OTA starts mDNS, the default hostname also supports
 
 See [`C3_firmware.md`](C3_firmware.md) for wiring, library versions, sampling and
 calibration, the complete HTTP field reference, serial diagnostics, INA219
-measurement limitations and future MQTT work.
+measurement limitations and MQTT behavior.

@@ -7,7 +7,8 @@ Pi Zero 2W. The Pi only needs the existing Gateway client and trusted CA.
 
 For co-hosted development select `scripts/provision.py --deployment cohosted`
 (MQTT TLS 8884, preserving the mock TLS broker on 8883). The default standalone
-profile remains loopback 8883. See [deployment modes](../../docs/DEPLOYMENT_MODES.md)
+profile remains loopback 8883 when selected with `-f compose.yaml`. The tracked
+override adds loopback 8884 for the verified VMware layout. See [deployment modes](../../docs/DEPLOYMENT_MODES.md)
 for explicit Pi LAN/certificate/firewall steps; no template exposes the LAN automatically.
 
 ## Clean clone
@@ -21,9 +22,9 @@ group membership grants root-equivalent host access. Then:
 git clone https://github.com/ng-gbao/DATN.git DATN
 cd DATN/Server
 python3 scripts/provision.py --broker-dns mqtt.thesis.example
-docker compose config --quiet
-docker compose up -d --build --wait --wait-timeout 180
-docker compose ps -a
+docker compose -f compose.yaml config --quiet
+docker compose -f compose.yaml up -d --build --wait --wait-timeout 180
+docker compose -f compose.yaml ps -a
 ```
 
 The hostname above is an example; use a DNS name you control or resolve privately.
@@ -203,3 +204,15 @@ mock data, including Grafana persistence and duplicate replay after restore.
 | Pending rows grow | Check Influx health/token, free disk, retry logs and capacity. |
 | Quarantined row | Influx permanent rejection, including out-of-range timestamp; inspect offline copy and correct storage issue. |
 | Container unhealthy | Inspect logs and health output; restart policies do not repair arbitrary unhealthy processes automatically. |
+
+
+## Verified VMware startup ordering
+
+The hardware baseline uses a host-specific Docker drop-in that waits up to
+60 seconds for an active NetworkManager connection. Its reviewed source is
+[docker-network-ready.conf](../../deploy/m04/docker-network-ready.conf).
+The existing native destination is
+`/etc/systemd/system/docker.service.d/datn-network-ready.conf`. This applies
+only to the verified NetworkManager-managed VMware layout. The LAN bind
+address, matching TLS name, cohosted port, firewall restrictions, and private
+environment still require operator review on the intended host.

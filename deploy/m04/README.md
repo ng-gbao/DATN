@@ -162,3 +162,11 @@ arguments add observed artifact identities; missing evidence stays UNVERIFIED.
 Node CI uploads a source/firmware manifest with both compile-only firmware images.
 The installer refuses existing differing files, so manual experimental APs must
 be reconciled first. Activation also refuses active legacy service owners.
+
+
+For the native services used by the verified physical baseline, see the
+[tracked Pi deployment files](../../Gateway/docs/DEPLOY_PI.md#verified-native-wi-fi-and-ap-files).
+Review that native layout before considering the alternate M04 preparation
+package. Historical references to the one-hour Node time budget apply to the
+M04 reference publisher. Firmware 1.3.0 uses the
+[verified native telemetry path](../../Node/C3_firmware.md#mqtt-telemetry-and-isolated-network-time).

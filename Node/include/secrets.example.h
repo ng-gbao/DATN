@@ -1,6 +1,6 @@
 #pragma once
 
-// Copy to secrets.h only if it is absent; keep all five string macros defined.
+// Copy to secrets.h only if it is absent; keep all string macros defined.
 // secrets.h is Git-ignored. Never commit Wi-Fi passwords or OTA passwords/hashes.
 // Empty credentials let the firmware compile with Wi-Fi and OTA disabled.
 #define WIFI_SSID ""
@@ -16,12 +16,9 @@
 #define OTA_PASSWORD_HASH ""
 #define OTA_PASSWORD ""
 
-// Optional MQTT: same username as logical ID; missing credentials disable MQTT.
-// Local broker is confined to the isolated Node WLAN. Upstream remains TLS.
-#define NODE_MQTT_HOST ""
-#define NODE_MQTT_PORT 1883
-#define NODE_MQTT_DEVICE_ID "node_01"
-#define NODE_MQTT_PASSWORD ""
-// The Pi supplies synchronized UTC to isolated Nodes; public NTP is not required.
-#define NODE_NTP_SERVER "192.168.50.1"
-#define NODE_UTC_MAX_SYNC_AGE_MS 3600000UL
+// The Gateway AP supplies MQTT and synchronized UTC at 192.168.50.1.
+// MQTT username must equal device ID. Use the existing Local Mosquitto password.
+// Empty password disables telemetry; Wi-Fi, sensors, HTTP and OTA still work.
+#define MQTT_DEVICE_ID "node_01"
+#define MQTT_USERNAME "node_01"
+#define MQTT_PASSWORD ""

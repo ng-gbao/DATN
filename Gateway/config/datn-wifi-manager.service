@@ -1,0 +1,14 @@
+[Unit]
+Description=DATN Wi-Fi Selection Manager
+Requires=datn-ap-init.service
+Wants=NetworkManager.service hostapd.service
+After=NetworkManager.service datn-ap-init.service hostapd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/sbin/datn-wifi-manager.py --run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
