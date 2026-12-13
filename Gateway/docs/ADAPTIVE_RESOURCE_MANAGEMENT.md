@@ -1,5 +1,58 @@
 # M07.1 Adaptive Resource Management Design
 
+## M07.2 implementation status
+
+The Gateway implements the approved policy below. The common configuration
+ships with `adaptive.enabled = false`, and the Pi override inherits that
+setting. An older common configuration without the section still runs the
+static limiter. NORMAL inherits both the rate and burst from `rate_limit`.
+The reduced rate, interval, thresholds and confirmation durations remain
+provisional for M07.3.
+
+To enable the controller for an isolated Gateway run, add the following to
+the test-only TOML override passed to `python -m gateway --config`. Use the
+isolated run's own loopback brokers, credentials, TLS trust, SQLite and log
+paths. The other adaptive keys inherit from `config/common.toml` and can be
+overridden in the same table.
+
+```toml
+[adaptive]
+enabled = true
+```
+
+The worker samples once when due, before dequeue. It takes one occupancy
+snapshot and uses the larger fill fraction. Each transition settles all
+registered buckets at the sample's monotonic timestamp before changing their
+refill rate. The callback continues to enforce the existing ingress bounds.
+Process restart resets the policy and token buckets and reopens the existing
+SQLite replay and Outbox state.
+
+### Verified software behavior
+
+The M07.2 Ubuntu campaign passed ARM-01 through ARM-15 and 268 distinct
+Gateway tests, including 48 new Adaptive tests. The isolated runner
+deselected two installed-systemd cases. Fake-clock tests verified confirmation
+and refill timing. Temporary SQLite and authenticated MQTT/TLS fixtures
+verified replay, recovery, exact retained bytes and accounting. The enabled
+Gateway subprocess stayed in NORMAL through an isolated upstream broker
+outage with low ingress.
+
+### Observability and limitations
+
+The enabled summary records `sample_observed_monotonic` in process-local
+monotonic seconds and computes `sample_age_seconds` and `pressure_seconds`
+at publication. A failed sample has null fill fractions and
+`sample_valid = false`. State changes emit `adaptive_transition` events.
+`rate_limit_rejected_in_pressure` counts observed rate denials while in
+PRESSURE. Estimating how many denials adaptation adds requires paired runs.
+
+Forwarding waits, including waits for upstream PUBACK, can delay the sampler
+and summary publication. When the worker resumes after a gap longer than two
+intervals, the next valid sample starts a fresh confirmation period. Samples
+measure instantaneous queue occupancy and can miss bursts between reads.
+Admission still occurs after enqueue. The Pi resource and latency benefits
+described below remain physical hypotheses for M07.3.
+
 ## Decision and scope
 
 Prototype one opt-in, two-state controller. Use ingress occupancy to reduce the
@@ -7,7 +60,7 @@ refill rate of the existing per-device token buckets when the Gateway is
 consistently behind. This can save JSON and schema validation, replay checks,
 and SQLite writes; it can shorten queue drain when that work is the bottleneck.
 The limiter runs after enqueue, so it cannot throttle arrivals or directly
-prevent callback-side saturation. The design is ready for an isolated M07.2
+prevent callback-side saturation. The approved design called for an isolated M07.2
 implementation. A meaningful resource benefit on the Pi remains a hypothesis
 for M07.3, and production enablement has no approval from this design.
 

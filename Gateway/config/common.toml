@@ -36,6 +36,15 @@ max_queue_messages = 1000
 tokens_per_second = 5.0
 burst_capacity = 10
 
+[adaptive]
+enabled = false
+reduced_tokens_per_second = 2.0
+sample_interval_seconds = 1.0
+high_ingress_fraction = 0.75
+low_ingress_fraction = 0.25
+pressure_confirmation_seconds = 3.0
+recovery_confirmation_seconds = 10.0
+
 [replay]
 max_past_seconds = 120
 max_future_seconds = 30
