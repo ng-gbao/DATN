@@ -71,8 +71,8 @@ operation occupied 14.72 s of worker elapsed time, versus 1.83 s for MQTT
 confirmation and 1.90 s for the Outbox acknowledgement operation. In the
 one-second interval ending at peak ingress fill of 82.27%, callback admission
 took 5.6 ms in aggregate and Outbox acceptance occupied 917 ms of worker
-time. This associates the largest observed queue rise with the durable
-acceptance path in that run. The measurements include scheduling, SQLite
+time. The largest one-second rise, from 17.41% to 33.78%, coincided with
+972 ms in the same durable acceptance operation. The measurements include scheduling, SQLite
 work and I/O waiting. They cannot apportion a specific SQLite operation,
 attribute all stalls to storage, or establish a universal bottleneck.
 
@@ -109,11 +109,16 @@ The paired 40 messages/s/device experiment used a frozen temporary 20%/8%
 profile. The Static execution completed. The Adaptive execution entered
 PRESSURE, and then sustained 95% ingress fill for five seconds, triggering
 the unchanged abort guard. It reached 99.89% and left 28 committed test
-payloads, preserved in the evidence. The attempt ended before a comparable
+payloads, preserved in the evidence. One additional PUBACK was logged
+after receiver capture closed. Downstream receipt of that UUID is
+unverified. The attempt ended before a comparable
 pair, so there is no measured comparative valid-message acceptance cost,
 queue relief, or recovery speed at that point. No higher workload was
 attempted. Physical correctness was demonstrated under a temporary
-functional profile. Physical effectiveness is inconclusive.
+functional profile. In the lower-load asymmetric run the quiet device
+delivered all 25 messages offered during the busy phase. The controller
+stayed in NORMAL, so quiet-device service under PRESSURE remains
+unverified. Physical effectiveness is inconclusive.
 
 Production remains on Static Rate Limiting at 5 tokens/s/device with a
 10-token burst. Adaptive stays disabled by default and is available as an
