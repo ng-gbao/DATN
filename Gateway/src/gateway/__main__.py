@@ -36,6 +36,8 @@ def main():
     last_summary = 0.0
     try:
         while not stop:
+            if processor.adaptive is not None:
+                processor.sample_ingress(messages.occupancy)
             try:
                 topic, payload, qos, retain = messages.get(timeout=processor.wait_timeout(config["outbox"]["poll_interval_seconds"]))
             except queue.Empty:
@@ -55,11 +57,15 @@ def main():
                     print(json.dumps(dict(timestamp=utc(), outcome="started")), flush=True)
                     started = True
                 last_health = health
-            snapshot = dict(processor.summary(), health=health, ingress=messages.summary(), process_id=os.getpid())
+            snapshot = dict(processor.summary(include_adaptive_timing=False), health=health,
+                            ingress=messages.summary(), process_id=os.getpid())
             if snapshot != last_snapshot and (health_changed or time.monotonic() - last_summary >= 1):
                 path = Path(config["logging"]["log_path"]).with_suffix(".summary.json")
                 temp = path.with_suffix(".tmp")
-                temp.write_text(json.dumps(snapshot, indent=2))
+                published = snapshot
+                if processor.adaptive is not None:
+                    published = dict(snapshot, adaptive=processor.adaptive.summary())
+                temp.write_text(json.dumps(published, indent=2))
                 temp.replace(path)
                 last_snapshot = snapshot
                 last_summary = time.monotonic()

@@ -1,5 +1,6 @@
-import tomllib
+import math
 import ssl
+import tomllib
 from pathlib import Path
 
 def server_tls(section):
@@ -13,6 +14,30 @@ def server_tls(section):
         raise ValueError("Server TLS requires a CA file or explicit tls_trust = system")
     return ssl.create_default_context(cafile=section["ca_cert_path"])
 
+def validate_adaptive(settings, rate_limit):
+    if not isinstance(settings, dict) or type(settings.get("enabled", False)) is not bool:
+        raise ValueError("adaptive.enabled must be a boolean in an adaptive table")
+    if not settings.get("enabled", False):
+        return
+
+    def number(key, section=settings):
+        value = section.get(key)
+        try:
+            if type(value) in (int, float) and math.isfinite(value):
+                return value
+        except OverflowError:
+            pass
+        raise ValueError(f"Invalid finite adaptive setting: {key}")
+
+    if not 0 < number("reduced_tokens_per_second") < number("tokens_per_second", rate_limit):
+        raise ValueError("Adaptive reduced rate must be positive and below the normal rate")
+    if not 0 <= number("low_ingress_fraction") < number("high_ingress_fraction") <= 1:
+        raise ValueError("Adaptive thresholds must satisfy 0 <= low < high <= 1")
+    interval = number("sample_interval_seconds")
+    if not 0 < interval <= min(number("pressure_confirmation_seconds"),
+                               number("recovery_confirmation_seconds")):
+        raise ValueError("Adaptive confirmation durations must be >= the positive sampling interval")
+
 def load(environment="config/vm.toml"):
     with open("config/common.toml", "rb") as f:
         config = tomllib.load(f)
@@ -25,6 +50,7 @@ def load(environment="config/vm.toml"):
             else:
                 a[k] = v
     merge(config, overrides)
+    validate_adaptive(config.get("adaptive", {}), config["rate_limit"])
     server_tls(config["server_mqtt"])
     for section, key, maximum in [("ingress", "max_queue_bytes", 1048576),
                                    ("ingress", "max_queue_messages", 1000),
@@ -33,7 +59,6 @@ def load(environment="config/vm.toml"):
         value = config[section][key]
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError(f"Invalid finite resource bound: {section}.{key}")
-    import math
     bounds = {"max_pending_messages": (1, 100000), "max_pending_bytes": (1024, 33554432),
               "wal_max_bytes": (2097152, 16777216), "min_free_bytes": (0, 1073741824),
               "batch_size": (1, 100), "retry_initial_seconds": (0.1, 300),

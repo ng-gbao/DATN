@@ -10,6 +10,7 @@ from decimal import Decimal, DecimalException
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker, validators
+from .adaptive import Adaptive, PRESSURE
 from .eventlog import EventLog
 from .outbox import Outbox, OutboxFull
 from .telemetry import MEASUREMENTS, valid_diagnostics, valid_number
@@ -46,10 +47,16 @@ class Bucket:
         self.rate, self.burst, self.clock = rate, burst, clock
         self.tokens, self.last = float(burst), clock()
 
-    def take(self):
-        now = self.clock()
+    def refill(self, now):
         self.tokens = min(self.burst, self.tokens + max(0, now - self.last) * self.rate)
         self.last = now
+
+    def set_rate(self, rate, now):
+        self.refill(now)
+        self.rate = rate
+
+    def take(self):
+        self.refill(self.clock())
         if self.tokens < 1:
             return False
         self.tokens -= 1
@@ -60,6 +67,9 @@ class Processor:
         self.c, self.forward, self.clock, self.wall = config, forward, clock, wall
         self.buckets = {d: Bucket(config["rate_limit"]["tokens_per_second"],
                                  config["rate_limit"]["burst_capacity"], clock) for d in config["devices"]}
+        settings = config.get("adaptive", {})
+        self.adaptive = (Adaptive(settings, config["rate_limit"]["tokens_per_second"], clock)
+                         if settings.get("enabled", False) else None)
         self.outbox = self.replay = Outbox(config["replay"]["sqlite_path"], config["replay"]["cache_ttl_seconds"],
                                            config["outbox"], config["storage"]["database_max_bytes"])
         self.auto_forward = auto_forward
@@ -72,12 +82,26 @@ class Processor:
         self.latencies = []
         self.log = EventLog(config["logging"], clock)
 
-    def summary(self):
+    def summary(self, *, include_adaptive_timing=True):
         n = self.counts["received"]
         owed = self.counts["accepted"] + self.counts["recovered_pending"]
-        return {**self.counts, "outbox": self.outbox.summary(), "rejected_by_reason": dict(self.rejected),
-                "reject_ratio": sum(self.rejected.values()) / n if n else 0,
-                "forward_ratio": self.counts["forwarded_confirmed"] / owed if owed else 0}
+        snapshot = {**self.counts, "outbox": self.outbox.summary(), "rejected_by_reason": dict(self.rejected),
+                    "reject_ratio": sum(self.rejected.values()) / n if n else 0,
+                    "forward_ratio": self.counts["forwarded_confirmed"] / owed if owed else 0}
+        if self.adaptive is not None:
+            snapshot["adaptive"] = self.adaptive.summary(include_timing=include_adaptive_timing)
+        return snapshot
+
+    def sample_ingress(self, read_occupancy):
+        adaptive = self.adaptive
+        previous = adaptive.sample_if_due(read_occupancy)
+        if previous is not None:
+            for bucket in self.buckets.values():
+                bucket.set_rate(adaptive.rate, adaptive.observed_at)
+            self.log.event(dict(timestamp=utc(), outcome="adaptive_transition",
+                                reason_code=("INGRESS_PRESSURE_CONFIRMED" if adaptive.state == PRESSURE
+                                             else "INGRESS_RECOVERY_CONFIRMED"),
+                                previous_state=previous, **adaptive.summary(include_timing=False)))
 
     def reject_ingress(self, reason, count):
         self.counts["received"] += count
@@ -109,6 +133,8 @@ class Processor:
         if device not in self.buckets:
             return result("UNKNOWN_DEVICE")
         if not self.buckets[device].take():
+            if self.adaptive is not None and self.adaptive.state == PRESSURE:
+                self.adaptive.rate_limit_rejected_in_pressure += 1
             return result("RATE_LIMIT_EXCEEDED")
         if qos != 1:
             return result("SOURCE_QOS_NOT_SUPPORTED")

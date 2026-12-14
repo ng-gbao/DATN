@@ -2,6 +2,13 @@
 import queue
 import threading
 from collections import Counter
+from typing import NamedTuple
+
+class Occupancy(NamedTuple):
+    queued_messages: int
+    queued_bytes: int
+    max_queue_messages: int
+    max_queue_bytes: int
 
 class Ingress:
     def __init__(self, max_payload, max_bytes, max_messages=1000):
@@ -41,6 +48,11 @@ class Ingress:
             result = dict(self.pending)
             self.pending.clear()
             return result
+
+    def occupancy(self):
+        """Read both dimensions together on the main worker."""
+        with self.lock:
+            return Occupancy(self.messages.qsize(), self.bytes, self.messages.maxsize, self.max_bytes)
 
     def summary(self):
         with self.lock:
