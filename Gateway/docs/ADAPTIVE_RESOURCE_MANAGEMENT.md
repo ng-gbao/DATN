@@ -53,6 +53,76 @@ measure instantaneous queue occupancy and can miss bursts between reads.
 Admission still occurs after enqueue. The Pi resource and latency benefits
 described below remain physical hypotheses for M07.3.
 
+## M07 finalization
+
+M07.3 ran 15 matched Static/Adaptive comparisons on a Raspberry Pi Zero 2 W.
+All 15 completed Adaptive runs stayed in NORMAL. Their maximum observed
+ingress fill was 37.3%, below the 75% threshold. The 1,900-byte Static
+calibration at 50 messages/s/device peaked at 52.64%. The 60 messages/s/device
+run reached 99.89% and hit the 95% stop guard. The final snapshot recorded
+716 ingress-full rejections and 144 committed pending Outbox rows. Visible
+controller timestamp gaps reached 3.87 s in summaries polled at one-second
+intervals. The poll may miss intermediate worker observations.
+
+A supplementary Static probe at 40 messages/s/device instrumented the
+unchanged worker and exercised two authenticated devices through the
+isolated TLS path. During its 30 s high phase, the durable Outbox acceptance
+operation occupied 14.72 s of worker elapsed time, versus 1.83 s for MQTT
+confirmation and 1.90 s for the Outbox acknowledgement operation. In the
+one-second interval ending at peak ingress fill of 82.27%, callback admission
+took 5.6 ms in aggregate and Outbox acceptance occupied 917 ms of worker
+time. This associates the largest observed queue rise with the durable
+acceptance path in that run. The measurements include scheduling, SQLite
+work and I/O waiting. They cannot apportion a specific SQLite operation,
+attribute all stalls to storage, or establish a universal bottleneck.
+
+The callback performs size and capacity checks and enqueues the message.
+The worker then checks the topic and registry, applies its device's bucket,
+and proceeds to payload, identity, freshness, replay and durable acceptance
+checks. Existing Outbox rows still require verified TLS forwarding and a
+PUBACK before durable acknowledgement. Adaptation can avoid validation
+and new durable writes. Callback work and previously committed delivery
+remain required. The same worker services forwarding, acceptance and
+controller samples, so any long worker operation can delay confirmation.
+
+At 1 and 2 messages/s/device, all 2,160 offered publications were delivered
+across the twelve prior paired runs. Mean paired CPU changes were −0.020
+and +0.183 percentage points of one core. Median paired cgroup-memory
+changes were −0.012 and −0.029 MiB. The mean paired relative accepted
+processing p95 changes were +166.3% and +21.8%, respectively. The provisional
+10% latency objective was missed and per-run p95 was variable. The 20
+messages/s/device runs offered no useful baseline time above the threshold
+for a percentage reduction.
+
+Three isolated functional bursts used temporary 2% and 0.8% thresholds with
+the original 1 s cadence and 3 s/10 s confirmations. One entered PRESSURE
+after 3.53 s of qualifying samples, lowered both independent bucket refill
+rates from 5 to 2 tokens/s, and returned to NORMAL after 10.37 s of
+qualifying recovery samples. Timed bucket traces verified fractional balance
+preservation in both directions. All 278 accepted payloads in that run
+matched the isolated receiver, including original timestamps and
+measurements. That run logged 955 rate-limit rejections in PRESSURE. The
+other two runs stayed in NORMAL despite fill above the temporary high
+threshold, and the worker traces showed interrupted confirmations.
+
+The paired 40 messages/s/device experiment used a frozen temporary 20%/8%
+profile. The Static execution completed. The Adaptive execution entered
+PRESSURE, and then sustained 95% ingress fill for five seconds, triggering
+the unchanged abort guard. It reached 99.89% and left 28 committed test
+payloads, preserved in the evidence. The attempt ended before a comparable
+pair, so there is no measured comparative valid-message acceptance cost,
+queue relief, or recovery speed at that point. No higher workload was
+attempted. Physical correctness was demonstrated under a temporary
+functional profile. Physical effectiveness is inconclusive.
+
+Production remains on Static Rate Limiting at 5 tokens/s/device with a
+10-token burst. Adaptive stays disabled by default and is available as an
+experimental option. Neither temporary profile was installed in production.
+The application, configuration, and service were left in place. The
+finalization release leaves the M07.2 runtime, configuration templates,
+and tests unchanged. The isolated Gateway suite again passed ARM-01 through
+ARM-15 and 268 automated tests with two installed-systemd cases deselected.
+
 ## Decision and scope
 
 Prototype one opt-in, two-state controller. Use ingress occupancy to reduce the
