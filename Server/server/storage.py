@@ -71,24 +71,28 @@ class Inbox:
     def accept(self, obj, *, max_pending=10000, min_free_bytes=0):
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            key = (obj["device_id"], obj["message_id"].lower())
-            if self.db.execute(
-                "SELECT 1 FROM inbox WHERE device=? AND message=?", key
-            ).fetchone():
-                return False
-            if (
-                self.db.execute(
-                    "SELECT count(*) FROM inbox WHERE delivered=0"
-                ).fetchone()[0]
-                >= max_pending
-            ):
-                raise OSError("durable inbox pending capacity reached")
-            if shutil.disk_usage(self.path.parent).free < min_free_bytes:
-                raise OSError("durable inbox disk reserve reached")
-            cursor = self.db.execute(
-                "INSERT OR IGNORE INTO inbox(device,message,line) VALUES (?,?,?)",
-                (obj["device_id"], obj["message_id"].lower(), line_protocol(obj)),
-            )
+            return self.insert(obj, max_pending=max_pending, min_free_bytes=min_free_bytes)
+
+    def insert(self, obj, *, max_pending, min_free_bytes):
+        """Insert within the caller's open write transaction."""
+        key = (obj["device_id"], obj["message_id"].lower())
+        if self.db.execute(
+            "SELECT 1 FROM inbox WHERE device=? AND message=?", key
+        ).fetchone():
+            return False
+        if (
+            self.db.execute(
+                "SELECT count(*) FROM inbox WHERE delivered=0"
+            ).fetchone()[0]
+            >= max_pending
+        ):
+            raise OSError("durable inbox pending capacity reached")
+        if shutil.disk_usage(self.path.parent).free < min_free_bytes:
+            raise OSError("durable inbox disk reserve reached")
+        cursor = self.db.execute(
+            "INSERT OR IGNORE INTO inbox(device,message,line) VALUES (?,?,?)",
+            (obj["device_id"], obj["message_id"].lower(), line_protocol(obj)),
+        )
         return cursor.rowcount == 1
 
     def counts(self):

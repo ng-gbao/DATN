@@ -15,6 +15,7 @@ class Connection:
         self.topic = topic
         self.connected = threading.Event()
         self.subscription_mid = None
+        self.session = uuid.uuid4().hex
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="simugw-" + str(uuid.uuid4()), protocol=mqtt.MQTTv311)
         self.client.max_queued_messages_set(100)
         self.client.reconnect_delay_set(1, 16)
@@ -52,6 +53,7 @@ class Connection:
         self.ready.clear()
         self._event("connected" if not reason.is_failure else "auth_failed", str(reason))
         if not reason.is_failure:
+            self.session = uuid.uuid4().hex
             self.connected.set()
             if self.topic:
                 rc, self.subscription_mid = client.subscribe(self.topic, qos=1)

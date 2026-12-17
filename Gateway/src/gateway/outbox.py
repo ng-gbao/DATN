@@ -15,6 +15,22 @@ class OutboxFull(Exception):
     """Explicit refusal before durable acceptance; no replay claim is committed."""
 
 
+def check_write_budget(db, path, settings, payload_bytes=0):
+    # journal_size_limit alone does not cap a WAL pinned by an external reader.
+    # Reserve 1 MiB for one bounded mutation. Refuse writes if checkpointing
+    # cannot release the WAL; retained rows remain recoverable.
+    reserve = 1048576 + 2 * payload_bytes
+    if reserve > settings['wal_max_bytes']:
+        raise OutboxFull('Single mutation exceeds WAL reserve')
+    wal = Path(str(path) + '-wal')
+    if wal.exists() and wal.stat().st_size + reserve > settings['wal_max_bytes']:
+        busy, _, _ = db.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()
+        if busy:
+            raise OutboxFull('WAL pinned by reader')
+    if shutil.disk_usage(path.parent).free < settings['min_free_bytes']:
+        raise OutboxFull('Disk reserve reached')
+
+
 class Outbox:
     def __init__(self, path, ttl, settings, database_max_bytes=67108864):
         self.path, self.ttl, self.settings = Path(path), ttl, settings
@@ -57,21 +73,21 @@ class Outbox:
             raise
 
     def _write_budget(self, payload_bytes=0):
-        # journal_size_limit alone does not cap a WAL pinned by an external reader.
-        # Reserve 1 MiB for one bounded mutation. Refuse writes if checkpointing
-        # cannot release the WAL; retained rows remain recoverable.
-        reserve = 1048576 + 2 * payload_bytes
-        if reserve > self.settings['wal_max_bytes']:
-            raise OutboxFull('Single mutation exceeds WAL reserve')
-        wal = Path(str(self.path) + '-wal')
-        if wal.exists() and wal.stat().st_size + reserve > self.settings['wal_max_bytes']:
-            busy, _, _ = self.db.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()
-            if busy:
-                raise OutboxFull('WAL pinned by reader')
-        if shutil.disk_usage(self.path.parent).free < self.settings['min_free_bytes']:
-            raise OutboxFull('Disk reserve reached')
+        check_write_budget(self.db, self.path, self.settings, payload_bytes)
 
-    def accept(self, device, mid, now, topic, forwarded):
+    def enable_occurrence_trace(self):
+        self.db.execute("""CREATE TABLE IF NOT EXISTS m10_outbox_trace (
+            device TEXT, id TEXT, occurrence TEXT NOT NULL, PRIMARY KEY(device,id))""")
+        self.trace_enabled = True
+
+    def trace_occurrence(self, row):
+        if getattr(self, "trace_enabled", False):
+            hit = self.db.execute("SELECT occurrence FROM m10_outbox_trace WHERE device=? AND id=?",
+                                  row[:2]).fetchone()
+            return hit[0] if hit else None
+        return None
+
+    def accept(self, device, mid, now, topic, forwarded, *, occurrence=None):
         payload = dumps_forwarded(forwarded)
         size = len(payload.encode('utf-8'))
         self._write_budget(size)
@@ -95,6 +111,8 @@ class Outbox:
                             (device, mid, now + self.ttl))
             self.db.execute('INSERT INTO outbox(device,id,topic,payload,payload_bytes,accepted_at) VALUES(?,?,?,?,?,?)',
                             (device, mid, topic, payload, size, now))
+            if occurrence is not None:
+                self.db.execute("INSERT INTO m10_outbox_trace VALUES(?,?,?)", (device, mid, occurrence))
         self.pending += 1
         self.payload_bytes += size
         return True
@@ -112,6 +130,8 @@ class Outbox:
             self.db.execute('UPDATE replay SET expires=? WHERE device=? AND id=? COLLATE NOCASE AND expires<=?',
                             (now + self.ttl, row[0], row[1], now))
             self.db.execute('DELETE FROM outbox WHERE device=? AND id=?', row[:2])
+            if getattr(self, "trace_enabled", False):
+                self.db.execute('DELETE FROM m10_outbox_trace WHERE device=? AND id=?', row[:2])
         self.pending -= 1
         self.payload_bytes -= row[4]
 

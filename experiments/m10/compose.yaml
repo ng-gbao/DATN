@@ -1,0 +1,55 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.22
+    user: "${M10_UID:?}:${M10_GID:?}"
+    command: ["mosquitto", "-c", "/runtime/broker.conf"]
+    ports: ["${M10_BIND:?}:18887:8883"]
+    volumes:
+      - ${M10_RUNTIME:?}/broker:/runtime:ro
+      - ${M10_RUNTIME:?}/broker-data:/mosquitto/data
+    mem_limit: 128m
+    cpus: 0.5
+  influx:
+    image: influxdb:2.7.12
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: experiment
+      DOCKER_INFLUXDB_INIT_PASSWORD_FILE: /run/m10/influx-password
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN_FILE: /run/m10/influx-token
+      DOCKER_INFLUXDB_INIT_ORG: m10
+      DOCKER_INFLUXDB_INIT_BUCKET: qualification
+    volumes:
+      - ${M10_RUNTIME:?}/influx:/run/m10:ro
+      - influx:/var/lib/influxdb2
+      - influx-config:/etc/influxdb2
+    mem_limit: 512m
+    cpus: 1.0
+  consumer:
+    image: datn-m10:local
+    build:
+      context: ../..
+      dockerfile: experiments/m10/Dockerfile
+    environment:
+      M10_RUN: ${M10_RUN:?}
+      M10_MODE: ${M10_MODE:?}
+      M10_TRACE: ${M10_TRACE:-1}
+      STATE_PATH: /state/m10-inbox.sqlite3
+      MQTT_CLIENT_ID: ${M10_RUN:?}-consumer
+      MQTT_HOST: broker
+      MQTT_USERNAME: experiment-consumer
+      MQTT_PASSWORD_FILE: /runtime/consumer-password
+      MQTT_CA_FILE: /runtime/ca.crt
+      INFLUX_URL: http://influx:8086
+      INFLUX_ORG: m10
+      INFLUX_BUCKET: qualification
+      INFLUX_TOKEN_FILE: /runtime/influx-token
+      STATUS_INTERVAL: 1
+    volumes:
+      - ${M10_RUNTIME:?}/consumer:/runtime:ro
+      - consumer:/state
+    mem_limit: 128m
+    cpus: 0.5
+volumes:
+  influx:
+  influx-config:
+  consumer:

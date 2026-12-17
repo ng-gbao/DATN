@@ -1,0 +1,5 @@
+[server_mqtt]
+ca_cert_path = "/runtime/ca.crt"
+
+[replay]
+sqlite_path = "/state/m10-inbox.sqlite3"

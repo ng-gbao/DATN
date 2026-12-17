@@ -1,0 +1,16 @@
+**
+!Server/
+!Server/requirements.txt
+!Server/server/
+!Server/server/*.py
+!Gateway/
+!Gateway/requirements.lock
+!Gateway/config/
+!Gateway/config/common.toml
+!Gateway/config/node_data.schema.json
+!Gateway/src/
+!Gateway/src/gateway/
+!Gateway/src/gateway/*.py
+!experiments/
+!experiments/m10/
+!experiments/m10/m10.toml

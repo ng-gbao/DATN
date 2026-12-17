@@ -17,7 +17,11 @@ LOG = logging.getLogger("consumer")
 
 
 class Consumer:
-    def __init__(self):
+    topic = TOPIC
+    trace = None
+
+    def __init__(self, trace=None):
+        self.trace = trace
         self.path = os.environ.get("STATE_PATH", "/state/inbox.sqlite3")
         self.health = Path(os.environ.get("READY_PATH", "/state/ready"))
         self.ready = threading.Event()
@@ -46,7 +50,7 @@ class Consumer:
         if reason.is_failure:
             LOG.warning("MQTT connection refused: %s", reason)
             return
-        code, self.subscription = connection.subscribe(TOPIC, qos=1)
+        code, self.subscription = connection.subscribe(self.topic, qos=1)
         if code != mqtt.MQTT_ERR_SUCCESS:
             LOG.error("subscribe failed: %s", code)
 
@@ -64,15 +68,24 @@ class Consumer:
         LOG.warning("MQTT disconnected: %s; reconnecting", reason)
 
     def on_message(self, connection, userdata, message):
+        trace = self.trace
+        if trace:
+            from hashlib import sha256
+            checksum = sha256(message.payload).hexdigest()
+            trace("server_receive", uplink_digest=checksum, bytes=len(message.payload))
         try:
-            if message.topic != TOPIC or message.retain or message.qos != 1:
+            if message.topic != self.topic or message.retain or message.qos != 1:
                 raise InvalidMessage("invalid MQTT delivery flags or topic")
             obj = validate(message.payload)
         except InvalidMessage as exc:
             self.rejected += 1
+            if trace:
+                trace("server_decision", uplink_digest=checksum, reason="OUTPUT_REJECTED")
             LOG.warning("REJECTED: %s", exc)
             connection.ack(message.mid, message.qos)
             return
+        if trace:
+            trace("server_commit_start", uplink_digest=checksum, application_id=obj["message_id"].lower())
         inbox = None
         try:
             inbox = Inbox(self.path)
@@ -91,6 +104,9 @@ class Consumer:
         finally:
             if inbox is not None:
                 inbox.close()
+        if trace:
+            trace("server_commit", uplink_digest=checksum, application_id=obj["message_id"].lower(),
+                  reason="ACCEPTED" if inserted else "SINK_DUPLICATE")
         LOG.info(
             "%s device=%s message=%s",
             "ACCEPTED" if inserted else "DUPLICATE",
@@ -99,6 +115,8 @@ class Consumer:
         )
         # This ACK means durable local acceptance, not InfluxDB commit.
         connection.ack(message.mid, message.qos)
+        if trace:
+            trace("server_subscriber_ack", uplink_digest=checksum, application_id=obj["message_id"].lower())
 
     def run(self):
         self.health.unlink(missing_ok=True)
@@ -121,6 +139,8 @@ class Consumer:
         status_interval = max(1, int(os.environ.get("STATUS_INTERVAL", "10")))
         try:
             while not self.stop.is_set():
+                if self.trace:
+                    self.trace.flush()
                 if self.ready.is_set():
                     self.health.touch()
                 else:
@@ -143,10 +163,14 @@ class Consumer:
                 if row and time.monotonic() >= retry_at:
                     device, message, line = row
                     try:
+                        if self.trace:
+                            self.trace("influx_write_attempt", application_id=message, device_id=device)
                         writer.write(line)
                     except HTTPError as exc:
                         if exc.code in (400, 413, 422):
                             inbox.quarantine(device, message)
+                            if self.trace:
+                                self.trace("inbox_quarantine", application_id=message, status=exc.code)
                             LOG.error(
                                 "QUARANTINED database-rejected point status=%s device=%s message=%s",
                                 exc.code,
@@ -155,6 +179,8 @@ class Consumer:
                             )
                             continue
                         retries += 1
+                        if self.trace:
+                            self.trace("influx_retry", application_id=message)
                         LOG.warning(
                             "database HTTP status=%s; durable retry in %ss",
                             exc.code,
@@ -164,6 +190,8 @@ class Consumer:
                         backoff = min(backoff * 2, 16)
                     except Exception as exc:
                         retries += 1
+                        if self.trace:
+                            self.trace("influx_retry", application_id=message)
                         # Log class/status only: HTTP exceptions can contain secrets.
                         LOG.warning(
                             "database write failed (%s); durable retry in %ss",
@@ -173,7 +201,11 @@ class Consumer:
                         retry_at = time.monotonic() + backoff
                         backoff = min(backoff * 2, 16)
                     else:
+                        if self.trace:
+                            self.trace("influx_http_success", application_id=message, status=204)
                         inbox.delivered(device, message)
+                        if self.trace:
+                            self.trace("inbox_delivered_commit", application_id=message)
                         last_write = time.time()
                         LOG.info("STORED device=%s message=%s", device, message)
                         backoff = 1

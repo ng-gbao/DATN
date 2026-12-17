@@ -19,7 +19,7 @@ class Ingress:
         self.drops = Counter()
         self.pending = Counter()
 
-    def put(self, message):
+    def put(self, message, arrival=None):
         size = len(message.payload) + len(message.topic.encode('utf-8')) + 256
         with self.lock:
             reason = None
@@ -32,16 +32,17 @@ class Ingress:
                 self.pending[reason] += 1
                 return False
             self.messages.put_nowait((message.topic, message.payload,
-                                      getattr(message, "qos", None), getattr(message, "retain", True), size))
+                                      getattr(message, "qos", None), getattr(message, "retain", True), size, arrival))
             self.bytes += size
             self.peak_bytes = max(self.peak_bytes, self.bytes)
             return True
 
-    def get(self, timeout=.25):
-        topic, payload, qos, retain, size = self.messages.get(timeout=timeout)
+    def get(self, timeout=.25, *, with_arrival=False):
+        topic, payload, qos, retain, size, arrival = self.messages.get(timeout=timeout)
         with self.lock:
             self.bytes -= size
-        return topic, payload, qos, retain
+        delivery = (topic, payload, qos, retain)
+        return (*delivery, arrival) if with_arrival else delivery
 
     def rejected(self):
         with self.lock:
