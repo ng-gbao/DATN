@@ -70,6 +70,8 @@ def load(environment="config/vm.toml"):
         if (type(value) not in (int, float) or not math.isfinite(value) or not low <= value <= high
                 or (key in integer_keys and type(value) is not int)):
             raise ValueError(f"Invalid finite outbox bound: {key}")
+    if type(config["outbox"].get("attempt_start_pacing", False)) is not bool:
+        raise ValueError("Outbox attempt_start_pacing must be boolean")
     if config["outbox"]["retry_max_seconds"] < config["outbox"]["retry_initial_seconds"]:
         raise ValueError("Outbox retry maximum must be >= initial interval")
     if config["replay"]["cache_ttl_seconds"] < 600:

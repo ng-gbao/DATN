@@ -79,6 +79,7 @@ def main():
             or not (here / ".m10-experiment").is_file()
             or (here / ".m10-experiment").read_text().strip() != args.run
             or config.get("adaptive", {}).get("enabled")
+            or (args.mode == "m0" and config["outbox"].get("attempt_start_pacing", False))
             or (config["local_mqtt"]["host"], config["local_mqtt"]["port"]) != ("127.0.0.1", LOCAL_PORT)
             or config["server_mqtt"]["port"] != TLS_PORT
             or config["server_mqtt"]["topic"] != ("experiment/gw_01/raw" if args.mode == "m0" else "gateway/forward")
