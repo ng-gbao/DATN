@@ -82,12 +82,19 @@ captures, backups and secrets stay outside Git.
 
 ## Research comparison
 
-[M0 and M1](https://github.com/ng-gbao/DATN/tree/aac682a) share a baseline.
-M0 forwards raw occurrences for centralized decisions. M1 decides at the
-edge using static forwarding policy. [M2](https://github.com/ng-gbao/DATN/tree/ce021a5)
-paces forwarding from attempt start and remains experimental on
-`feat/m12-m2-attempt-start`. The baseline branch is
-`feat/m10-m0-m1-instrumentation`.
+[M0 and M1](https://github.com/ng-gbao/DATN/tree/m10-baseline) share the
+`m10-baseline` snapshot. M0 forwards raw occurrences for centralized decisions.
+M1 decides at the edge using static forwarding policy.
+
+[M2](https://github.com/ng-gbao/DATN/tree/m12-m2) paces forwarding from
+the start of each attempt. PR #16 integrated this optional experiment into
+`main`. It is **disabled by default**. The Gateway reads `attempt_start_pacing`
+under `[outbox]` as false when omitted. Only an explicit `true` opts in.
+The merge did not deploy M2 or change production settings.
+
+Earlier tags preserve the hardware deployment (`hardware-verified`, formerly
+`gateway-qualified-20261207`), integration (`m06-integration`) and adaptive
+research (`m07-adaptive`). Historical reports retain their original names.
 
 M13 two-device target at 10 offers/s, rounded from
 `M13_target_comparison.csv` in the private archive.
