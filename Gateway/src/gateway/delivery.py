@@ -26,8 +26,10 @@ class PacedDelivery:
         if not connected or self.clock() < self.retry_at:
             return None
         reason = None
+        attempt_start_pacing = self.c["outbox"].get("attempt_start_pacing", False)
+        interval = 1 / self.c["outbox"]["max_per_second"]
         for _ in range(limit or self.c["outbox"]["batch_size"]):
-            if paced and self.clock() < self.next_send:
+            if (paced or attempt_start_pacing) and self.clock() < self.next_send:
                 break
             if not self.outbox.pending:
                 break
@@ -45,8 +47,19 @@ class PacedDelivery:
                               occurrence_id=self.outbox.trace_occurrence(row) if row[0] else row[1])
                 trace("forward_attempt", **fields)
 
+            # M2 advances the deadline only when Paho is about to start a new
+            # publish. Waiting again on an uncertain message leaves it intact.
+            attempt_started = None
+
+            def on_publish_start():
+                nonlocal attempt_started
+                attempt_started = self.clock()
+                self.next_send = attempt_started + interval
+
             try:
-                if hasattr(self.forward, "publish_stored"):
+                if attempt_start_pacing:
+                    reason = self.forward.publish_stored(row[2], row[3], on_publish_start=on_publish_start)
+                elif hasattr(self.forward, "publish_stored"):
                     reason = self.forward.publish_stored(row[2], row[3])
                 else:
                     reason = self.forward(json.loads(row[3]))
@@ -55,10 +68,13 @@ class PacedDelivery:
             except (OSError, RuntimeError, ValueError):
                 reason = "FORWARD_FAILED"
             if trace:
+                if attempt_started is not None:
+                    trace("publish_start", attempt_start_monotonic_ns=round(attempt_started * 1e9), **fields)
                 trace("uplink_result", reason=reason, **fields)
             delay = min(self.c["outbox"]["retry_initial_seconds"] * 2 ** min(row[5], 20),
                         self.c["outbox"]["retry_max_seconds"])
-            self.next_send = self.clock() + 1 / self.c["outbox"]["max_per_second"]
+            if not attempt_start_pacing:
+                self.next_send = self.clock() + interval
             try:
                 if reason == "FORWARDED_CONFIRMED":
                     self.outbox.acknowledge(row, self.wall())

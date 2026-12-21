@@ -121,7 +121,7 @@ class Forwarder:
     def ready(self):
         return self.connection.ready.is_set()
 
-    def publish_stored(self, topic, payload):
+    def publish_stored(self, topic, payload, *, on_publish_start=None):
         key = (topic, payload)
         if self.active is not None:
             old_key, info = self.active
@@ -130,6 +130,8 @@ class Forwarder:
         else:
             if not self.ready():
                 return "FORWARD_FAILED"
+            if on_publish_start is not None:
+                on_publish_start()
             info = self.connection.client.publish(topic, payload, qos=1, retain=False)
             # Paho retains QoS1 even if the connection drops during publish().
             # Keep the object on NO_CONN too, preventing duplicate RAM enqueues.

@@ -41,6 +41,8 @@ def run(config, *, raw=False, run_id=None, trace_path=None, trace=None):
         processor.trace = trace
         if trace:
             processor.outbox.enable_occurrence_trace()
+            if config["outbox"].get("attempt_start_pacing", False):
+                trace("pacing_policy", experiment_variant="M2", max_per_second=config["outbox"]["max_per_second"])
     boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip().replace("-", "") if raw or trace else None
     def emit(event, arrival, **fields):
         trace(event, occurrence_id=arrival.occurrence, **fields)
