@@ -1,120 +1,127 @@
-# DATN: IoT Node - IoT Gateway - Server
+# DATN · ESP32-C3 environmental telemetry
 
-One repository contains three independently deployed components:
+An ESP32-C3 publishes sensor readings over Wi-Fi to a Raspberry Pi Zero 2 W.
+The Pi validates local MQTT messages, checks for replays and queues accepted
+records in a durable SQLite outbox. It forwards over MQTT with TLS to Ubuntu,
+where Mosquitto feeds a Python consumer, InfluxDB stores readings and Grafana
+displays them.
 
-```text
-Node/ (ESP32-C3 firmware 1.3.0, physical sensor telemetry)
-  → Gateway/ local authenticated MQTT → validation and replay protection
-  → SQLite durable outbox → verified MQTT TLS
-  → Server/ Mosquitto → durable consumer → InfluxDB → Grafana
-```
+## Demo on the installed system
 
-| Directory | Purpose | Deployment |
-| --- | --- | --- |
-| [Gateway](Gateway/README.md) | Processing, security checks, durable forwarding, mock nodes and tests | Raspberry Pi native runtime `/opt/simugw`; VM simulation retained |
-| [Server](Server/README.md) | MQTT TLS, consumer, telemetry storage and dashboards | Docker Compose project `datn-server` |
-| [Node](Node/README.md) | ESP32-C3 sensor firmware with MQTT and local SNTP | Firmware 1.3.0 verified on real hardware |
-| [docs](docs/) | Cross-component reports | [Migration](docs/MONOREPO_MIGRATION.md), [original integration](docs/INTEGRATION_REPORT.md) |
-
-The private repository is `ng-gbao/DATN`; PR #5 completed the monorepo migration.
-Clone with `git clone https://github.com/ng-gbao/DATN.git`.
-See [deployment modes](docs/DEPLOYMENT_MODES.md) for fresh co-hosted versus Pi-to-VM
-configuration and [historical reports](docs/HISTORY.md) for execution-time paths.
-
-This branch, `deploy/verified-hardware-20261203`, preserves the exact implementation
-verified on the physical ESP32-C3, Raspberry Pi and Ubuntu VMware Server. See the
-[consolidated deployment report](DATN_DEPLOYMENT_REPORT.md) for real data evidence,
-Outbox/replay/reboot results, operating commands and explicitly skipped checks.
-Later software qualification changes on `main` are not folded into this hardware
-snapshot. Credentials, firmware binaries and live databases remain untracked.
-
-## Gateway deployment
-
-Run Gateway commands from `Gateway/`. The existing VM installation is
-`/home/shazy/DATN/Gateway`; retain its `.venv/`, `.tools/`, `.local/runtime/`,
-and `.local/state/replay.sqlite3` including any WAL/SHM files. Credentials and
-runtime files are intentionally untracked. Never reprovision an existing runtime.
+Power the Pi and the configured node. On the Pi check the network, time,
+broker and processing services, then inspect recent processing activity.
 
 ```sh
-cd /home/shazy/DATN/Gateway
-.venv/bin/python -m pip check
-systemctl --user daemon-reload
-systemctl --user start simugw-local simugw-server simugw-processing
-systemctl --user is-active simugw-local simugw-server simugw-processing
+systemctl is-active simugw-processing mosquitto hostapd dnsmasq chrony
+sudo journalctl -u simugw-processing -n 30 --no-pager
 ```
 
-The installed processing drop-in selects `config/datn-server.toml` and the
-protected `.local/runtime/datn-server.env`. It forwards to the Server at
-`127.0.0.1:8884`, validating the existing CA. The mock TLS broker remains on
-8883 and Local MQTT on 1883. Logs are under `.local/logs/`; replay and outbox
-share the existing SQLite database. See [VM setup](Gateway/README.md) for a
-fresh environment and [Pi deployment](Gateway/docs/DEPLOY_PI.md) for hardware.
-
-The service installer creates base units only; for an existing deployment,
-preserve the integration drop-in and use the migration report's path procedure.
-To install a fresh integration profile, securely supply the matching Server CA
-and Gateway account first, then create a user-unit drop-in with:
-
-```ini
-[Service]
-EnvironmentFile=/home/shazy/DATN/Gateway/.local/runtime/datn-server.env
-ExecStart=
-ExecStart=/home/shazy/DATN/Gateway/scripts/run.sh --config config/datn-server.toml
-```
-
-## Server deployment
-
-Run Compose from `Server/`. `compose.yaml` fixes the default project name to
-`datn-server` regardless of the checkout directory. Keep the existing `.env`,
-`secrets/` and all volumes. This VM exposes MQTT TLS on loopback port 8884 and
-Grafana on loopback port 3000; InfluxDB has no published host port.
+On Ubuntu run the following from the repository root. Keep existing volumes,
+credentials and service configuration. For a stopped, previously created
+stack run `docker compose start` inside Server first.
 
 ```sh
-cd /home/shazy/DATN/Server
-docker compose config --quiet
-docker compose up -d --no-build --wait --wait-timeout 180
-docker compose ps -a
+cd Server
+docker compose ps
+docker compose exec -T consumer python -m server.status
+wget -qO- http://127.0.0.1:3000/api/health
 ```
 
-Build an updated Server image deliberately before deploying source changes.
-For first-time provisioning only, follow [Server deployment](Server/docs/DEPLOYMENT.md).
-Do not regenerate secrets, reset databases, or delete volumes on upgrades.
-After moving a checkout, back up and recreate affected containers so their bind
-mounts follow the new directory; a container restart alone retains old mounts.
+1. Look for active Pi services, four healthy containers, Grafana database
+   status OK and `mqtt_ready` true. Investigate rising pending or quarantined
+   counts with `docker compose logs --tail 30 consumer`.
+2. Open [local Grafana](http://127.0.0.1:3000), sign in with the installed
+   account and find the M04 telemetry dashboard (UID `m04-telemetry`).
+   Select the last five minutes and refresh. Use the node’s local GET `/stats` endpoint to match its identity and a
+   recent sensor value to the physical device.
+3. Repeat the status command after another reporting interval. Check that
+   delivered increases, a recent write appears and the chart advances.
+   Old points and a healthy broker alone cannot confirm fresh telemetry.
+4. Present the comparison below from retained results. No experiment,
+   firmware upload or service replacement is needed for this demo.
 
-## Verification
+## Fresh installation
+
+Clone with `git clone https://github.com/ng-gbao/DATN.git` and enter `DATN`.
+Choose the physical Pi profile in [deployment modes](docs/DEPLOYMENT_MODES.md).
+The co-hosted VM profile is available for simulation.
+
+- [Server](Server/README.md) requires Ubuntu, Docker Engine with Compose v2,
+  Python 3.13 and OpenSSL. In a fresh Server directory run
+  `python3.13 scripts/provision.py`. Configure the reachable MQTT binding,
+  certificate SAN and matching gateway credentials per the profile before
+  running `docker compose up -d --build --wait`. The default loopback
+  binding only serves local clients.
+- [Gateway](Gateway/docs/DEPLOY_PI.md) uses Debian 13, Python 3.13,
+  Mosquitto, OpenSSL and systemd. Follow the Pi guide for runtime installation,
+  configure the local broker, Wi-Fi and clock services, and install the
+  matching CA and account privately. Use [Gateway setup](Gateway/README.md)
+  for VM bootstrap and isolated tests.
+- [Node](Node/README.md) uses an ESP32-C3, BME280, AHT2x, ENS160, INA219 and the display
+  and LED hardware described in the firmware guide. In Node use a Python
+  virtual environment and run `python -m pip install -r requirements-build.txt`.
+  Copy `include/secrets.example.h` to `include/secrets.h` on a fresh checkout,
+  set local Wi-Fi, time and MQTT settings, then build with `pio run -e usb`.
+  Use the board's actual port for `pio run -e usb -t upload`.
+  PlatformIO installs the pinned Arduino platform and libraries.
+
+## Repository and verification
+
+The three component directories above contain their own manifests and tests.
+[docs](docs/HISTORY.md) preserves historical reports and contracts.
+`deploy/m04` supplies release templates, `tools` contains generators and
+checks, and [experiments/m10](experiments/m10/README.md) contains the
+isolated research harness. See [repository checks](docs/REPOSITORY_CHECKS.md)
+for test dependencies and [hardware report](DATN_DEPLOYMENT_REPORT.md)
+for the earlier deployment snapshot at `3689787`.
+
+Consolidation kept all component and evidence paths. The root guide replaces
+the older branch-specific walkthrough. Independent deployments require their
+own generated telemetry modules and ACL files. Private reports, databases,
+captures, backups and secrets stay outside Git.
+
+## Research comparison
+
+[M0 and M1](https://github.com/ng-gbao/DATN/tree/aac682a) share a baseline.
+M0 forwards raw occurrences for centralized decisions. M1 decides at the
+edge using static forwarding policy. [M2](https://github.com/ng-gbao/DATN/tree/ce021a5)
+paces forwarding from attempt start and remains experimental on
+`feat/m12-m2-attempt-start`. The baseline branch is
+`feat/m10-m0-m1-instrumentation`.
+
+M13 two-device target at 10 offers/s, rounded from
+`M13_target_comparison.csv` in the private archive.
+
+| Metric | M0, one run | M1, two-run mean | M2, two-run mean |
+|---|---:|---:|---:|
+| Forward confirmations/s | 8.83 | 8.58 | 9.23 |
+| All-window Influx writes/s | 8.82 | 8.58 | 9.23 |
+| Offer-cohort Influx writes/s | 8.55 | 8.18 | 9.02 |
+| Drain time (s) | 11.80 | 16.15 | 11.61 |
+
+M13 reused the M12 pairs. Short windows, unequal replication, one Pi,
+WLAN timing and policy limits preclude a hardware saturation claim.
+M0 pending counts occurrences, M1/M2 count application records.
+Physical publish timing is unbounded, so exact end-to-end latency is unknown.
+Original roadmap acceptance remains unverified because the roadmap was unavailable.
+
+M11 retains 102 unresolved G10 UUIDs despite a separate replay. Cohorts
+differed and the third Noisy pair was excluded from the paired aggregate.
+M12 original acceptance remains **PARTIAL** after a production health failure,
+closed with documented exception. The first failed B attempt had 31 quota rejects.
+
+For authorized verification use the original private
+`m13-finalization-20261221.zip` with SHA-256
+`b85bb1864b851977d7902dc22e8af2a17fef12685fc38ec9303e732f90782612`.
+Consult `M13_REPORT.md`, `THESIS_TECHNICAL_HANDOVER.md`, the original
+M11/M12 reports and retained measurement definitions before interpreting
+the data. The public harness alone cannot reconstruct the private campaigns.
+
+Optional offline checks from the root after Gateway bootstrap with pytest
+and Mosquitto tools available on PATH.
 
 ```sh
-cd /home/shazy/DATN/Gateway
-.venv/bin/python scripts/ci-test.py --unit-only
-cd /home/shazy/DATN/Server
-python3.13 -m pytest -q -m 'not integration'
+python3 tools/check_links.py
+PYTHONPATH=Gateway/src:Server Gateway/.venv/bin/python -m pytest -q experiments/m10
+(cd Gateway && .venv/bin/python scripts/ci-test.py --unit-only)
 ```
-
-Use a separate Python 3.13 test environment for Server development dependencies.
-Gateway CI runs unit, isolated real-broker TLS/ACL/replay/outbox and bounded stress
-tests in a temporary source copy. Two installed-systemd checks remain explicit
-operational tests. No runner uses the VM's services, credentials or state.
-[Offline repository checks](docs/REPOSITORY_CHECKS.md) cover links and content secrets.
-
-Server CI runs from `Server/`; its live suite creates a unique disposable Docker
-project with synthetic credentials and ports on a GitHub-hosted runner. It never
-uses this VMware deployment. Gateway unit tests use temporary SQLite state;
-broker/service tests and the bounded milestone scripts are local operational
-tests and must be scheduled deliberately. The latter add synthetic telemetry and
-verify actual Influx persistence and Grafana queries. See the migration report
-for executed results and backup/rollback details.
-
-## M06.3 integration and earlier M04 software checks
-
-The [M06.3 integration report](docs/INTEGRATION_M06_3.md) records the local
-integrated candidate and the remaining physical Wi-Fi qualification. The
-[historical M04 campaign checkpoint](docs/progress/M04_CLOUD_RUN.md) records sequential
-04.3–04.7 verification. [Integration evidence](docs/progress/M04_INTEGRATION.md)
-uses isolated resources only. [Deployment preparation](deploy/m04/README.md)
-never installs services or changes hardware networking. Firmware
-[MQTT behavior](Node/MQTT.md) preserves OTA/HTTP/sensor/OLED operation.
-
-Fast feedback: `python3 tools/verify_release.py`. Complete local gate (requires
-PlatformIO registry access): `python3 tools/verify_release.py --full`.
-Cloud firmware builds and all release workflows must pass before qualification.

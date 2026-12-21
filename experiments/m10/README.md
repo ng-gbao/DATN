@@ -4,12 +4,12 @@ M0 forwards source bytes under a durable transport occurrence ID and makes the s
 
 ## Run
 
-Run from the branch root. Rediscover Pi and Ubuntu addresses and check production readiness, clock discipline, free disk and memory. The qualification capture filter uses Pi 192.168.1.99, Ubuntu 192.168.1.165 and uplink 18887. If addresses change, update the explicitly checked endpoints and regenerate the test certificate before starting. Use the verified SSH key and pinned host alias. Ensure the isolated listener is permitted under the site's policy. Do not open production or experimental firewall ports automatically.
+Run from the branch root. Rediscover Pi and Ubuntu addresses and check production readiness, clock discipline, free disk and memory. The qualification capture filter pins both lab hosts and uplink 18887. Set M10_SERVER_IP to the isolated server address. If addresses change, update the explicitly checked endpoints and regenerate the test certificate before starting. Use the verified SSH key and pinned host alias. Ensure the isolated listener is permitted under the site's policy. Do not open production or experimental firewall ports automatically.
 
 Build the experimental image with the Compose recipe. Provision a new run in a private directory. Example with the installed Mosquitto tools on PATH.
 
 ```sh
-python3 experiments/m10/provision.py /tmp/datn-m10-build-vm m10-build m0 192.168.1.165
+python3 experiments/m10/provision.py /tmp/datn-m10-build-vm m10-build m0 "${M10_SERVER_IP:?}"
 docker compose --env-file /tmp/datn-m10-build-vm/compose.env -p datn-m10-build -f experiments/m10/compose.yaml build consumer
 experiments/m10/run-physical.sh m0 m10-example0 /private/evidence/m0 500 on outage
 experiments/m10/run-physical.sh m1 m10-example1 /private/evidence/m1 500 on outage
