@@ -1,4 +1,4 @@
-"""Hình 4.3–4.6, chạy bằng Python 3 và Matplotlib từ bản DATN đã công bố."""
+"""Hình 4.3–4.9, chạy bằng Python 3 và Matplotlib từ bản DATN đã công bố."""
 from pathlib import Path
 import csv
 import hashlib
@@ -165,8 +165,130 @@ def resources():
     save(fig,6)
 
 
+def target_runs():
+    runs = json.loads(read("m12/results.json"))["runs"]
+    names = ["03-m1-target-a", "04-m2-target-a", "06-m1-target-b", "05-m2-target-b"]
+    for name in names:
+        run = runs[name]
+        m = run["metrics"]
+        assert run["m11_verification"]["verified"] and run["independent_verification"]["status"] == "PASS"
+        assert m["window_seconds"] == 60 and m["offer_rate"] == 10
+        assert m["accepted"] == m["all_offer_persisted"] == 600
+    return [(n, runs[n]["metrics"]) for n in names]
+
+
+def vn(x, digits=2):
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def stages(runs):
+    reference = {r["metric"]: r for r in rows("m12/M12_target_means.csv")}
+    fig, axes = panel(2, height=3.35)
+    metrics = [("queue", "Hàng đợi\nđầu vào", "ingress"),
+               ("uplink_puback", "Chờ PUBACK", "ack"),
+               ("commit", "Outbox đến\nlần gửi đầu", "commit_to_first_send"),
+               ("controlled_publish_to_influx", "Phát đến\nInfluxDB", None)]
+    for i, (key, label, ref) in enumerate(metrics):
+        ax = axes[i//2]
+        divisor = 1 if i < 2 else 1000
+        for k in range(2):
+            pair = [m["commit_to_send_all_offer"] if key == "commit" else m["latency"][key]
+                    for _,m in runs[k::2]]
+            p50, p95 = [mean(r[q] for r in pair) for q in ("p50", "p95")]
+            if ref:
+                assert abs(p95-float(reference[ref+"_p95_ms"][f"M{k+1}"])) < 1e-6
+            x = i%2 + (k-.5)*.4
+            ax.bar(x, p95/divisor, .38, color=colors[k+1], label=f"M{k+1} · p95" if i==0 else None)
+            ax.plot(x, p50/divisor, "o", ms=5, color="#202933", mec="white", mew=.6,
+                    label="p50" if i==k==0 else None, clip_on=False)
+            ax.annotate(vn(p95/divisor, 1 if i<2 else 2), (x,p95/divisor),
+                        xytext=(0,4), textcoords="offset points", ha="center", fontsize=10)
+        ax.set_xticks([0,1], [metrics[i//2*2][1], metrics[i//2*2+1][1]])
+        ax.set(xlim=(-.52,1.52), ylim=(0,215 if i<2 else 15),
+               ylabel="Độ trễ (ms)" if i<2 else "Độ trễ (s)")
+    fig.legend(*axes[0].get_legend_handles_labels(), ncol=3, loc="outside upper center", columnspacing=1)
+    save(fig,7)
+
+
+def backlog(runs):
+    folder = evidence/"Gateway/.local/reports/m12-resume-20261221"
+    hashes = {p:h for h,p in (s.split("  ",1) for s in (folder/"SHA256SUMS").read_text().splitlines())}
+    fig, ax = panel(height=3.25)
+    for k,(name,m) in enumerate(runs[:2]):
+        def events(file):
+            key = f"evidence/{name}/{file}.jsonl"
+            raw = (folder/key).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==hashes[key]
+            return map(json.loads, raw.splitlines())
+        schedule = next(events("publisher"))
+        start = schedule["scheduled_monotonic_ns"] + schedule["warm_s"]*10**9
+        phases = {p["event"]:p["monotonic_ns"] for p in events("phases")}
+        assert (phases["drain_settled"]-phases["drain_start"])/1e9 == m["drain_s"]
+        samples = [((v["monotonic_ns"]-start)/1e9,v["experiment"]["outbox"]["pending"])
+                   for v in events("pi-samples") if v["monotonic_ns"]>=start and "outbox" in v["experiment"]]
+        window = [v for t,v in samples if t<60]
+        assert (window[0],window[-1])==(m["offer_pending_first"],m["offer_pending_last"])
+        assert max(v for t,v in samples)==m["outbox_peak"]
+        zero = next(t for t,v in samples if t>=60 and v==0)
+        assert all(v==0 for t,v in samples if t>=zero)
+        print(name,len(samples),zero)
+        ax.plot(*zip(*samples),color=colors[k+1],marker="o",ms=2.7,lw=1.2,label=f"M{k+1}")
+        ax.scatter(zero,0,s=38,color=colors[k+1],zorder=4)
+        ax.annotate(vn(zero)+" s",(zero,0),xytext=(zero+3,23 if k else 58),
+                    ha="center",color=colors[k+1],arrowprops=dict(arrowstyle="->",color=colors[k+1]))
+    ax.axvline(60,ls="--",lw=.9,color="#606B75")
+    ax.text(59,127,"Dừng phát",ha="right")
+    ax.set(xlim=(0,81),ylim=(-4,137),xticks=range(0,81,10),yticks=range(0,121,20),
+           xlabel="Thời gian từ khi bắt đầu phát tải (s)", ylabel="Số bản tin chờ trong Outbox")
+    ax.legend(ncol=2,loc="upper left")
+    save(fig,8)
+
+
+def decisions():
+    import ast
+    from collections import Counter
+    ledger = {r["planned_id"] for r in rows("m11/run-attempt-ledger.csv")
+              if r["selected"]==r["verified"]=="True" and r["result"]=="COMPLETED"}
+    quality = {r["id"]:r for r in rows("m11/data-quality-results.csv")}
+    data = rows("m11/throughput-results.csv")
+    groups = ["Clean","Mixed","Noisy"]
+    keys = ["ACCEPTED","INVALID_JSON","SCHEMA_INVALID","DEVICE_ID_MISMATCH","REPLAY_DETECTED"]
+    labels = ["Chấp nhận","JSON lỗi","Sai lược đồ","Sai ID thiết bị","Phát lại"]
+    fig,ax = panel(height=3.35)
+    for i,group in enumerate(groups):
+        # Hai lần lặp Noisy đầu cùng điều kiện quản trị với Clean và Mixed.
+        counts = []
+        for rep in range(1, 3 if i==2 else 4):
+            run = f"{group.lower()}-{rep}-m1"
+            r, = [v for v in data if v["id"]==run]
+            assert run in ledger and r["management_cohort"]=="historical-direct-ssh"
+            c = Counter(ast.literal_eval(r["decisions"]))
+            assert not set(c)-set(keys) and sum(c.values())==int(r["offered"])==360
+            assert c["ACCEPTED"]==int(quality[run]["valid_accepted"])==int(r["influx_unique"])
+            assert int(r["ingress_drops"])==int(quality[run]["invalid_accepted"])==0
+            counts.append(c)
+        assert all(c==counts[0] for c in counts)
+        bottom = 0
+        for j,key in enumerate(keys):
+            n = counts[0][key]
+            ax.bar(i,n,.57,bottom=bottom,color=[colors[1],colors[0],"#D4AE68","#B97659","#776990"][j],
+                   label=labels[j] if not i else None)
+            if n:
+                ax.text(i,bottom+n/2,str(n),ha="center",va="center",
+                        color="white" if j in (0,4) else "#172430",fontsize=10)
+            bottom += n
+    ax.set(xticks=range(3),xticklabels=["Clean","Mixed","Noisy"],ylim=(0,365),
+           yticks=range(0,361,60),ylabel="Số bản tin mỗi lượt")
+    ax.legend(ncol=3,loc="lower center",bbox_to_anchor=(.5,1),columnspacing=1,handlelength=1.3)
+    save(fig,9)
+
+
 if __name__ == "__main__":
     traffic()
     latency()
     recovery()
     resources()
+    runs = target_runs()
+    stages(runs)
+    backlog(runs)
+    decisions()
