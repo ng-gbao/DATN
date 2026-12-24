@@ -1,0 +1,15 @@
+{
+  "planned_id": "burst-1-m0",
+  "run_id": "m10-m11-180004-37-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 755,
+  "observed_rate": 4.194444444444445,
+  "unique_influx": 748,
+  "captured_packets": 3135,
+  "offer_ip_bytes": 734866,
+  "cross_p95_ms": 1232.1751132,
+  "clock_bound_ms": 144.4433945,
+  "resources": 12
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sweep-0p1-1-m0",
+  "group": "sweep",
+  "scenario": "sweep-0.1",
+  "rep": "1",
+  "model": "m0",
+  "trace": "1",
+  "order": "2",
+  "rate": "0.1",
+  "devices": "1",
+  "valid": "1",
+  "seed": "20261111",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-24-a1"
+}

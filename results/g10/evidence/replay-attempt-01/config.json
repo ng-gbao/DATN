@@ -1,0 +1,19 @@
+{
+  "id": "g10-targeted-replay",
+  "group": "replay",
+  "scenario": "historical-unreconciled",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "rate": "5",
+  "devices": "2",
+  "valid": "1",
+  "seed": "20261117",
+  "warm": "0",
+  "offer": "10.2",
+  "drain_max": "300",
+  "idle": "5",
+  "run": "m10-m11-g10-161506-01-a1",
+  "management_cohort": "direct-wifi-powersave-off-icmp5",
+  "execution_epoch": "20261220-icmp5"
+}

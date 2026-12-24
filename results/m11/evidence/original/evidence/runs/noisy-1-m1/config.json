@@ -1,0 +1,19 @@
+{
+  "id": "noisy-1-m1",
+  "group": "composition",
+  "scenario": "noisy",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "order": "2",
+  "rate": "2",
+  "devices": "1",
+  "valid": "0.5",
+  "seed": "20261108",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-18-noisy-1-m1"
+}

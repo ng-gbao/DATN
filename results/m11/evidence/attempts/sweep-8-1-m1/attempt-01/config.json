@@ -1,0 +1,19 @@
+{
+  "id": "sweep-8-1-m1",
+  "group": "sweep",
+  "scenario": "sweep-8",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "order": "1",
+  "rate": "8",
+  "devices": "1",
+  "valid": "1",
+  "seed": "20261115",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-31-a1"
+}

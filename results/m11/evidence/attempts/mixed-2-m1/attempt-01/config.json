@@ -1,0 +1,19 @@
+{
+  "id": "mixed-2-m1",
+  "group": "composition",
+  "scenario": "mixed",
+  "rep": "2",
+  "model": "m1",
+  "trace": "1",
+  "order": "1",
+  "rate": "2",
+  "devices": "1",
+  "valid": "0.75",
+  "seed": "20261106",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-13-a1"
+}

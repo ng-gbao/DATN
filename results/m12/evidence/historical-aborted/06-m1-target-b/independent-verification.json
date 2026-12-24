@@ -1,0 +1,115 @@
+{
+  "reconciliation": {
+    "status": "FAIL",
+    "attempted": 0,
+    "accepted": 0,
+    "stages": {
+      "puback": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "publisher_return": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "gateway_receive": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "durable_commit": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "forward_confirmed": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "forward_cleanup": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "consumer_commit": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "influx_http_success": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_delivery": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_rows": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      },
+      "typed_influx": {
+        "total": 0,
+        "unique": 0,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "gateway_pending": null,
+    "inbox_pending": 0,
+    "consumer_transport_duplicates": 0,
+    "gateway_retry_attempts": null,
+    "gateway_forward_failures": null,
+    "issues": [
+      "pending queues",
+      "missing Gateway DB"
+    ]
+  },
+  "pacing": {
+    "status": "FAIL",
+    "variant": null,
+    "definition": "legacy forward_attempt trace (pre-publish proxy)",
+    "forward_attempts": 0,
+    "actual_new_publish_starts": null,
+    "retained_info_wait_or_no_new_publish": null,
+    "spacing_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "min_spacing_ms": null,
+    "pacing_violations": 0,
+    "policy_events": 0,
+    "issues": [
+      "legacy policy mismatch"
+    ]
+  },
+  "recovery": {
+    "status": "NOT APPLICABLE"
+  },
+  "provenance": {
+    "status": "FAIL",
+    "source_commit": null,
+    "source_tree": null,
+    "effective_pacing": false
+  },
+  "status": "FAIL"
+}

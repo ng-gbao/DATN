@@ -1,0 +1,19 @@
+{
+  "id": "clean-3-m0",
+  "group": "composition",
+  "scenario": "clean",
+  "rep": "3",
+  "model": "m0",
+  "trace": "1",
+  "order": "1",
+  "rate": "2",
+  "devices": "1",
+  "valid": "1",
+  "seed": "20261104",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-09-a1"
+}

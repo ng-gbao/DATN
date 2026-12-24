@@ -1,0 +1,23 @@
+{
+  "group": "sweep",
+  "scenario": "m12-paired",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "devices": "2",
+  "valid": "1",
+  "seed": "20261117",
+  "warm": "15",
+  "offer": "60",
+  "drain_max": "300",
+  "idle": "5",
+  "id": "01-m1-low",
+  "rate": "1",
+  "experiment_variant": "M1",
+  "run": "m10-m11-m12-180922-01-a1",
+  "management_cohort": "direct-wifi-powersave-off-icmp5",
+  "execution_epoch": "20261221-m12",
+  "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+  "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+  "consumer_image_id": "sha256:6a9e5c88f6dc1808a832ca32c68cf62ea6dabff2d9a7ecf798543d77760e4a7c"
+}

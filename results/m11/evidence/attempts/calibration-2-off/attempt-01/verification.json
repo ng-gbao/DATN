@@ -1,0 +1,16 @@
+{
+  "planned_id": "calibration-2-off",
+  "run_id": "m10-m11-180004-45-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 70,
+  "observed_rate": 2.0,
+  "unique_influx": 53,
+  "captured_packets": 301,
+  "offer_ip_bytes": 76656,
+  "cross_p95_ms": null,
+  "clock_bound_ms": 134.9709705,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

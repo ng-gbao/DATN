@@ -1,0 +1,19 @@
+{
+  "id": "calibration-2-on",
+  "group": "calibration",
+  "scenario": "calibration",
+  "rep": "2",
+  "model": "m0",
+  "trace": "1",
+  "order": "2",
+  "rate": "2",
+  "devices": "1",
+  "valid": "0.75",
+  "seed": "20261122",
+  "warm": "10",
+  "offer": "35",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-46-a1"
+}

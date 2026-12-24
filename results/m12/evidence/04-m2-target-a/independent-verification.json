@@ -1,0 +1,110 @@
+{
+  "reconciliation": {
+    "status": "PASS",
+    "attempted": 750,
+    "accepted": 750,
+    "stages": {
+      "puback": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "publisher_return": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "gateway_receive": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "durable_commit": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "forward_confirmed": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "forward_cleanup": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "consumer_commit": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "influx_http_success": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_delivery": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_rows": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "typed_influx": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "gateway_pending": 0,
+    "inbox_pending": 0,
+    "consumer_transport_duplicates": 0,
+    "gateway_retry_attempts": 0,
+    "gateway_forward_failures": 0,
+    "issues": []
+  },
+  "pacing": {
+    "status": "PASS",
+    "variant": "M2",
+    "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+    "forward_attempts": 750,
+    "actual_new_publish_starts": 750,
+    "retained_info_wait_or_no_new_publish": 0,
+    "spacing_ms": {
+      "n": 749,
+      "p50": 100.878771,
+      "p95": 113.6074492,
+      "p99": 224.98793511999997,
+      "max": 438.089169
+    },
+    "min_spacing_ms": 100.624293,
+    "pacing_violations": 0,
+    "policy_events": 1,
+    "issues": []
+  },
+  "recovery": {
+    "status": "NOT APPLICABLE"
+  },
+  "provenance": {
+    "status": "PASS",
+    "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+    "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+    "effective_pacing": true
+  },
+  "status": "PASS"
+}

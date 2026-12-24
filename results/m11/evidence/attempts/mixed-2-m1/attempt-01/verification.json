@@ -1,0 +1,16 @@
+{
+  "planned_id": "mixed-2-m1",
+  "run_id": "m10-m11-180004-13-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 360,
+  "observed_rate": 2.0,
+  "unique_influx": 270,
+  "captured_packets": 1221,
+  "offer_ip_bytes": 260054,
+  "cross_p95_ms": 216.59186925000003,
+  "clock_bound_ms": 139.8880795,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

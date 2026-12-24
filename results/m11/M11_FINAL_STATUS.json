@@ -1,0 +1,59 @@
+{
+  "overall": "PARTIAL",
+  "qualified_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+  "qualified_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+  "acceptance_gates": {
+    "M11-G01": "PASS",
+    "M11-G02": "PASS",
+    "M11-G03": "PARTIAL",
+    "M11-G04": "PARTIAL",
+    "M11-G05": "PASS",
+    "M11-G06": "PASS",
+    "M11-G07": "PASS",
+    "M11-G08": "PASS",
+    "M11-G09": "PASS",
+    "M11-G10": "FAIL",
+    "M11-G11": "PARTIAL",
+    "M11-G12": "PARTIAL",
+    "M11-G13": "PASS"
+  },
+  "planned": 48,
+  "planned_verified": 48,
+  "execution_counts": {
+    "COMPLETED": 48
+  },
+  "attempt_count": 61,
+  "attempt_counts": {
+    "ABORTED": 11,
+    "COMPLETED": 48,
+    "FAILED VERIFICATION": 2
+  },
+  "unexecuted": 0,
+  "recovered": 6,
+  "replacements": 13,
+  "completed_pairs": {
+    "burst": 1,
+    "clean": 3,
+    "mixed": 3,
+    "noisy": 2,
+    "outage": 1,
+    "restart": 1,
+    "sweep-0.1": 1,
+    "sweep-1": 1,
+    "sweep-12": 1,
+    "sweep-3": 1,
+    "sweep-5": 1,
+    "sweep-8": 1,
+    "sweep-two": 1
+  },
+  "verified_cohorts": {
+    "historical-direct-ssh": 41,
+    "direct-wifi-powersave-off": 5,
+    "direct-wifi-powersave-off-icmp5": 2
+  },
+  "quality_fail": [],
+  "historical_unreconciled_acceptance": 102,
+  "trace_fail": [],
+  "m2_started": false,
+  "m12_started": false
+}

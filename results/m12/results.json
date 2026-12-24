@@ -1,0 +1,5780 @@
+{
+  "runs": {
+    "01-m1-low": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "01-m1-low",
+        "rate": "1",
+        "experiment_variant": "M1",
+        "run_id": "m10-m11-m12-180922-01-a1",
+        "planned_id": "01-m1-low",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "01-m1-low",
+        "run_id": "m10-m11-m12-180922-01-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 120,
+        "observed_rate": 2.0,
+        "unique_influx": 120,
+        "captured_packets": 482,
+        "offer_ip_bytes": 87766,
+        "cross_p95_ms": 215.77513739999998,
+        "clock_bound_ms": 140.77142550000002,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 150,
+          "accepted": 150,
+          "stages": {
+            "puback": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 150,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 149,
+            "p50": 499.690429,
+            "p95": 509.64959339999996,
+            "p99": 510.60402696,
+            "max": 512.645503
+          },
+          "min_spacing_ms": 488.114468,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 150,
+          "accepted": 150,
+          "stages": {
+            "puback": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 150,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 149,
+            "p50": 499.690429,
+            "p95": 509.64959339999996,
+            "p99": 510.60402696,
+            "max": 512.645503
+          },
+          "min_spacing_ms": 488.114468,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 10.934701817,
+        "offer_pending_first": 0,
+        "offer_pending_last": 0,
+        "offer_pending_growth": 0,
+        "all_window_influx_writes_per_second": 2.0,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 120,
+        "accepted": 120,
+        "offer_rate": 2.0,
+        "forward_confirmations_per_second": 2.0,
+        "offer_cohort_influx_writes_per_second": 2.0,
+        "all_offer_persisted": 120,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 120,
+            "p50": 2.3486665,
+            "p95": 2.49604425,
+            "p99": 2.9511959900000004,
+            "max": 4.399261
+          },
+          "gateway_receive_to_influx": {
+            "n": 120,
+            "p50": 124.4525245,
+            "p95": 213.47954395,
+            "p99": 264.05447407,
+            "max": 420.089004
+          },
+          "controlled_publish_to_influx": {
+            "n": 120,
+            "p50": 126.840852,
+            "p95": 215.7751374,
+            "p99": 266.03965156000004,
+            "max": 422.112645
+          },
+          "queue": {
+            "n": 120,
+            "p50": 0.7826025,
+            "p95": 0.8529766999999999,
+            "p99": 1.4719641400000016,
+            "max": 2.567702
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 120,
+            "p50": 0.275781,
+            "p95": 0.29153375,
+            "p99": 0.32183789,
+            "max": 0.328749
+          },
+          "gateway_quota": {
+            "n": 120,
+            "p50": 0.061484,
+            "p95": 0.06381244999999999,
+            "p99": 0.06944691,
+            "max": 0.11526
+          },
+          "gateway_validation": {
+            "n": 120,
+            "p50": 2.8308790000000004,
+            "p95": 9.62142005,
+            "p99": 10.319984800000002,
+            "max": 10.998567
+          },
+          "outbox_commit": {
+            "n": 120,
+            "p50": 3.2673360000000002,
+            "p95": 5.05177985,
+            "p99": 5.50447654,
+            "max": 5.576549
+          },
+          "uplink_puback": {
+            "n": 120,
+            "p50": 6.417172,
+            "p95": 20.67252594999999,
+            "p99": 196.77063432000034,
+            "max": 229.784195
+          },
+          "forward_cleanup": {
+            "n": 120,
+            "p50": 1.2287215,
+            "p95": 1.43423145,
+            "p99": 1.53835671,
+            "max": 1.739214
+          },
+          "server_receive_to_commit": {
+            "n": 120,
+            "p50": 3.1411819999999997,
+            "p95": 4.008665049999999,
+            "p99": 6.999099120000007,
+            "max": 53.83906
+          },
+          "server_commit": {
+            "n": 120,
+            "p50": 2.9377655000000003,
+            "p95": 3.758095749999999,
+            "p99": 6.730815540000006,
+            "max": 53.660357
+          },
+          "influx_write": {
+            "n": 120,
+            "p50": 8.1803755,
+            "p95": 10.169137150000001,
+            "p99": 11.635492900000003,
+            "max": 15.041566
+          },
+          "inbox_delivered_commit": {
+            "n": 120,
+            "p50": 1.8839139999999999,
+            "p95": 2.33001135,
+            "p99": 4.5559098600000025,
+            "max": 32.585402
+          },
+          "commit_to_first_forward": {
+            "n": 120,
+            "p50": 1.2815854999999998,
+            "p95": 1.4568176,
+            "p99": 1.5171084400000001,
+            "max": 1.591872
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 120,
+          "p50": 1.2815854999999998,
+          "p95": 1.4568176,
+          "p99": 1.5171084400000001,
+          "max": 1.591872
+        },
+        "queue_during_forward": {
+          "observations": 120,
+          "nonzero_overlap": 0,
+          "overlap_ms": 0.0,
+          "total_queue_ms": 90.911805,
+          "p95_overlapped_ms": 0.0
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 0.0,
+          "cleanup": 0.0,
+          "admission": 0.0
+        },
+        "queue_total_ms": 90.911805,
+        "worker_seconds": {
+          "admission": 1.037131921,
+          "validation": 0.529227235,
+          "accept_transaction": 0.413712086,
+          "forward_worker": 1.693146188,
+          "ack_wait": 1.551921416,
+          "cleanup": 0.141224772
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.017285532016666667,
+          "validation": 0.008820453916666667,
+          "accept_transaction": 0.006895201433333333,
+          "forward_worker": 0.028219103133333333,
+          "ack_wait": 0.025865356933333337,
+          "cleanup": 0.0023537462
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_to_next_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "over_pacing_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "cpu_seconds": {
+          "pi": 2.8,
+          "ubuntu": 1.31
+        },
+        "pi_cgroup_peak_bytes": 24653824,
+        "pi_available_min_kib": 218952,
+        "pi_max_temp_c": 40.78,
+        "outbox_peak": 0,
+        "ingress_peak_slots": 1,
+        "rejections": {
+          "ACCEPTED": 120
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "65551",
+            "window": "full",
+            "seconds": 99.504388327,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "65551",
+            "window": "offer",
+            "seconds": 57.13355687,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "65557",
+            "window": "full",
+            "seconds": 99.504388327,
+            "user_cpu_s": 0.06,
+            "system_cpu_s": 0.08,
+            "cpu_s": 0.14,
+            "percent_one_core": 0.1406973123033728,
+            "rss_peak_kib": 7876,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "65557",
+            "window": "offer",
+            "seconds": 57.13355687,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.06,
+            "cpu_s": 0.09,
+            "percent_one_core": 0.1575256380497775,
+            "rss_peak_kib": 7876,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "65558",
+            "window": "full",
+            "seconds": 99.504388327,
+            "user_cpu_s": 4.17,
+            "system_cpu_s": 0.41,
+            "cpu_s": 4.58,
+            "percent_one_core": 4.602812073924624,
+            "rss_peak_kib": 33832,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "65558",
+            "window": "offer",
+            "seconds": 57.13355687,
+            "user_cpu_s": 2.48,
+            "system_cpu_s": 0.23,
+            "cpu_s": 2.71,
+            "percent_one_core": 4.743271990165523,
+            "rss_peak_kib": 33832,
+            "cgroup_peak_bytes": 24682496
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "156947",
+            "window": "full",
+            "seconds": 104.506302779,
+            "user_cpu_s": 0.06,
+            "system_cpu_s": 0.13,
+            "cpu_s": 0.19,
+            "percent_one_core": 0.18180721635688707,
+            "rss_peak_kib": 6076,
+            "cgroup_peak_bytes": 4775936
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "156947",
+            "window": "offer",
+            "seconds": 51.051983189,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.08,
+            "cpu_s": 0.11,
+            "percent_one_core": 0.21546665404313095,
+            "rss_peak_kib": 6076,
+            "cgroup_peak_bytes": 4775936
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "156954",
+            "window": "full",
+            "seconds": 104.506302779,
+            "user_cpu_s": 0.59,
+            "system_cpu_s": 0.52,
+            "cpu_s": 1.1099999999999999,
+            "percent_one_core": 1.0621368955586559,
+            "rss_peak_kib": 31576,
+            "cgroup_peak_bytes": 30085120
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "156954",
+            "window": "offer",
+            "seconds": 51.051983189,
+            "user_cpu_s": 0.37,
+            "system_cpu_s": 0.33,
+            "cpu_s": 0.7,
+            "percent_one_core": 1.3711514348199243,
+            "rss_peak_kib": 31568,
+            "cgroup_peak_bytes": 29282304
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "156963",
+            "window": "full",
+            "seconds": 104.506302779,
+            "user_cpu_s": 0.43,
+            "system_cpu_s": 0.4,
+            "cpu_s": 0.8300000000000001,
+            "percent_one_core": 0.7942104714537698,
+            "rss_peak_kib": 121448,
+            "cgroup_peak_bytes": 122630144
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "156963",
+            "window": "offer",
+            "seconds": 51.051983189,
+            "user_cpu_s": 0.26,
+            "system_cpu_s": 0.24,
+            "cpu_s": 0.5,
+            "percent_one_core": 0.9793938820142316,
+            "rss_peak_kib": 120740,
+            "cgroup_peak_bytes": 121901056
+          }
+        ]
+      }
+    },
+    "02-m2-low": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "02-m2-low",
+        "rate": "1",
+        "experiment_variant": "M2",
+        "run_id": "m10-m11-m12-180922-02-a1",
+        "planned_id": "02-m2-low",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "02-m2-low",
+        "run_id": "m10-m11-m12-180922-02-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 120,
+        "observed_rate": 2.0,
+        "unique_influx": 120,
+        "captured_packets": 490,
+        "offer_ip_bytes": 92368,
+        "cross_p95_ms": 300.15883035,
+        "clock_bound_ms": 141.0479535,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 150,
+          "accepted": 150,
+          "stages": {
+            "puback": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 150,
+          "actual_new_publish_starts": 150,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 149,
+            "p50": 500.031574,
+            "p95": 509.5565312,
+            "p99": 510.94504512000003,
+            "max": 514.993049
+          },
+          "min_spacing_ms": 488.650456,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 150,
+          "accepted": 150,
+          "stages": {
+            "puback": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 150,
+              "unique": 150,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 150,
+          "actual_new_publish_starts": 150,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 149,
+            "p50": 500.031574,
+            "p95": 509.5565312,
+            "p99": 510.94504512000003,
+            "max": 514.993049
+          },
+          "min_spacing_ms": 488.650456,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 11.751537213,
+        "offer_pending_first": 0,
+        "offer_pending_last": 0,
+        "offer_pending_growth": 0,
+        "all_window_influx_writes_per_second": 2.0,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 120,
+        "accepted": 120,
+        "offer_rate": 2.0,
+        "forward_confirmations_per_second": 2.0,
+        "offer_cohort_influx_writes_per_second": 2.0,
+        "all_offer_persisted": 120,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 120,
+            "p50": 2.4015310000000003,
+            "p95": 2.54502265,
+            "p99": 2.7455848800000004,
+            "max": 2.93067
+          },
+          "gateway_receive_to_influx": {
+            "n": 120,
+            "p50": 121.1200125,
+            "p95": 297.7677167499999,
+            "p99": 379.52115817000015,
+            "max": 606.811251
+          },
+          "controlled_publish_to_influx": {
+            "n": 120,
+            "p50": 123.820162,
+            "p95": 300.15883034999996,
+            "p99": 381.9817490400001,
+            "max": 609.189266
+          },
+          "queue": {
+            "n": 120,
+            "p50": 0.780493,
+            "p95": 0.8242918499999999,
+            "p99": 1.1086672800000006,
+            "max": 1.805413
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 120,
+            "p50": 0.27380150000000003,
+            "p95": 0.30092599999999997,
+            "p99": 0.33802398,
+            "max": 1.265778
+          },
+          "gateway_quota": {
+            "n": 120,
+            "p50": 0.061406,
+            "p95": 0.06346044999999999,
+            "p99": 0.07920326,
+            "max": 0.081354
+          },
+          "gateway_validation": {
+            "n": 120,
+            "p50": 2.8456960000000002,
+            "p95": 9.61075835,
+            "p99": 9.80024156,
+            "max": 10.428673
+          },
+          "outbox_commit": {
+            "n": 120,
+            "p50": 3.2801745,
+            "p95": 5.0779382,
+            "p99": 5.912320510000001,
+            "max": 5.976861
+          },
+          "uplink_puback": {
+            "n": 120,
+            "p50": 5.2108985,
+            "p95": 217.8291944,
+            "p99": 219.8656038,
+            "max": 419.256506
+          },
+          "forward_cleanup": {
+            "n": 120,
+            "p50": 1.2183565,
+            "p95": 1.4289081000000001,
+            "p99": 1.5186942500000002,
+            "max": 1.5626
+          },
+          "server_receive_to_commit": {
+            "n": 120,
+            "p50": 1.9469165,
+            "p95": 2.506938,
+            "p99": 3.73852749,
+            "max": 5.764399
+          },
+          "server_commit": {
+            "n": 120,
+            "p50": 1.8140945,
+            "p95": 2.3637221999999998,
+            "p99": 3.61911926,
+            "max": 5.673068
+          },
+          "influx_write": {
+            "n": 120,
+            "p50": 5.047335,
+            "p95": 5.892274649999998,
+            "p99": 9.775124600000005,
+            "max": 24.615403
+          },
+          "inbox_delivered_commit": {
+            "n": 120,
+            "p50": 1.1056255,
+            "p95": 1.41648635,
+            "p99": 1.6370752700000002,
+            "max": 2.220005
+          },
+          "commit_to_first_forward": {
+            "n": 120,
+            "p50": 1.2957525,
+            "p95": 1.49155655,
+            "p99": 1.6842521300000004,
+            "max": 1.780985
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 120,
+          "p50": 1.2957525,
+          "p95": 1.49155655,
+          "p99": 1.6842521300000004,
+          "max": 1.780985
+        },
+        "queue_during_forward": {
+          "observations": 120,
+          "nonzero_overlap": 0,
+          "overlap_ms": 0.0,
+          "total_queue_ms": 89.89369,
+          "p95_overlapped_ms": 0.0
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 0.0,
+          "cleanup": 0.0,
+          "admission": 0.0
+        },
+        "queue_total_ms": 89.89369,
+        "worker_seconds": {
+          "admission": 1.044657991,
+          "validation": 0.531132325,
+          "accept_transaction": 0.419044835,
+          "forward_worker": 3.048349328,
+          "ack_wait": 2.908711798,
+          "cleanup": 0.13963753
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.017410966516666668,
+          "validation": 0.008852205416666667,
+          "accept_transaction": 0.006984080583333333,
+          "forward_worker": 0.05080582213333333,
+          "ack_wait": 0.04847852996666667,
+          "cleanup": 0.002327292166666667
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_to_next_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "over_pacing_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "cpu_seconds": {
+          "pi": 2.6799999999999997,
+          "ubuntu": 0.8
+        },
+        "pi_cgroup_peak_bytes": 24244224,
+        "pi_available_min_kib": 217248,
+        "pi_max_temp_c": 41.856,
+        "outbox_peak": 0,
+        "ingress_peak_slots": 1,
+        "rejections": {
+          "ACCEPTED": 120
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "66812",
+            "window": "full",
+            "seconds": 97.286576347,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24256512
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "66812",
+            "window": "offer",
+            "seconds": 54.890577605,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24227840
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "66817",
+            "window": "full",
+            "seconds": 97.286576347,
+            "user_cpu_s": 0.05,
+            "system_cpu_s": 0.09,
+            "cpu_s": 0.14,
+            "percent_one_core": 0.14390474539945836,
+            "rss_peak_kib": 7856,
+            "cgroup_peak_bytes": 24256512
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "66817",
+            "window": "offer",
+            "seconds": 54.890577605,
+            "user_cpu_s": 0.02,
+            "system_cpu_s": 0.05,
+            "cpu_s": 0.07,
+            "percent_one_core": 0.12752644088340526,
+            "rss_peak_kib": 7856,
+            "cgroup_peak_bytes": 24227840
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "66818",
+            "window": "full",
+            "seconds": 97.286576347,
+            "user_cpu_s": 4.37,
+            "system_cpu_s": 0.51,
+            "cpu_s": 4.88,
+            "percent_one_core": 5.016108268209691,
+            "rss_peak_kib": 33860,
+            "cgroup_peak_bytes": 24256512
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "66818",
+            "window": "offer",
+            "seconds": 54.890577605,
+            "user_cpu_s": 2.32,
+            "system_cpu_s": 0.29,
+            "cpu_s": 2.61,
+            "percent_one_core": 4.754914438652682,
+            "rss_peak_kib": 33860,
+            "cgroup_peak_bytes": 24227840
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "163614",
+            "window": "full",
+            "seconds": 104.420928431,
+            "user_cpu_s": 0.04,
+            "system_cpu_s": 0.09,
+            "cpu_s": 0.13,
+            "percent_one_core": 0.1244961158202135,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5242880
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "163614",
+            "window": "offer",
+            "seconds": 56.592373226,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.05,
+            "cpu_s": 0.08,
+            "percent_one_core": 0.14136180449708713,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5242880
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "163621",
+            "window": "full",
+            "seconds": 104.420928431,
+            "user_cpu_s": 0.36,
+            "system_cpu_s": 0.27,
+            "cpu_s": 0.63,
+            "percent_one_core": 0.6033273305133423,
+            "rss_peak_kib": 31788,
+            "cgroup_peak_bytes": 28614656
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "163621",
+            "window": "offer",
+            "seconds": 56.592373226,
+            "user_cpu_s": 0.23,
+            "system_cpu_s": 0.18,
+            "cpu_s": 0.41000000000000003,
+            "percent_one_core": 0.7244792480475716,
+            "rss_peak_kib": 31788,
+            "cgroup_peak_bytes": 28614656
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "163629",
+            "window": "full",
+            "seconds": 104.420928431,
+            "user_cpu_s": 0.28,
+            "system_cpu_s": 0.24,
+            "cpu_s": 0.52,
+            "percent_one_core": 0.497984463280854,
+            "rss_peak_kib": 120428,
+            "cgroup_peak_bytes": 59772928
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "163629",
+            "window": "offer",
+            "seconds": 56.592373226,
+            "user_cpu_s": 0.16,
+            "system_cpu_s": 0.15,
+            "cpu_s": 0.31,
+            "percent_one_core": 0.5477769924262126,
+            "rss_peak_kib": 120136,
+            "cgroup_peak_bytes": 59772928
+          }
+        ]
+      }
+    },
+    "03-m1-target-a": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "03-m1-target-a",
+        "rate": "5",
+        "experiment_variant": "M1",
+        "run_id": "m10-m11-m12-180922-03-a1",
+        "planned_id": "03-m1-target-a",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "03-m1-target-a",
+        "run_id": "m10-m11-m12-180922-03-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2318,
+        "offer_ip_bytes": 376126,
+        "cross_p95_ms": 13363.55519115,
+        "clock_bound_ms": 141.3296475,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 105.849071,
+            "p95": 137.26041400000003,
+            "p99": 428.3775551599966,
+            "max": 966.417031
+          },
+          "min_spacing_ms": 103.901108,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 105.849071,
+            "p95": 137.26041400000003,
+            "p99": 428.3775551599966,
+            "max": 966.417031
+          },
+          "min_spacing_ms": 103.901108,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 17.683937563,
+        "offer_pending_first": 26,
+        "offer_pending_last": 112,
+        "offer_pending_growth": 86,
+        "all_window_influx_writes_per_second": 8.516666666666667,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 8.5,
+        "offer_cohort_influx_writes_per_second": 8.066666666666666,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 2.068355,
+            "p95": 2.5827776,
+            "p99": 3.0341134199999993,
+            "max": 6.882276
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 8803.584412,
+            "p95": 13361.283699399999,
+            "p99": 13804.786729110001,
+            "max": 13895.254082
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 8805.8212815,
+            "p95": 13363.555191149999,
+            "p99": 13806.82456144,
+            "max": 13897.421421
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.7854669999999999,
+            "p95": 142.00014279999863,
+            "p99": 594.5186796199996,
+            "max": 859.915878
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.245208,
+            "p95": 0.343541,
+            "p99": 0.37616843,
+            "max": 1.989266
+          },
+          "gateway_quota": {
+            "n": 598,
+            "p50": 0.0534375,
+            "p95": 0.06257555,
+            "p99": 0.10853841999999995,
+            "max": 0.166458
+          },
+          "gateway_validation": {
+            "n": 598,
+            "p50": 2.7234049999999996,
+            "p95": 8.3520558,
+            "p99": 9.61222593,
+            "max": 33.863617
+          },
+          "outbox_commit": {
+            "n": 598,
+            "p50": 2.9917375,
+            "p95": 4.6748769999999995,
+            "p99": 5.317118489999999,
+            "max": 5.575924
+          },
+          "uplink_puback": {
+            "n": 511,
+            "p50": 4.723375,
+            "p95": 34.788225,
+            "p99": 228.5261714999999,
+            "max": 857.520258
+          },
+          "forward_cleanup": {
+            "n": 510,
+            "p50": 1.1311165,
+            "p95": 1.6314133999999996,
+            "p99": 2.8017419299999915,
+            "max": 8.350188
+          },
+          "server_receive_to_commit": {
+            "n": 510,
+            "p50": 1.7397995000000002,
+            "p95": 2.2665412999999988,
+            "p99": 3.505121819999977,
+            "max": 45.668091
+          },
+          "server_commit": {
+            "n": 510,
+            "p50": 1.597362,
+            "p95": 2.0982385999999997,
+            "p99": 3.3315052499999798,
+            "max": 45.580507
+          },
+          "influx_write": {
+            "n": 511,
+            "p50": 4.534613,
+            "p95": 5.4388105,
+            "p99": 8.46276019999997,
+            "max": 32.291372
+          },
+          "inbox_delivered_commit": {
+            "n": 511,
+            "p50": 0.365462,
+            "p95": 1.0480005000000001,
+            "p99": 1.2773128999999992,
+            "max": 30.848749
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 8679.506580500001,
+            "p95": 13279.46552295,
+            "p99": 13665.53647128,
+            "max": 13702.572144
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 8679.506580500001,
+          "p95": 13279.46552295,
+          "p99": 13665.53647128,
+          "max": 13702.572144
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 94,
+          "overlap_ms": 12427.495902,
+          "total_queue_ms": 14228.816209,
+          "p95_overlapped_ms": 117.73723909999924
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 12312.171326,
+          "cleanup": 115.324576,
+          "admission": 845.889559
+        },
+        "queue_total_ms": 14228.816209,
+        "worker_seconds": {
+          "admission": 4.555977573,
+          "validation": 2.285909574,
+          "accept_transaction": 1.849840412,
+          "forward_worker": 8.897242131,
+          "ack_wait": 8.299317982,
+          "cleanup": 0.597924149
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.07593295955,
+          "validation": 0.0380984929,
+          "accept_transaction": 0.030830673533333335,
+          "forward_worker": 0.14828736885000002,
+          "ack_wait": 0.13832196636666666,
+          "cleanup": 0.009965402483333333
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 510,
+            "p50": 105.76235349999999,
+            "p95": 135.21347359999996,
+            "p99": 324.3979525099999,
+            "max": 966.417031
+          },
+          "ack_ms": {
+            "n": 510,
+            "p50": 4.719806999999999,
+            "p95": 33.25498899999994,
+            "p99": 223.66903745999994,
+            "max": 857.520258
+          },
+          "ack_to_next_send_ms": {
+            "n": 510,
+            "p50": 100.86827650000001,
+            "p95": 103.98437879999999,
+            "p99": 110.64652394999997,
+            "max": 114.706082
+          },
+          "over_pacing_gap_ms": {
+            "n": 510,
+            "p50": 0.8682765,
+            "p95": 3.984378799999993,
+            "p99": 10.64652394999998,
+            "max": 14.706082
+          },
+          "mean_service_rate": 8.54794199559705,
+          "mean_ack_ms": 15.722513276470588,
+          "mean_residual_ms": 1.2647101411764705,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 8.72,
+          "ubuntu": 2.37
+        },
+        "pi_cgroup_peak_bytes": 27312128,
+        "pi_available_min_kib": 209464,
+        "pi_max_temp_c": 41.856,
+        "outbox_peak": 113,
+        "ingress_peak_slots": 9,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "68045",
+            "window": "full",
+            "seconds": 101.179511698,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 27426816
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "68045",
+            "window": "offer",
+            "seconds": 51.501936577,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 26992640
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "68051",
+            "window": "full",
+            "seconds": 101.179511698,
+            "user_cpu_s": 0.1,
+            "system_cpu_s": 0.29,
+            "cpu_s": 0.39,
+            "percent_one_core": 0.38545353051719566,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 27426816
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "68051",
+            "window": "offer",
+            "seconds": 51.501936577,
+            "user_cpu_s": 0.06,
+            "system_cpu_s": 0.18,
+            "cpu_s": 0.24,
+            "percent_one_core": 0.4660018942029074,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 26992640
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "68052",
+            "window": "full",
+            "seconds": 101.179511698,
+            "user_cpu_s": 12.52,
+            "system_cpu_s": 1.78,
+            "cpu_s": 14.299999999999999,
+            "percent_one_core": 14.133296118963841,
+            "rss_peak_kib": 34272,
+            "cgroup_peak_bytes": 27426816
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "68052",
+            "window": "offer",
+            "seconds": 51.501936577,
+            "user_cpu_s": 7.38,
+            "system_cpu_s": 1.1,
+            "cpu_s": 8.48,
+            "percent_one_core": 16.46540026183606,
+            "rss_peak_kib": 34256,
+            "cgroup_peak_bytes": 26992640
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "170514",
+            "window": "full",
+            "seconds": 109.281297405,
+            "user_cpu_s": 0.12,
+            "system_cpu_s": 0.27,
+            "cpu_s": 0.39,
+            "percent_one_core": 0.3568771686106978,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5201920
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "170514",
+            "window": "offer",
+            "seconds": 51.46095006,
+            "user_cpu_s": 0.07,
+            "system_cpu_s": 0.12,
+            "cpu_s": 0.19,
+            "percent_one_core": 0.3692119942956218,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5201920
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "170523",
+            "window": "full",
+            "seconds": 109.281297405,
+            "user_cpu_s": 1.36,
+            "system_cpu_s": 1.06,
+            "cpu_s": 2.42,
+            "percent_one_core": 2.2144685847125354,
+            "rss_peak_kib": 32084,
+            "cgroup_peak_bytes": 33677312
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "170523",
+            "window": "offer",
+            "seconds": 51.46095006,
+            "user_cpu_s": 0.64,
+            "system_cpu_s": 0.53,
+            "cpu_s": 1.17,
+            "percent_one_core": 2.273568596451987,
+            "rss_peak_kib": 32084,
+            "cgroup_peak_bytes": 33185792
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "170522",
+            "window": "full",
+            "seconds": 109.281297405,
+            "user_cpu_s": 1.12,
+            "system_cpu_s": 0.89,
+            "cpu_s": 2.0100000000000002,
+            "percent_one_core": 1.8392900228397506,
+            "rss_peak_kib": 136324,
+            "cgroup_peak_bytes": 105902080
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "170522",
+            "window": "offer",
+            "seconds": 51.46095006,
+            "user_cpu_s": 0.55,
+            "system_cpu_s": 0.46,
+            "cpu_s": 1.01,
+            "percent_one_core": 1.9626532328346213,
+            "rss_peak_kib": 136108,
+            "cgroup_peak_bytes": 105656320
+          }
+        ]
+      }
+    },
+    "04-m2-target-a": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "04-m2-target-a",
+        "rate": "5",
+        "experiment_variant": "M2",
+        "run_id": "m10-m11-m12-180922-04-a1",
+        "planned_id": "04-m2-target-a",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "04-m2-target-a",
+        "run_id": "m10-m11-m12-180922-04-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2304,
+        "offer_ip_bytes": 412741,
+        "cross_p95_ms": 5381.690448650001,
+        "clock_bound_ms": 141.6131915,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": 750,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 100.878771,
+            "p95": 113.6074492,
+            "p99": 224.98793511999997,
+            "max": 438.089169
+          },
+          "min_spacing_ms": 100.624293,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": 750,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 100.878771,
+            "p95": 113.6074492,
+            "p99": 224.98793511999997,
+            "max": 438.089169
+          },
+          "min_spacing_ms": 100.624293,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 11.497984685,
+        "offer_pending_first": 9,
+        "offer_pending_last": 51,
+        "offer_pending_growth": 42,
+        "all_window_influx_writes_per_second": 9.25,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 9.283333333333333,
+        "offer_cohort_influx_writes_per_second": 9.1,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 2.0773390000000003,
+            "p95": 2.6086473,
+            "p99": 3.26626631,
+            "max": 5.049884
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 3162.9999175000003,
+            "p95": 5379.87456725,
+            "p99": 5442.931637080001,
+            "max": 5471.543773
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 3164.5899405,
+            "p95": 5381.690448650001,
+            "p99": 5444.515197569999,
+            "max": 5473.619914
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.794217,
+            "p95": 150.3160860499999,
+            "p99": 247.27708845999973,
+            "max": 396.475102
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.236666,
+            "p95": 0.35422839999999994,
+            "p99": 0.38323842,
+            "max": 0.510312
+          },
+          "gateway_quota": {
+            "n": 600,
+            "p50": 0.052734500000000004,
+            "p95": 0.0620336,
+            "p99": 0.10053458999999998,
+            "max": 0.195625
+          },
+          "gateway_validation": {
+            "n": 600,
+            "p50": 2.792337,
+            "p95": 8.3575661,
+            "p99": 9.54006607,
+            "max": 37.963556
+          },
+          "outbox_commit": {
+            "n": 600,
+            "p50": 2.981972,
+            "p95": 4.72577025,
+            "p99": 5.52342363,
+            "max": 7.288525
+          },
+          "uplink_puback": {
+            "n": 557,
+            "p50": 5.525039,
+            "p95": 116.73524399999934,
+            "p99": 225.44810123999994,
+            "max": 436.064799
+          },
+          "forward_cleanup": {
+            "n": 557,
+            "p50": 1.102445,
+            "p95": 1.7277767999999982,
+            "p99": 2.7024755199999992,
+            "max": 2.960618
+          },
+          "server_receive_to_commit": {
+            "n": 557,
+            "p50": 2.766776,
+            "p95": 4.333966399999992,
+            "p99": 19.62911683999995,
+            "max": 45.22717
+          },
+          "server_commit": {
+            "n": 557,
+            "p50": 2.566819,
+            "p95": 4.1062721999999985,
+            "p99": 19.445323919999947,
+            "max": 45.05535
+          },
+          "influx_write": {
+            "n": 556,
+            "p50": 7.556609,
+            "p95": 9.82184625,
+            "p99": 17.429129000000067,
+            "max": 31.897349
+          },
+          "inbox_delivered_commit": {
+            "n": 555,
+            "p50": 0.71576,
+            "p95": 1.9768094999999999,
+            "p99": 4.048677780000017,
+            "max": 65.021316
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 2992.1536865,
+            "p95": 5235.3050395,
+            "p99": 5254.73100308,
+            "max": 5261.930232
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 2992.1536865,
+          "p95": 5235.3050395,
+          "p99": 5254.73100308,
+          "max": 5261.930232
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 126,
+          "overlap_ms": 9743.187308,
+          "total_queue_ms": 11300.209865,
+          "p95_overlapped_ms": 142.73039304999998
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 9497.507104,
+          "cleanup": 245.680204,
+          "admission": 537.846169
+        },
+        "queue_total_ms": 11300.209865,
+        "worker_seconds": {
+          "admission": 4.578790706,
+          "validation": 2.306623064,
+          "accept_transaction": 1.847786244,
+          "forward_worker": 12.134537429,
+          "ack_wait": 11.48925312,
+          "cleanup": 0.645284309
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.07631317843333334,
+          "validation": 0.038443717733333334,
+          "accept_transaction": 0.030796437399999998,
+          "forward_worker": 0.20224229048333334,
+          "ack_wait": 0.191487552,
+          "cleanup": 0.010754738483333333
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 556,
+            "p50": 100.88314600000001,
+            "p95": 119.9152235,
+            "p99": 227.88098610000011,
+            "max": 438.091253
+          },
+          "ack_ms": {
+            "n": 556,
+            "p50": 5.5227735,
+            "p95": 117.21767775000001,
+            "p99": 225.45690070000003,
+            "max": 436.064799
+          },
+          "ack_to_next_send_ms": {
+            "n": 556,
+            "p50": 95.4097995,
+            "p95": 97.06367625,
+            "p99": 99.87891745000003,
+            "max": 110.176301
+          },
+          "over_pacing_gap_ms": {
+            "n": 556,
+            "p50": -4.5902005,
+            "p95": -2.93632375,
+            "p99": -0.12108254999997209,
+            "max": 10.176301
+          },
+          "mean_service_rate": 9.28201624581391,
+          "mean_ack_ms": 20.652274449640288,
+          "mean_residual_ms": -12.917061160071944,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 9.649999999999999,
+          "ubuntu": 4.640000000000001
+        },
+        "pi_cgroup_peak_bytes": 29175808,
+        "pi_available_min_kib": 206916,
+        "pi_max_temp_c": 42.932,
+        "outbox_peak": 51,
+        "ingress_peak_slots": 4,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "69360",
+            "window": "full",
+            "seconds": 97.031334556,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 29179904
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "69360",
+            "window": "offer",
+            "seconds": 53.636763703,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 29024256
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "69365",
+            "window": "full",
+            "seconds": 97.031334556,
+            "user_cpu_s": 0.19,
+            "system_cpu_s": 0.19,
+            "cpu_s": 0.38,
+            "percent_one_core": 0.3916260677427758,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 29179904
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "69365",
+            "window": "offer",
+            "seconds": 53.636763703,
+            "user_cpu_s": 0.13,
+            "system_cpu_s": 0.14,
+            "cpu_s": 0.27,
+            "percent_one_core": 0.5033860758174312,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 29024256
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "69366",
+            "window": "full",
+            "seconds": 97.031334556,
+            "user_cpu_s": 13.02,
+            "system_cpu_s": 1.8,
+            "cpu_s": 14.82,
+            "percent_one_core": 15.273416641968256,
+            "rss_peak_kib": 34204,
+            "cgroup_peak_bytes": 29179904
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "69366",
+            "window": "offer",
+            "seconds": 53.636763703,
+            "user_cpu_s": 8.28,
+            "system_cpu_s": 1.1,
+            "cpu_s": 9.379999999999999,
+            "percent_one_core": 17.488005152472237,
+            "rss_peak_kib": 34204,
+            "cgroup_peak_bytes": 29024256
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "177517",
+            "window": "full",
+            "seconds": 104.990972645,
+            "user_cpu_s": 0.14,
+            "system_cpu_s": 0.32,
+            "cpu_s": 0.46,
+            "percent_one_core": 0.43813290648841957,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5124096
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "177517",
+            "window": "offer",
+            "seconds": 56.562562889,
+            "user_cpu_s": 0.09,
+            "system_cpu_s": 0.22,
+            "cpu_s": 0.31,
+            "percent_one_core": 0.5480656889758566,
+            "rss_peak_kib": 6164,
+            "cgroup_peak_bytes": 5124096
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "177515",
+            "window": "full",
+            "seconds": 104.990972645,
+            "user_cpu_s": 2.03,
+            "system_cpu_s": 1.58,
+            "cpu_s": 3.61,
+            "percent_one_core": 3.4383908530939014,
+            "rss_peak_kib": 32088,
+            "cgroup_peak_bytes": 33423360
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "177515",
+            "window": "offer",
+            "seconds": 56.562562889,
+            "user_cpu_s": 1.34,
+            "system_cpu_s": 1.06,
+            "cpu_s": 2.4000000000000004,
+            "percent_one_core": 4.243089204974374,
+            "rss_peak_kib": 32088,
+            "cgroup_peak_bytes": 32989184
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "177529",
+            "window": "full",
+            "seconds": 104.990972645,
+            "user_cpu_s": 1.56,
+            "system_cpu_s": 1.28,
+            "cpu_s": 2.84,
+            "percent_one_core": 2.7049944661458944,
+            "rss_peak_kib": 132364,
+            "cgroup_peak_bytes": 73359360
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "177529",
+            "window": "offer",
+            "seconds": 56.562562889,
+            "user_cpu_s": 1.07,
+            "system_cpu_s": 0.86,
+            "cpu_s": 1.9300000000000002,
+            "percent_one_core": 3.412150902333559,
+            "rss_peak_kib": 132328,
+            "cgroup_peak_bytes": 73277440
+          }
+        ]
+      }
+    },
+    "05-m2-target-b": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "2",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "05-m2-target-b",
+        "rate": "5",
+        "experiment_variant": "M2",
+        "run_id": "m10-m11-m12-026122-05-a1",
+        "planned_id": "05-m2-target-b",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "05-m2-target-b",
+        "run_id": "m10-m11-m12-026122-05-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2318,
+        "offer_ip_bytes": 407609,
+        "cross_p95_ms": 6802.1446322500005,
+        "clock_bound_ms": 138.8820795,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": 750,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 100.870626,
+            "p95": 105.97717180000001,
+            "p99": 242.51519007999966,
+            "max": 857.033752
+          },
+          "min_spacing_ms": 100.631095,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": 750,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 100.870626,
+            "p95": 105.97717180000001,
+            "p99": 242.51519007999966,
+            "max": 857.033752
+          },
+          "min_spacing_ms": 100.631095,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 11.716907868,
+        "offer_pending_first": 14,
+        "offer_pending_last": 61,
+        "offer_pending_growth": 47,
+        "all_window_influx_writes_per_second": 9.2,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 9.183333333333334,
+        "offer_cohort_influx_writes_per_second": 8.933333333333334,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 2.0538265,
+            "p95": 2.4366453,
+            "p99": 2.6891526999999993,
+            "max": 2.953956
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 4286.050208500001,
+            "p95": 6800.5088316,
+            "p99": 6880.344475739999,
+            "max": 6933.198285
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 4288.022968,
+            "p95": 6802.14463225,
+            "p99": 6882.479805540001,
+            "max": 6934.799533
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.7109365,
+            "p95": 205.29009024999962,
+            "p99": 534.4473719599993,
+            "max": 803.832869
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.2383335,
+            "p95": 0.3303692999999999,
+            "p99": 0.39683034,
+            "max": 0.584374
+          },
+          "gateway_quota": {
+            "n": 600,
+            "p50": 0.054844,
+            "p95": 0.12607844999999995,
+            "p99": 0.14174191,
+            "max": 0.158646
+          },
+          "gateway_validation": {
+            "n": 600,
+            "p50": 2.8004395,
+            "p95": 8.686573699999997,
+            "p99": 9.66725648,
+            "max": 44.025736
+          },
+          "outbox_commit": {
+            "n": 600,
+            "p50": 2.9723145,
+            "p95": 4.73477515,
+            "p99": 5.366508759999999,
+            "max": 6.489003
+          },
+          "uplink_puback": {
+            "n": 551,
+            "p50": 4.746142,
+            "p95": 74.6645325,
+            "p99": 239.7075775,
+            "max": 855.314588
+          },
+          "forward_cleanup": {
+            "n": 551,
+            "p50": 1.102551,
+            "p95": 1.4966659999999998,
+            "p99": 2.141092,
+            "max": 10.041084
+          },
+          "server_receive_to_commit": {
+            "n": 551,
+            "p50": 1.826908,
+            "p95": 3.146064,
+            "p99": 3.889817,
+            "max": 7.770553
+          },
+          "server_commit": {
+            "n": 551,
+            "p50": 1.698023,
+            "p95": 2.8652725,
+            "p99": 3.7615875,
+            "max": 7.680936
+          },
+          "influx_write": {
+            "n": 551,
+            "p50": 4.804699,
+            "p95": 7.7033795000000005,
+            "p99": 8.961472,
+            "max": 21.959383
+          },
+          "inbox_delivered_commit": {
+            "n": 552,
+            "p50": 0.3924445,
+            "p95": 1.8497557499999986,
+            "p99": 2.26060585,
+            "max": 28.259987
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 4140.5726815,
+            "p95": 6678.1618982,
+            "p99": 6707.1627188600005,
+            "max": 6713.517584
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 4140.5726815,
+          "p95": 6678.1618982,
+          "p99": 6707.1627188600005,
+          "max": 6713.517584
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 121,
+          "overlap_ms": 15532.42121,
+          "total_queue_ms": 17771.030194,
+          "p95_overlapped_ms": 193.71551179999997
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 15308.204955,
+          "cleanup": 224.216255,
+          "admission": 1052.894584
+        },
+        "queue_total_ms": 17771.030194,
+        "worker_seconds": {
+          "admission": 4.586814851,
+          "validation": 2.330252091,
+          "accept_transaction": 1.832170409,
+          "forward_worker": 11.211990131,
+          "ack_wait": 10.580375021,
+          "cleanup": 0.63161511
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.07644691418333333,
+          "validation": 0.03883753485,
+          "accept_transaction": 0.03053617348333333,
+          "forward_worker": 0.18686650218333334,
+          "ack_wait": 0.17633958368333333,
+          "cleanup": 0.010526918500000001
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 550,
+            "p50": 100.876941,
+            "p95": 105.86608804999999,
+            "p99": 242.3198405899998,
+            "max": 857.030784
+          },
+          "ack_ms": {
+            "n": 550,
+            "p50": 4.7455425,
+            "p95": 74.8899619499998,
+            "p99": 239.9022033899998,
+            "max": 855.314588
+          },
+          "ack_to_next_send_ms": {
+            "n": 550,
+            "p50": 96.1799135,
+            "p95": 97.27320755,
+            "p99": 99.67915254,
+            "max": 108.399368
+          },
+          "over_pacing_gap_ms": {
+            "n": 550,
+            "p50": -3.8200865,
+            "p95": -2.72679245,
+            "p99": -0.3208474600000031,
+            "max": 8.399368
+          },
+          "mean_service_rate": 9.180432387038111,
+          "mean_ack_ms": 19.22679635272727,
+          "mean_residual_ms": -10.299465063636363,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 9.69,
+          "ubuntu": 2.64
+        },
+        "pi_cgroup_peak_bytes": 27852800,
+        "pi_available_min_kib": 230656,
+        "pi_max_temp_c": 44.546,
+        "outbox_peak": 63,
+        "ingress_peak_slots": 9,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "9262",
+            "window": "full",
+            "seconds": 103.402177332,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3500,
+            "cgroup_peak_bytes": 27852800
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "9262",
+            "window": "offer",
+            "seconds": 54.673500026,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3500,
+            "cgroup_peak_bytes": 27254784
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "9266",
+            "window": "full",
+            "seconds": 103.402177332,
+            "user_cpu_s": 0.13,
+            "system_cpu_s": 0.25,
+            "cpu_s": 0.38,
+            "percent_one_core": 0.36749709706780126,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 27852800
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "9266",
+            "window": "offer",
+            "seconds": 54.673500026,
+            "user_cpu_s": 0.08,
+            "system_cpu_s": 0.18,
+            "cpu_s": 0.26,
+            "percent_one_core": 0.4755503120823743,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 27254784
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "9267",
+            "window": "full",
+            "seconds": 103.402177332,
+            "user_cpu_s": 12.59,
+            "system_cpu_s": 1.57,
+            "cpu_s": 14.16,
+            "percent_one_core": 13.69410235389491,
+            "rss_peak_kib": 34216,
+            "cgroup_peak_bytes": 27852800
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "9267",
+            "window": "offer",
+            "seconds": 54.673500026,
+            "user_cpu_s": 8.35,
+            "system_cpu_s": 1.08,
+            "cpu_s": 9.43,
+            "percent_one_core": 17.247844011295346,
+            "rss_peak_kib": 34196,
+            "cgroup_peak_bytes": 27254784
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "45886",
+            "window": "full",
+            "seconds": 104.825185248,
+            "user_cpu_s": 0.14,
+            "system_cpu_s": 0.24,
+            "cpu_s": 0.38,
+            "percent_one_core": 0.3625083028481938,
+            "rss_peak_kib": 6092,
+            "cgroup_peak_bytes": 4841472
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "45886",
+            "window": "offer",
+            "seconds": 51.480488994,
+            "user_cpu_s": 0.07,
+            "system_cpu_s": 0.13,
+            "cpu_s": 0.2,
+            "percent_one_core": 0.3884966982798275,
+            "rss_peak_kib": 6092,
+            "cgroup_peak_bytes": 4841472
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "45871",
+            "window": "full",
+            "seconds": 104.825185248,
+            "user_cpu_s": 1.4,
+            "system_cpu_s": 1.25,
+            "cpu_s": 2.65,
+            "percent_one_core": 2.528018427757141,
+            "rss_peak_kib": 31948,
+            "cgroup_peak_bytes": 38330368
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "45871",
+            "window": "offer",
+            "seconds": 51.480488994,
+            "user_cpu_s": 0.68,
+            "system_cpu_s": 0.63,
+            "cpu_s": 1.31,
+            "percent_one_core": 2.5446533737328703,
+            "rss_peak_kib": 31948,
+            "cgroup_peak_bytes": 37818368
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "45879",
+            "window": "full",
+            "seconds": 104.825185248,
+            "user_cpu_s": 1.13,
+            "system_cpu_s": 1.04,
+            "cpu_s": 2.17,
+            "percent_one_core": 2.070113203106791,
+            "rss_peak_kib": 133900,
+            "cgroup_peak_bytes": 74276864
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "45879",
+            "window": "offer",
+            "seconds": 51.480488994,
+            "user_cpu_s": 0.6,
+            "system_cpu_s": 0.53,
+            "cpu_s": 1.13,
+            "percent_one_core": 2.1950063452810253,
+            "rss_peak_kib": 133860,
+            "cgroup_peak_bytes": 74194944
+          }
+        ]
+      }
+    },
+    "06-m1-target-b": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "m12-paired",
+        "rep": "2",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "06-m1-target-b",
+        "rate": "5",
+        "experiment_variant": "M1",
+        "run_id": "m10-m11-m12-026122-06-a1",
+        "planned_id": "06-m1-target-b",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "06-m1-target-b",
+        "run_id": "m10-m11-m12-026122-06-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2310,
+        "offer_ip_bytes": 382011,
+        "cross_p95_ms": 11182.647075199999,
+        "clock_bound_ms": 138.5992635,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 105.780857,
+            "p95": 138.95317839999998,
+            "p99": 318.95749772,
+            "max": 957.847977
+          },
+          "min_spacing_ms": 103.813045,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 750,
+          "accepted": 750,
+          "stages": {
+            "puback": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 750,
+              "unique": 750,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 0,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M1",
+          "definition": "legacy forward_attempt trace (pre-publish proxy)",
+          "forward_attempts": 750,
+          "actual_new_publish_starts": null,
+          "retained_info_wait_or_no_new_publish": null,
+          "spacing_ms": {
+            "n": 749,
+            "p50": 105.780857,
+            "p95": 138.95317839999998,
+            "p99": 318.95749772,
+            "max": 957.847977
+          },
+          "min_spacing_ms": 103.813045,
+          "pacing_violations": 0,
+          "policy_events": 0,
+          "issues": []
+        },
+        "recovery": {
+          "status": "NOT APPLICABLE"
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+          "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+          "effective_pacing": false
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 14.618938715,
+        "offer_pending_first": 20,
+        "offer_pending_last": 101,
+        "offer_pending_growth": 81,
+        "all_window_influx_writes_per_second": 8.65,
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 8.65,
+        "offer_cohort_influx_writes_per_second": 8.3,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 1.891327,
+            "p95": 2.4497636499999995,
+            "p99": 2.8018663900000003,
+            "max": 4.006664
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 7172.7454495,
+            "p95": 11180.174648,
+            "p99": 11371.42144387,
+            "max": 11620.132307
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 7174.333365,
+            "p95": 11182.647075199999,
+            "p99": 11373.455953319999,
+            "max": 11622.257618
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.694374,
+            "p95": 63.183241799999294,
+            "p99": 366.0298964499999,
+            "max": 822.41842
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.204088,
+            "p95": 0.28013525,
+            "p99": 0.3900523699999998,
+            "max": 0.465469
+          },
+          "gateway_quota": {
+            "n": 600,
+            "p50": 0.042604,
+            "p95": 0.06515865,
+            "p99": 0.12061317999999992,
+            "max": 0.171666
+          },
+          "gateway_validation": {
+            "n": 600,
+            "p50": 2.7416384999999996,
+            "p95": 8.32759185,
+            "p99": 9.58601822,
+            "max": 38.222106
+          },
+          "outbox_commit": {
+            "n": 600,
+            "p50": 2.882524,
+            "p95": 4.6223414,
+            "p99": 5.354332659999998,
+            "max": 7.956868
+          },
+          "uplink_puback": {
+            "n": 519,
+            "p50": 4.554735,
+            "p95": 38.445697299999956,
+            "p99": 219.11311122000004,
+            "max": 850.859799
+          },
+          "forward_cleanup": {
+            "n": 519,
+            "p50": 1.110259,
+            "p95": 1.4866192999999999,
+            "p99": 1.953332700000002,
+            "max": 3.56781
+          },
+          "server_receive_to_commit": {
+            "n": 519,
+            "p50": 1.796572,
+            "p95": 2.2953125,
+            "p99": 5.093380500000113,
+            "max": 44.894045
+          },
+          "server_commit": {
+            "n": 519,
+            "p50": 1.661534,
+            "p95": 2.1558669999999993,
+            "p99": 4.967351100000111,
+            "max": 44.669116
+          },
+          "influx_write": {
+            "n": 519,
+            "p50": 4.810598,
+            "p95": 5.8435171,
+            "p99": 6.892265000000014,
+            "max": 8.297219
+          },
+          "inbox_delivered_commit": {
+            "n": 519,
+            "p50": 0.390709,
+            "p95": 1.1342381,
+            "p99": 1.6524557800000015,
+            "max": 3.137012
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 7129.8632565,
+            "p95": 11031.587580849999,
+            "p99": 11261.152535199999,
+            "max": 11495.648998
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 7129.8632565,
+          "p95": 11031.587580849999,
+          "p99": 11261.152535199999,
+          "max": 11495.648998
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 84,
+          "overlap_ms": 7375.622674,
+          "total_queue_ms": 8578.224564,
+          "p95_overlapped_ms": 49.13849079999949
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 7279.11448,
+          "cleanup": 96.508194,
+          "admission": 441.784288
+        },
+        "queue_total_ms": 8578.224564,
+        "worker_seconds": {
+          "admission": 4.43886788,
+          "validation": 2.240107044,
+          "accept_transaction": 1.789360717,
+          "forward_worker": 8.070119892,
+          "ack_wait": 7.492906582,
+          "cleanup": 0.57721331
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.07398113133333334,
+          "validation": 0.0373351174,
+          "accept_transaction": 0.029822678616666667,
+          "forward_worker": 0.1345019982,
+          "ack_wait": 0.12488177636666667,
+          "cleanup": 0.009620221833333333
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 518,
+            "p50": 105.581497,
+            "p95": 139.34296684999998,
+            "p99": 320.04635036999997,
+            "max": 957.847977
+          },
+          "ack_ms": {
+            "n": 518,
+            "p50": 4.547886500000001,
+            "p95": 38.51390294999997,
+            "p99": 219.12290592999997,
+            "max": 850.859799
+          },
+          "ack_to_next_send_ms": {
+            "n": 518,
+            "p50": 100.849277,
+            "p95": 102.9423355,
+            "p99": 108.24162432,
+            "max": 116.792255
+          },
+          "over_pacing_gap_ms": {
+            "n": 518,
+            "p50": 0.8492770000000001,
+            "p95": 2.9423354999999964,
+            "p99": 8.24162432,
+            "max": 16.792255
+          },
+          "mean_service_rate": 8.651845383220035,
+          "mean_ack_ms": 14.423538025096526,
+          "mean_residual_ms": 1.1587401718146717,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 9.22,
+          "ubuntu": 2.5
+        },
+        "pi_cgroup_peak_bytes": 27267072,
+        "pi_available_min_kib": 227932,
+        "pi_max_temp_c": 45.622,
+        "outbox_peak": 101,
+        "ingress_peak_slots": 9,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "10584",
+            "window": "full",
+            "seconds": 98.085353741,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 27496448
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "10584",
+            "window": "offer",
+            "seconds": 54.621724968,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 27201536
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "10590",
+            "window": "full",
+            "seconds": 98.085353741,
+            "user_cpu_s": 0.12,
+            "system_cpu_s": 0.26,
+            "cpu_s": 0.38,
+            "percent_one_core": 0.3874176780800646,
+            "rss_peak_kib": 7864,
+            "cgroup_peak_bytes": 27496448
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "10590",
+            "window": "offer",
+            "seconds": 54.621724968,
+            "user_cpu_s": 0.08,
+            "system_cpu_s": 0.18,
+            "cpu_s": 0.26,
+            "percent_one_core": 0.47600107860438373,
+            "rss_peak_kib": 7864,
+            "cgroup_peak_bytes": 27201536
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "10591",
+            "window": "full",
+            "seconds": 98.085353741,
+            "user_cpu_s": 12.26,
+            "system_cpu_s": 1.76,
+            "cpu_s": 14.02,
+            "percent_one_core": 14.293673280743436,
+            "rss_peak_kib": 34272,
+            "cgroup_peak_bytes": 27496448
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "10591",
+            "window": "offer",
+            "seconds": 54.621724968,
+            "user_cpu_s": 7.88,
+            "system_cpu_s": 1.08,
+            "cpu_s": 8.96,
+            "percent_one_core": 16.403729478058764,
+            "rss_peak_kib": 34272,
+            "cgroup_peak_bytes": 27201536
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "52569",
+            "window": "full",
+            "seconds": 104.479371313,
+            "user_cpu_s": 0.09,
+            "system_cpu_s": 0.25,
+            "cpu_s": 0.33999999999999997,
+            "percent_one_core": 0.3254230913980385,
+            "rss_peak_kib": 6088,
+            "cgroup_peak_bytes": 4870144
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "52569",
+            "window": "offer",
+            "seconds": 51.858424837,
+            "user_cpu_s": 0.05,
+            "system_cpu_s": 0.15,
+            "cpu_s": 0.2,
+            "percent_one_core": 0.38566539695070684,
+            "rss_peak_kib": 6088,
+            "cgroup_peak_bytes": 4870144
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "52561",
+            "window": "full",
+            "seconds": 104.479371313,
+            "user_cpu_s": 1.08,
+            "system_cpu_s": 1.05,
+            "cpu_s": 2.13,
+            "percent_one_core": 2.0386799549347705,
+            "rss_peak_kib": 31924,
+            "cgroup_peak_bytes": 32817152
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "52561",
+            "window": "offer",
+            "seconds": 51.858424837,
+            "user_cpu_s": 0.62,
+            "system_cpu_s": 0.62,
+            "cpu_s": 1.24,
+            "percent_one_core": 2.3911254610943824,
+            "rss_peak_kib": 31916,
+            "cgroup_peak_bytes": 31887360
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "52570",
+            "window": "full",
+            "seconds": 104.479371313,
+            "user_cpu_s": 0.96,
+            "system_cpu_s": 0.86,
+            "cpu_s": 1.8199999999999998,
+            "percent_one_core": 1.7419706657189116,
+            "rss_peak_kib": 134252,
+            "cgroup_peak_bytes": 79163392
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "52570",
+            "window": "offer",
+            "seconds": 51.858424837,
+            "user_cpu_s": 0.58,
+            "system_cpu_s": 0.48,
+            "cpu_s": 1.06,
+            "percent_one_core": 2.0440266038387462,
+            "rss_peak_kib": 134044,
+            "cgroup_peak_bytes": 78921728
+          }
+        ]
+      }
+    },
+    "07-m2-outage": {
+      "execution": {
+        "group": "outage",
+        "scenario": "m12-recovery",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "20",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "07-m2-outage",
+        "rate": "5",
+        "fault_offset_s": 5,
+        "experiment_variant": "M2",
+        "run_id": "m10-m11-m12-026122-07-a1",
+        "planned_id": "07-m2-outage",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "07-m2-outage",
+        "run_id": "m10-m11-m12-026122-07-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 200,
+        "observed_rate": 10.0,
+        "unique_influx": 200,
+        "captured_packets": 1116,
+        "offer_ip_bytes": 36721,
+        "cross_p95_ms": 49301.125343199994,
+        "clock_bound_ms": 139.01161100000002,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 350,
+          "accepted": 350,
+          "stages": {
+            "puback": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 1,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 350,
+          "actual_new_publish_starts": 350,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 349,
+            "p50": 100.872818,
+            "p95": 102.2530362,
+            "p99": 237.32690719999994,
+            "max": 47201.110015
+          },
+          "min_spacing_ms": 100.625892,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "PASS",
+          "pending_before_outage": 3,
+          "pending_before_recovery": 151,
+          "recovered_cross_pid": 0,
+          "issues": []
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 350,
+          "accepted": 350,
+          "stages": {
+            "puback": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 1,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 350,
+          "actual_new_publish_starts": 350,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 349,
+            "p50": 100.872818,
+            "p95": 102.2530362,
+            "p99": 237.32690719999994,
+            "max": 47201.110015
+          },
+          "min_spacing_ms": 100.625892,
+          "pacing_violations": 0,
+          "policy_events": 1,
+          "issues": []
+        },
+        "recovery": {
+          "status": "PASS",
+          "pending_before_outage": 3,
+          "pending_before_recovery": 151,
+          "recovered_cross_pid": 0,
+          "issues": []
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 34.616596755,
+        "offer_pending_first": 2,
+        "offer_pending_last": 144,
+        "offer_pending_growth": 142,
+        "all_window_influx_writes_per_second": 2.6,
+        "configured_cap": 10.0,
+        "window_seconds": 20.0,
+        "offered": 200,
+        "accepted": 200,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 2.55,
+        "offer_cohort_influx_writes_per_second": 2.45,
+        "all_offer_persisted": 200,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 200,
+            "p50": 2.1066645,
+            "p95": 2.5507609999999996,
+            "p99": 3.1816989199999997,
+            "max": 3.944007
+          },
+          "gateway_receive_to_influx": {
+            "n": 200,
+            "p50": 48677.8424285,
+            "p95": 49299.5342695,
+            "p99": 49354.56083331,
+            "max": 49366.271074
+          },
+          "controlled_publish_to_influx": {
+            "n": 200,
+            "p50": 48679.9804475,
+            "p95": 49301.1253432,
+            "p99": 49356.23068845,
+            "max": 49367.914614
+          },
+          "queue": {
+            "n": 200,
+            "p50": 0.6924995,
+            "p95": 2.5336020999999835,
+            "p99": 7.995162359999985,
+            "max": 12.23655
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 200,
+            "p50": 0.2422395,
+            "p95": 0.2865699,
+            "p99": 0.3197364799999994,
+            "max": 0.737135
+          },
+          "gateway_quota": {
+            "n": 200,
+            "p50": 0.052734,
+            "p95": 0.063281,
+            "p99": 0.10227332999999997,
+            "max": 0.177604
+          },
+          "gateway_validation": {
+            "n": 200,
+            "p50": 2.7274715,
+            "p95": 9.51813595,
+            "p99": 9.924604939999996,
+            "max": 49.002713
+          },
+          "outbox_commit": {
+            "n": 200,
+            "p50": 3.103148,
+            "p95": 5.1638786,
+            "p99": 5.567659819999994,
+            "max": 9.398949
+          },
+          "uplink_puback": {
+            "n": 51,
+            "p50": 4.6926,
+            "p95": 36.53486049999999,
+            "p99": 65.5163685,
+            "max": 70.605973
+          },
+          "forward_cleanup": {
+            "n": 51,
+            "p50": 1.095156,
+            "p95": 2.0343205,
+            "p99": 2.801221,
+            "max": 2.879372
+          },
+          "server_receive_to_commit": {
+            "n": 51,
+            "p50": 1.899654,
+            "p95": 2.2337625,
+            "p99": 2.8853925,
+            "max": 3.324221
+          },
+          "server_commit": {
+            "n": 51,
+            "p50": 1.779389,
+            "p95": 2.0608035,
+            "p99": 2.6820785000000003,
+            "max": 3.183639
+          },
+          "influx_write": {
+            "n": 52,
+            "p50": 4.985747999999999,
+            "p95": 6.055341449999999,
+            "p99": 8.178380100000009,
+            "max": 10.160847
+          },
+          "inbox_delivered_commit": {
+            "n": 52,
+            "p50": 1.0971695,
+            "p95": 1.3902325499999995,
+            "p99": 3.3812997500000015,
+            "max": 3.800048
+          },
+          "commit_to_first_forward": {
+            "n": 200,
+            "p50": 48587.4335395,
+            "p95": 49156.503843499995,
+            "p99": 49162.80054606999,
+            "max": 49165.942848
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 200,
+          "p50": 48587.4335395,
+          "p95": 49156.503843499995,
+          "p99": 49162.80054606999,
+          "max": 49165.942848
+        },
+        "queue_during_forward": {
+          "observations": 200,
+          "nonzero_overlap": 8,
+          "overlap_ms": 32.307364,
+          "total_queue_ms": 192.689658,
+          "p95_overlapped_ms": 0.0
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 20.72191,
+          "cleanup": 11.585454,
+          "admission": 0.0
+        },
+        "queue_total_ms": 192.689658,
+        "worker_seconds": {
+          "admission": 1.592106524,
+          "validation": 0.809448218,
+          "accept_transaction": 0.641703227,
+          "forward_worker": 0.534048913,
+          "ack_wait": 0.471560642,
+          "cleanup": 0.062488271
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.0796053262,
+          "validation": 0.0404724109,
+          "accept_transaction": 0.03208516135,
+          "forward_worker": 0.02670244565,
+          "ack_wait": 0.0235780321,
+          "cleanup": 0.00312441355
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 50,
+            "p50": 100.93029250000001,
+            "p95": 102.14840575,
+            "p99": 105.93358191,
+            "max": 107.906979
+          },
+          "ack_ms": {
+            "n": 50,
+            "p50": 4.6896575,
+            "p95": 30.499835649999973,
+            "p99": 49.770167559999955,
+            "max": 60.426764
+          },
+          "ack_to_next_send_ms": {
+            "n": 50,
+            "p50": 96.36352600000001,
+            "p95": 97.3584493,
+            "p99": 99.96164002,
+            "max": 100.139903
+          },
+          "over_pacing_gap_ms": {
+            "n": 50,
+            "p50": -3.636474,
+            "p95": -2.6415507000000016,
+            "p99": -0.03835998000000074,
+            "max": 0.139903
+          },
+          "mean_service_rate": 9.883546727205093,
+          "mean_ack_ms": 8.01909338,
+          "mean_residual_ms": -6.8408394999999995,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 2.35,
+          "ubuntu": 0.14
+        },
+        "pi_cgroup_peak_bytes": 25337856,
+        "pi_available_min_kib": 222180,
+        "pi_max_temp_c": 46.698,
+        "outbox_peak": 151,
+        "ingress_peak_slots": 2,
+        "rejections": {
+          "ACCEPTED": 200
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "11838",
+            "window": "full",
+            "seconds": 94.434565207,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3488,
+            "cgroup_peak_bytes": 25399296
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "11838",
+            "window": "offer",
+            "seconds": 15.541723612,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3488,
+            "cgroup_peak_bytes": 24190976
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "11843",
+            "window": "full",
+            "seconds": 94.434565207,
+            "user_cpu_s": 0.08,
+            "system_cpu_s": 0.13,
+            "cpu_s": 0.21000000000000002,
+            "percent_one_core": 0.22237620254795612,
+            "rss_peak_kib": 7856,
+            "cgroup_peak_bytes": 25399296
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "11843",
+            "window": "offer",
+            "seconds": 15.541723612,
+            "user_cpu_s": 0.04,
+            "system_cpu_s": 0.05,
+            "cpu_s": 0.09,
+            "percent_one_core": 0.5790863500526392,
+            "rss_peak_kib": 7856,
+            "cgroup_peak_bytes": 24190976
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "11844",
+            "window": "full",
+            "seconds": 94.434565207,
+            "user_cpu_s": 6.78,
+            "system_cpu_s": 0.9,
+            "cpu_s": 7.680000000000001,
+            "percent_one_core": 8.13261540746811,
+            "rss_peak_kib": 34172,
+            "cgroup_peak_bytes": 25399296
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "11844",
+            "window": "offer",
+            "seconds": 15.541723612,
+            "user_cpu_s": 2.08,
+            "system_cpu_s": 0.18,
+            "cpu_s": 2.2600000000000002,
+            "percent_one_core": 14.541501679099609,
+            "rss_peak_kib": 33592,
+            "cgroup_peak_bytes": 24190976
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "59429",
+            "window": "full",
+            "seconds": 26.08133346,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.05,
+            "cpu_s": 0.08,
+            "percent_one_core": 0.3067327831327839,
+            "rss_peak_kib": 6156,
+            "cgroup_peak_bytes": 4882432
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "59419",
+            "window": "full",
+            "seconds": 102.634288051,
+            "user_cpu_s": 0.59,
+            "system_cpu_s": 0.53,
+            "cpu_s": 1.12,
+            "percent_one_core": 1.0912532461310211,
+            "rss_peak_kib": 31768,
+            "cgroup_peak_bytes": 34336768
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "59419",
+            "window": "offer",
+            "seconds": 15.932604882,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.04,
+            "cpu_s": 0.07,
+            "percent_one_core": 0.4393506304740107,
+            "rss_peak_kib": 31720,
+            "cgroup_peak_bytes": 33480704
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "59428",
+            "window": "full",
+            "seconds": 102.634288051,
+            "user_cpu_s": 0.47,
+            "system_cpu_s": 0.46,
+            "cpu_s": 0.9299999999999999,
+            "percent_one_core": 0.906129927590937,
+            "rss_peak_kib": 128224,
+            "cgroup_peak_bytes": 69910528
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "59428",
+            "window": "offer",
+            "seconds": 15.932604882,
+            "user_cpu_s": 0.04,
+            "system_cpu_s": 0.03,
+            "cpu_s": 0.07,
+            "percent_one_core": 0.4393506304740107,
+            "rss_peak_kib": 125104,
+            "cgroup_peak_bytes": 66969600
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "63133",
+            "window": "full",
+            "seconds": 42.70582499,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.06,
+            "cpu_s": 0.09,
+            "percent_one_core": 0.21074408472632106,
+            "rss_peak_kib": 6084,
+            "cgroup_peak_bytes": 5410816
+          }
+        ]
+      }
+    },
+    "08-m2-restart": {
+      "execution": {
+        "group": "restart",
+        "scenario": "m12-recovery",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "20",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "08-m2-restart",
+        "rate": "5",
+        "fault_offset_s": 5,
+        "experiment_variant": "M2",
+        "run_id": "m10-m11-m12-026122-08-a1",
+        "planned_id": "08-m2-restart",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "08-m2-restart",
+        "run_id": "m10-m11-m12-026122-08-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 200,
+        "observed_rate": 10.0,
+        "unique_influx": 200,
+        "captured_packets": 1125,
+        "offer_ip_bytes": 37145,
+        "cross_p95_ms": 47658.2139464,
+        "clock_bound_ms": 140.872306,
+        "resources": 15,
+        "verification_result": "COMPLETED"
+      },
+      "independent_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 350,
+          "accepted": 350,
+          "stages": {
+            "puback": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 1,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 350,
+          "actual_new_publish_starts": 350,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 349,
+            "p50": 100.836351,
+            "p95": 172.56758019999666,
+            "p99": 420.78841303999997,
+            "max": 31753.527905
+          },
+          "min_spacing_ms": 100.630778,
+          "pacing_violations": 0,
+          "policy_events": 2,
+          "issues": []
+        },
+        "recovery": {
+          "status": "PASS",
+          "pending_before_outage": 12,
+          "pending_before_recovery": 160,
+          "recovered_cross_pid": 160,
+          "issues": []
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "recorded_verification": {
+        "reconciliation": {
+          "status": "PASS",
+          "attempted": 350,
+          "accepted": 350,
+          "stages": {
+            "puback": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "publisher_return": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "gateway_receive": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "durable_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_confirmed": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "forward_cleanup": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "consumer_commit": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "influx_http_success": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_delivery": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "inbox_rows": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            },
+            "typed_influx": {
+              "total": 350,
+              "unique": 350,
+              "missing": [],
+              "extra": []
+            }
+          },
+          "gateway_pending": 0,
+          "inbox_pending": 0,
+          "consumer_transport_duplicates": 1,
+          "gateway_retry_attempts": 0,
+          "gateway_forward_failures": 0,
+          "issues": []
+        },
+        "pacing": {
+          "status": "PASS",
+          "variant": "M2",
+          "definition": "actual new Paho publish API attempts, excluding retained-info waits",
+          "forward_attempts": 350,
+          "actual_new_publish_starts": 350,
+          "retained_info_wait_or_no_new_publish": 0,
+          "spacing_ms": {
+            "n": 349,
+            "p50": 100.836351,
+            "p95": 172.56758019999666,
+            "p99": 420.78841303999997,
+            "max": 31753.527905
+          },
+          "min_spacing_ms": 100.630778,
+          "pacing_violations": 0,
+          "policy_events": 2,
+          "issues": []
+        },
+        "recovery": {
+          "status": "PASS",
+          "pending_before_outage": 12,
+          "pending_before_recovery": 160,
+          "recovered_cross_pid": 160,
+          "issues": []
+        },
+        "provenance": {
+          "status": "PASS",
+          "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+          "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+          "effective_pacing": true
+        },
+        "status": "PASS"
+      },
+      "metrics": {
+        "drain_s": 20.127239828,
+        "offer_pending_first": 10,
+        "offer_pending_last": 151,
+        "offer_pending_growth": 141,
+        "all_window_influx_writes_per_second": 2.6,
+        "configured_cap": 10.0,
+        "window_seconds": 20.0,
+        "offered": 200,
+        "accepted": 200,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 2.5,
+        "offer_cohort_influx_writes_per_second": 2.0,
+        "all_offer_persisted": 200,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 200,
+            "p50": 2.035231,
+            "p95": 2.5223790499999996,
+            "p99": 2.8902101899999986,
+            "max": 4.402597
+          },
+          "gateway_receive_to_influx": {
+            "n": 200,
+            "p50": 39129.6665195,
+            "p95": 47656.3159392,
+            "p99": 48414.14267318,
+            "max": 48546.632705
+          },
+          "controlled_publish_to_influx": {
+            "n": 200,
+            "p50": 39131.4300065,
+            "p95": 47658.2139464,
+            "p99": 48416.29282047,
+            "max": 48548.794837
+          },
+          "queue": {
+            "n": 200,
+            "p50": 0.7791655,
+            "p95": 3.592803749999967,
+            "p99": 173.99767208999916,
+            "max": 356.735527
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 200,
+            "p50": 0.23445300000000002,
+            "p95": 0.33607584999999995,
+            "p99": 0.37208624999999995,
+            "max": 0.441926
+          },
+          "gateway_quota": {
+            "n": 200,
+            "p50": 0.0500265,
+            "p95": 0.06375,
+            "p99": 0.06590435999999994,
+            "max": 0.091406
+          },
+          "gateway_validation": {
+            "n": 200,
+            "p50": 2.809553,
+            "p95": 9.4881669,
+            "p99": 9.85127436,
+            "max": 43.178682
+          },
+          "outbox_commit": {
+            "n": 200,
+            "p50": 2.9871825000000003,
+            "p95": 5.166129450000001,
+            "p99": 5.684875199999995,
+            "max": 14.474352
+          },
+          "uplink_puback": {
+            "n": 50,
+            "p50": 4.4460865,
+            "p95": 10.081381999999998,
+            "p99": 224.4935432799992,
+            "max": 419.585636
+          },
+          "forward_cleanup": {
+            "n": 50,
+            "p50": 1.1918465,
+            "p95": 2.133166449999999,
+            "p99": 2.5730584199999997,
+            "max": 2.598069
+          },
+          "server_receive_to_commit": {
+            "n": 50,
+            "p50": 1.8898245,
+            "p95": 2.2347077,
+            "p99": 3.027180269999997,
+            "max": 3.709249
+          },
+          "server_commit": {
+            "n": 50,
+            "p50": 1.7770335,
+            "p95": 2.06205305,
+            "p99": 2.8801229399999975,
+            "max": 3.574548
+          },
+          "influx_write": {
+            "n": 52,
+            "p50": 4.792694,
+            "p95": 5.6380786999999986,
+            "p99": 17.886221180000046,
+            "max": 29.60744
+          },
+          "inbox_delivered_commit": {
+            "n": 52,
+            "p50": 1.042026,
+            "p95": 2.1782465999999974,
+            "p99": 2.6442068000000005,
+            "max": 2.75555
+          },
+          "commit_to_first_forward": {
+            "n": 200,
+            "p50": 34046.1040825,
+            "p95": 34805.0009366,
+            "p99": 34812.76471272,
+            "max": 34816.545228
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 200,
+          "p50": 34046.1040825,
+          "p95": 34805.0009366,
+          "p99": 34812.76471272,
+          "max": 34816.545228
+        },
+        "queue_during_forward": {
+          "observations": 200,
+          "nonzero_overlap": 11,
+          "overlap_ms": 833.514876,
+          "total_queue_ms": 1057.214992,
+          "p95_overlapped_ms": 0.6614424999999953
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 816.479796,
+          "cleanup": 17.03508,
+          "admission": 44.536336
+        },
+        "queue_total_ms": 1057.214992,
+        "worker_seconds": {
+          "admission": 1.56449959,
+          "validation": 0.790492652,
+          "accept_transaction": 0.633786014,
+          "forward_worker": 0.743388872,
+          "ack_wait": 0.678846525,
+          "cleanup": 0.064542347
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.0782249795,
+          "validation": 0.0395246326,
+          "accept_transaction": 0.0316893007,
+          "forward_worker": 0.037169443600000004,
+          "ack_wait": 0.03394232625,
+          "cleanup": 0.00322711735
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 49,
+            "p50": 100.955309,
+            "p95": 102.027182,
+            "p99": 273.8009835199988,
+            "max": 421.675424
+          },
+          "ack_ms": {
+            "n": 49,
+            "p50": 4.444472,
+            "p95": 9.691035999999988,
+            "p99": 228.47501455999844,
+            "max": 419.585636
+          },
+          "ack_to_next_send_ms": {
+            "n": 49,
+            "p50": 96.519638,
+            "p95": 96.9663038,
+            "p99": 103.45697143999995,
+            "max": 109.221962
+          },
+          "over_pacing_gap_ms": {
+            "n": 49,
+            "p50": -3.480362,
+            "p95": -3.0336962,
+            "p99": 3.456971439999952,
+            "max": 9.221962
+          },
+          "mean_service_rate": 9.277325716846837,
+          "mean_ack_ms": 13.662010591836735,
+          "mean_residual_ms": -5.872327387755101,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 1.1,
+          "ubuntu": 0.1
+        },
+        "pi_cgroup_peak_bytes": 25083904,
+        "pi_available_min_kib": 221368,
+        "pi_max_temp_c": 45.622,
+        "outbox_peak": 160,
+        "ingress_peak_slots": 4,
+        "rejections": {
+          "ACCEPTED": 200
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "15401",
+            "window": "full",
+            "seconds": 47.445680953,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 25522176
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "15401",
+            "window": "offer",
+            "seconds": 10.288412776,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24276992
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "15409",
+            "window": "full",
+            "seconds": 47.445680953,
+            "user_cpu_s": 0.06,
+            "system_cpu_s": 0.12,
+            "cpu_s": 0.18,
+            "percent_one_core": 0.37938121317788476,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 25522176
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "15409",
+            "window": "offer",
+            "seconds": 10.288412776,
+            "user_cpu_s": 0.01,
+            "system_cpu_s": 0.03,
+            "cpu_s": 0.04,
+            "percent_one_core": 0.38878688939569817,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 24276992
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "15410",
+            "window": "full",
+            "seconds": 47.445680953,
+            "user_cpu_s": 5.64,
+            "system_cpu_s": 0.85,
+            "cpu_s": 6.489999999999999,
+            "percent_one_core": 13.678800408469288,
+            "rss_peak_kib": 34200,
+            "cgroup_peak_bytes": 25522176
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "15410",
+            "window": "offer",
+            "seconds": 10.288412776,
+            "user_cpu_s": 0.97,
+            "system_cpu_s": 0.09,
+            "cpu_s": 1.06,
+            "percent_one_core": 10.302852568986003,
+            "rss_peak_kib": 33592,
+            "cgroup_peak_bytes": 24276992
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "16021",
+            "window": "full",
+            "seconds": 21.914288479,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 21745664
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "16029",
+            "window": "full",
+            "seconds": 21.914288479,
+            "user_cpu_s": 0.01,
+            "system_cpu_s": 0.01,
+            "cpu_s": 0.02,
+            "percent_one_core": 0.09126465602187166,
+            "rss_peak_kib": 7864,
+            "cgroup_peak_bytes": 21745664
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "16030",
+            "window": "full",
+            "seconds": 21.914288479,
+            "user_cpu_s": 0.75,
+            "system_cpu_s": 0.12,
+            "cpu_s": 0.87,
+            "percent_one_core": 3.970012536951417,
+            "rss_peak_kib": 33056,
+            "cgroup_peak_bytes": 21745664
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "72911",
+            "window": "full",
+            "seconds": 26.263390965,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.05,
+            "cpu_s": 0.08,
+            "percent_one_core": 0.3046065152310769,
+            "rss_peak_kib": 6084,
+            "cgroup_peak_bytes": 5144576
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "72920",
+            "window": "full",
+            "seconds": 89.258103658,
+            "user_cpu_s": 0.49,
+            "system_cpu_s": 0.45,
+            "cpu_s": 0.94,
+            "percent_one_core": 1.0531256675603258,
+            "rss_peak_kib": 32204,
+            "cgroup_peak_bytes": 34295808
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "72920",
+            "window": "offer",
+            "seconds": 15.658996661,
+            "user_cpu_s": 0.02,
+            "system_cpu_s": 0.04,
+            "cpu_s": 0.06,
+            "percent_one_core": 0.3831663119862262,
+            "rss_peak_kib": 32024,
+            "cgroup_peak_bytes": 34054144
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "72928",
+            "window": "full",
+            "seconds": 89.258103658,
+            "user_cpu_s": 0.4,
+            "system_cpu_s": 0.46,
+            "cpu_s": 0.8600000000000001,
+            "percent_one_core": 0.963497951172213,
+            "rss_peak_kib": 127360,
+            "cgroup_peak_bytes": 85123072
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "72928",
+            "window": "offer",
+            "seconds": 15.658996661,
+            "user_cpu_s": 0.02,
+            "system_cpu_s": 0.02,
+            "cpu_s": 0.04,
+            "percent_one_core": 0.25544420799081746,
+            "rss_peak_kib": 123988,
+            "cgroup_peak_bytes": 81342464
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "76495",
+            "window": "full",
+            "seconds": 29.639399808,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.04,
+            "cpu_s": 0.07,
+            "percent_one_core": 0.23617212377258137,
+            "rss_peak_kib": 6248,
+            "cgroup_peak_bytes": 5148672
+          }
+        ]
+      }
+    }
+  },
+  "pairs": {
+    "low": {
+      "M1": "01-m1-low",
+      "M2": "02-m2-low",
+      "equivalent_fixtures": true,
+      "comparable": true,
+      "metrics": {
+        "offer_rate": {
+          "M1": 2.0,
+          "M2": 2.0,
+          "change_percent": 0.0
+        },
+        "forward_confirmations_per_second": {
+          "M1": 2.0,
+          "M2": 2.0,
+          "change_percent": 0.0
+        },
+        "all_window_influx_writes_per_second": {
+          "M1": 2.0,
+          "M2": 2.0,
+          "change_percent": 0.0
+        },
+        "offer_cohort_influx_writes_per_second": {
+          "M1": 2.0,
+          "M2": 2.0,
+          "change_percent": 0.0
+        },
+        "outbox_peak": {
+          "M1": 0,
+          "M2": 0,
+          "change_percent": null
+        },
+        "offer_pending_growth": {
+          "M1": 0,
+          "M2": 0,
+          "change_percent": null
+        },
+        "drain_s": {
+          "M1": 10.934701817,
+          "M2": 11.751537213,
+          "change_percent": 7.4701204447118945
+        },
+        "pi_cgroup_peak_bytes": {
+          "M1": 24653824,
+          "M2": 24244224,
+          "change_percent": -1.6614055490945339
+        },
+        "ingress_p50_ms": {
+          "M1": 0.7826025,
+          "M2": 0.780493,
+          "change_percent": -0.2695493561546234
+        },
+        "ingress_p95_ms": {
+          "M1": 0.8529766999999999,
+          "M2": 0.8242918499999999,
+          "change_percent": -3.3629113198519947
+        },
+        "ingress_p99_ms": {
+          "M1": 1.4719641400000016,
+          "M2": 1.1086672800000006,
+          "change_percent": -24.681094472858604
+        },
+        "commit_to_first_send_p50_ms": {
+          "M1": 1.2815854999999998,
+          "M2": 1.2957525,
+          "change_percent": 1.1054276129060656
+        },
+        "commit_to_first_send_p95_ms": {
+          "M1": 1.4568176,
+          "M2": 1.49155655,
+          "change_percent": 2.384577863419563
+        },
+        "commit_to_first_send_p99_ms": {
+          "M1": 1.5171084400000001,
+          "M2": 1.6842521300000004,
+          "change_percent": 11.017253980869047
+        },
+        "ack_p95_ms": {
+          "M1": 20.67252594999999,
+          "M2": 217.8291944,
+          "change_percent": 953.7134887476105
+        },
+        "pi_cpu_seconds": {
+          "M1": 2.8,
+          "M2": 2.6799999999999997,
+          "change_percent": -4.28571428571429
+        },
+        "ubuntu_cpu_seconds": {
+          "M1": 1.31,
+          "M2": 0.8,
+          "change_percent": -38.93129770992366
+        }
+      }
+    },
+    "target-a": {
+      "M1": "03-m1-target-a",
+      "M2": "04-m2-target-a",
+      "equivalent_fixtures": true,
+      "comparable": true,
+      "metrics": {
+        "offer_rate": {
+          "M1": 10.0,
+          "M2": 10.0,
+          "change_percent": 0.0
+        },
+        "forward_confirmations_per_second": {
+          "M1": 8.5,
+          "M2": 9.283333333333333,
+          "change_percent": 9.215686274509803
+        },
+        "all_window_influx_writes_per_second": {
+          "M1": 8.516666666666667,
+          "M2": 9.25,
+          "change_percent": 8.610567514677093
+        },
+        "offer_cohort_influx_writes_per_second": {
+          "M1": 8.066666666666666,
+          "M2": 9.1,
+          "change_percent": 12.8099173553719
+        },
+        "outbox_peak": {
+          "M1": 113,
+          "M2": 51,
+          "change_percent": -54.86725663716814
+        },
+        "offer_pending_growth": {
+          "M1": 86,
+          "M2": 42,
+          "change_percent": -51.162790697674424
+        },
+        "drain_s": {
+          "M1": 17.683937563,
+          "M2": 11.497984685,
+          "change_percent": -34.98063062008788
+        },
+        "pi_cgroup_peak_bytes": {
+          "M1": 27312128,
+          "M2": 29175808,
+          "change_percent": 6.823635272945411
+        },
+        "ingress_p50_ms": {
+          "M1": 0.7854669999999999,
+          "M2": 0.794217,
+          "change_percent": 1.1139869657159418
+        },
+        "ingress_p95_ms": {
+          "M1": 142.00014279999863,
+          "M2": 150.3160860499999,
+          "change_percent": 5.856292174095872
+        },
+        "ingress_p99_ms": {
+          "M1": 594.5186796199996,
+          "M2": 247.27708845999973,
+          "change_percent": -58.40717929703191
+        },
+        "commit_to_first_send_p50_ms": {
+          "M1": 8679.506580500001,
+          "M2": 2992.1536865,
+          "change_percent": -65.52622365397607
+        },
+        "commit_to_first_send_p95_ms": {
+          "M1": 13279.46552295,
+          "M2": 5235.3050395,
+          "change_percent": -60.57593560183445
+        },
+        "commit_to_first_send_p99_ms": {
+          "M1": 13665.53647128,
+          "M2": 5254.73100308,
+          "change_percent": -61.54756884866146
+        },
+        "ack_p95_ms": {
+          "M1": 34.788225,
+          "M2": 116.73524399999934,
+          "change_percent": 235.55964410371425
+        },
+        "pi_cpu_seconds": {
+          "M1": 8.72,
+          "M2": 9.649999999999999,
+          "change_percent": 10.665137614678875
+        },
+        "ubuntu_cpu_seconds": {
+          "M1": 2.37,
+          "M2": 4.640000000000001,
+          "change_percent": 95.7805907172996
+        }
+      }
+    },
+    "target-b": {
+      "M1": "06-m1-target-b",
+      "M2": "05-m2-target-b",
+      "equivalent_fixtures": true,
+      "comparable": true,
+      "metrics": {
+        "offer_rate": {
+          "M1": 10.0,
+          "M2": 10.0,
+          "change_percent": 0.0
+        },
+        "forward_confirmations_per_second": {
+          "M1": 8.65,
+          "M2": 9.183333333333334,
+          "change_percent": 6.1657032755298635
+        },
+        "all_window_influx_writes_per_second": {
+          "M1": 8.65,
+          "M2": 9.2,
+          "change_percent": 6.35838150289016
+        },
+        "offer_cohort_influx_writes_per_second": {
+          "M1": 8.3,
+          "M2": 8.933333333333334,
+          "change_percent": 7.630522088353407
+        },
+        "outbox_peak": {
+          "M1": 101,
+          "M2": 63,
+          "change_percent": -37.62376237623762
+        },
+        "offer_pending_growth": {
+          "M1": 81,
+          "M2": 47,
+          "change_percent": -41.9753086419753
+        },
+        "drain_s": {
+          "M1": 14.618938715,
+          "M2": 11.716907868,
+          "change_percent": -19.8511732183563
+        },
+        "pi_cgroup_peak_bytes": {
+          "M1": 27267072,
+          "M2": 27852800,
+          "change_percent": 2.1481147664112967
+        },
+        "ingress_p50_ms": {
+          "M1": 0.694374,
+          "M2": 0.7109365,
+          "change_percent": 2.385241958944304
+        },
+        "ingress_p95_ms": {
+          "M1": 63.183241799999294,
+          "M2": 205.29009024999962,
+          "change_percent": 224.9122463513765
+        },
+        "ingress_p99_ms": {
+          "M1": 366.0298964499999,
+          "M2": 534.4473719599993,
+          "change_percent": 46.01194523819596
+        },
+        "commit_to_first_send_p50_ms": {
+          "M1": 7129.8632565,
+          "M2": 4140.5726815,
+          "change_percent": -41.92633810017027
+        },
+        "commit_to_first_send_p95_ms": {
+          "M1": 11031.587580849999,
+          "M2": 6678.1618982,
+          "change_percent": -39.46327444480626
+        },
+        "commit_to_first_send_p99_ms": {
+          "M1": 11261.152535199999,
+          "M2": 6707.1627188600005,
+          "change_percent": -40.43982001047568
+        },
+        "ack_p95_ms": {
+          "M1": 38.445697299999956,
+          "M2": 74.6645325,
+          "change_percent": 94.20777289426375
+        },
+        "pi_cpu_seconds": {
+          "M1": 9.22,
+          "M2": 9.69,
+          "change_percent": 5.097613882863328
+        },
+        "ubuntu_cpu_seconds": {
+          "M1": 2.5,
+          "M2": 2.64,
+          "change_percent": 5.600000000000005
+        }
+      }
+    }
+  },
+  "production": {
+    "before": "PASS",
+    "after": "PASS",
+    "physical_before": 6,
+    "physical_after": 7,
+    "runtime_identity_continuous": true,
+    "guard_samples": 104,
+    "all_healthy": true,
+    "max_gap_s": 5.303296662,
+    "guard_epoch_segments": [
+      {
+        "path": "evidence/production-watch-pair-b-outage.jsonl",
+        "samples": 74,
+        "healthy": 74,
+        "max_gap_s": 5.303296662
+      },
+      {
+        "path": "evidence/production-watch-continuation.jsonl",
+        "samples": 22,
+        "healthy": 22,
+        "max_gap_s": 5.134749424
+      },
+      {
+        "path": "evidence/pending-recovery/watch/evidence/production-watch-continuation.jsonl",
+        "samples": 8,
+        "healthy": 8,
+        "max_gap_s": 5.122392623
+      }
+    ],
+    "pi_samples": 748,
+    "pi_ready": true,
+    "wifi_successful": 715
+  },
+  "target_pair_means": {
+    "offer_rate": {
+      "M1": 10.0,
+      "M2": 10.0,
+      "change_percent": 0.0
+    },
+    "forward_confirmations_per_second": {
+      "M1": 8.575,
+      "M2": 9.233333333333334,
+      "change_percent": 7.677356656948514
+    },
+    "all_window_influx_writes_per_second": {
+      "M1": 8.583333333333334,
+      "M2": 9.225,
+      "change_percent": 7.4757281553397945
+    },
+    "offer_cohort_influx_writes_per_second": {
+      "M1": 8.183333333333334,
+      "M2": 9.016666666666666,
+      "change_percent": 10.183299389002022
+    },
+    "outbox_peak": {
+      "M1": 107.0,
+      "M2": 57.0,
+      "change_percent": -46.728971962616825
+    },
+    "offer_pending_growth": {
+      "M1": 83.5,
+      "M2": 44.5,
+      "change_percent": -46.706586826347305
+    },
+    "drain_s": {
+      "M1": 16.151438139,
+      "M2": 11.6074462765,
+      "change_percent": -28.133667252378412
+    },
+    "pi_cgroup_peak_bytes": {
+      "M1": 27289600.0,
+      "M2": 28514304.0,
+      "change_percent": 4.48780487804878
+    },
+    "ingress_p50_ms": {
+      "M1": 0.7399205,
+      "M2": 0.75257675,
+      "change_percent": 1.7104878159207693
+    },
+    "ingress_p95_ms": {
+      "M1": 102.59169229999895,
+      "M2": 177.80308814999978,
+      "change_percent": 73.31139019528737
+    },
+    "ingress_p99_ms": {
+      "M1": 480.27428803499976,
+      "M2": 390.8622302099995,
+      "change_percent": -18.616873743298203
+    },
+    "commit_to_first_send_p50_ms": {
+      "M1": 7904.684918500001,
+      "M2": 3566.363184,
+      "change_percent": -54.88291790538875
+    },
+    "commit_to_first_send_p95_ms": {
+      "M1": 12155.526551899999,
+      "M2": 5956.73346885,
+      "change_percent": -50.99567720561707
+    },
+    "commit_to_first_send_p99_ms": {
+      "M1": 12463.34450324,
+      "M2": 5980.94686097,
+      "change_percent": -52.01170232103286
+    },
+    "ack_p95_ms": {
+      "M1": 36.61696114999998,
+      "M2": 95.69988824999967,
+      "change_percent": 161.35398800017495
+    },
+    "pi_cpu_seconds": {
+      "M1": 8.97,
+      "M2": 9.669999999999998,
+      "change_percent": 7.803790412486037
+    },
+    "ubuntu_cpu_seconds": {
+      "M1": 2.435,
+      "M2": 3.6400000000000006,
+      "change_percent": 49.486652977412746
+    }
+  },
+  "comparison_note": "Equal-duration arithmetic means are available only for two comparable target pairs; percentile means are not pooled percentiles or significance tests. Aborted runs are excluded.",
+  "planned_run_outcomes": [
+    {
+      "id": "01-m1-low",
+      "variant": "M1",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "02-m2-low",
+      "variant": "M2",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "03-m1-target-a",
+      "variant": "M1",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "04-m2-target-a",
+      "variant": "M2",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "05-m2-target-b",
+      "variant": "M2",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "06-m1-target-b",
+      "variant": "M1",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "07-m2-outage",
+      "variant": "M2",
+      "result": "COMPLETED"
+    },
+    {
+      "id": "08-m2-restart",
+      "variant": "M2",
+      "result": "COMPLETED"
+    }
+  ],
+  "completed_source_attempt_count": 4000,
+  "attempted_source_count": 4000,
+  "source_provenance": {
+    "M1": {
+      "commit": "aac682a938754192555fa98529134c3acde5d1a5",
+      "package_sha256": {
+        "acl-probe.py": "731c62257bdc515010c2ca4a9acf8b4510591b2effeced211f73089ac8be6419",
+        "config/common.toml": "d26324ebad6a87ae1dc9eb9bcb715344e70b06acc3e4c1c95d885ca9c03511b6",
+        "config/node_data.schema.json": "81edc7167204c9d32d111ee0e89bea7dbb5c9f388945822b6adcc27a7d838632",
+        "pi-run.sh": "4429e7f2fd6e02de269b79016b68e7fc3fb8563a2c31de33cf49f8a29b7f0708",
+        "publish.py": "848ae642e2124be31dea4c111b545802283250f8328a3a0ab09f1a19e4cb0353",
+        "resources.py": "f2c6cfd0254e28e9d96b9db3d0234d4e36a5c56b84ef56c048606d358ba77b06",
+        "src/gateway/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/gateway/__main__.py": "c0ed8a3b8348d4261ba590698a716a8a573a0f80868d3faaa05671eafdc64966",
+        "src/gateway/adaptive.py": "9eb7d95ab1f8b561e405d08305b39246f24bc6ea3aa1d981d5cd299a122e9a8c",
+        "src/gateway/config.py": "9362b9d323af35cc42c1a7a9c128c651b87c4a3c26464c4618987aff0de4996b",
+        "src/gateway/delivery.py": "270112105ec76a064f9e62870b3781449af83f6fa01dcbf0c90439f4357c19ac",
+        "src/gateway/eventlog.py": "f5770989b27c340bc6d2ebb782c4194e24c20652978d797064c1a2f56fe1a76e",
+        "src/gateway/ingress.py": "39b37afeb4a51afe87a2b8f420e825050e76ef0ab28bbe19f32bedaa6653fb44",
+        "src/gateway/mqtt.py": "c4f9d3a87b3655923ec52d6a489c9804e9b7890dd3af151b44051015768039b7",
+        "src/gateway/outbox.py": "42e650d33868b4a6310476e62a574de9f73ab4e266b622e34a83c9e7f70b5290",
+        "src/gateway/processing.py": "d67a9020f421cd9604ddbf4634950c49df866e0253f5e345201731457b4f69f1",
+        "src/gateway/raw_envelope.py": "d3e9767f2f7f9391bf1fd324d1953987dbf571fe57195636ddf4b4310e7463f1",
+        "src/gateway/raw_forward.py": "af0e05004e1c063020253cee7bf3a0120df0d27c3e2c1e49433725717048141e",
+        "src/gateway/raw_spool.py": "a6765809e870a203b036729fbd72ab150cc521588cabdeda3b6569b4de8280ec",
+        "src/gateway/source_validation.py": "5535feab3a9659c4f14432c5eaf54cb44032911be6b3d409636e655807bd5f21",
+        "src/gateway/telemetry.py": "5541b70c933de6da59db97a92f75a4b098aa9184ffd59639dc03ac76cc4dc157",
+        "src/gateway/trace.py": "8d48bff2248146298ddf1354529efec6b879e5cd83e7a2ebda1be634f1bc1a0b"
+      },
+      "tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+      "workspace": "~/DATN-integration"
+    },
+    "M2": {
+      "commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+      "package_sha256": {
+        "acl-probe.py": "731c62257bdc515010c2ca4a9acf8b4510591b2effeced211f73089ac8be6419",
+        "config/common.toml": "d26324ebad6a87ae1dc9eb9bcb715344e70b06acc3e4c1c95d885ca9c03511b6",
+        "config/node_data.schema.json": "81edc7167204c9d32d111ee0e89bea7dbb5c9f388945822b6adcc27a7d838632",
+        "pi-run.sh": "4429e7f2fd6e02de269b79016b68e7fc3fb8563a2c31de33cf49f8a29b7f0708",
+        "publish.py": "848ae642e2124be31dea4c111b545802283250f8328a3a0ab09f1a19e4cb0353",
+        "resources.py": "f2c6cfd0254e28e9d96b9db3d0234d4e36a5c56b84ef56c048606d358ba77b06",
+        "src/gateway/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/gateway/__main__.py": "d9e3be54eaf4b4d164a9bdd9988d289295f03bace123a25b5e682dafa56564f7",
+        "src/gateway/adaptive.py": "9eb7d95ab1f8b561e405d08305b39246f24bc6ea3aa1d981d5cd299a122e9a8c",
+        "src/gateway/config.py": "c695c079b24d59010035fc9b236444be6210a66d97afe70513988c69f5dc5d0b",
+        "src/gateway/delivery.py": "18d71ec7963653ae8000c5a89dd1f28f9b2f14bef410d4cb55c09d11b6121eef",
+        "src/gateway/eventlog.py": "f5770989b27c340bc6d2ebb782c4194e24c20652978d797064c1a2f56fe1a76e",
+        "src/gateway/ingress.py": "39b37afeb4a51afe87a2b8f420e825050e76ef0ab28bbe19f32bedaa6653fb44",
+        "src/gateway/mqtt.py": "91570c241a4e9db70ddd0eb0eb344c100cff35499bb0b82fe29755ea27c5f1f6",
+        "src/gateway/outbox.py": "42e650d33868b4a6310476e62a574de9f73ab4e266b622e34a83c9e7f70b5290",
+        "src/gateway/processing.py": "d67a9020f421cd9604ddbf4634950c49df866e0253f5e345201731457b4f69f1",
+        "src/gateway/raw_envelope.py": "d3e9767f2f7f9391bf1fd324d1953987dbf571fe57195636ddf4b4310e7463f1",
+        "src/gateway/raw_forward.py": "faaf67d9dcc16aee11eb4f40ba227ca3ff92a5dccf5ca70120459d85fc178c83",
+        "src/gateway/raw_spool.py": "a6765809e870a203b036729fbd72ab150cc521588cabdeda3b6569b4de8280ec",
+        "src/gateway/source_validation.py": "5535feab3a9659c4f14432c5eaf54cb44032911be6b3d409636e655807bd5f21",
+        "src/gateway/telemetry.py": "5541b70c933de6da59db97a92f75a4b098aa9184ffd59639dc03ac76cc4dc157",
+        "src/gateway/trace.py": "8d48bff2248146298ddf1354529efec6b879e5cd83e7a2ebda1be634f1bc1a0b"
+      },
+      "tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+      "workspace": "~/DATN-M12"
+    },
+    "candidate_diff_sha256": "c90b2a7a678eb3ba10a42a6d0ca424b5da20fe96f77e24c9124e94eb3ef9eeb9",
+    "consumer_image_id": "sha256:6a9e5c88f6dc1808a832ca32c68cf62ea6dabff2d9a7ecf798543d77760e4a7c"
+  },
+  "incident": {
+    "status": "ABORTED_ACCOUNTED",
+    "planned": 750,
+    "attempted": 661,
+    "unoffered": 89,
+    "puback": 661,
+    "accepted": 630,
+    "quota_rejected": 31,
+    "confirmed_and_typed_delivered": 558,
+    "durable_pending_preserved": 72,
+    "accepted_unaccounted": 0,
+    "duplicate_application_records": 0,
+    "mismatched_application_records": 0,
+    "missing_final_delivery": [
+      "d0d2eea1-7452-4d13-8467-93255a69a1c0",
+      "04fce4fa-b7fa-46ac-9653-f1524c2073e8",
+      "2fb64194-00e8-4824-9817-c529df80e216",
+      "1b5d7d62-5269-4f15-9c22-650cd242960b",
+      "a8b2bf70-6be5-44f7-9f85-9a174f3c9735",
+      "16b40160-e4d9-4fde-82b6-43bd6a67bbbd",
+      "2427a50e-d01a-4d2b-9b2e-095c1c56173d",
+      "58026c36-509a-4f0f-8740-c092e350541c",
+      "f6aead22-2963-4ac3-ac34-c0c324e81a36",
+      "5b9fbdf0-8db6-4eac-8ad4-23c189a8ac10",
+      "1ceebc5a-b71f-4568-b085-5ddf031bd791",
+      "da66947e-38be-4138-8ab8-bb335af55b5c",
+      "b6c0d89d-5aff-4dae-bd85-e9f07f989788",
+      "b1776f37-476f-49c9-9a05-c47ee0ed2e81",
+      "28aeffe3-ed93-425d-b8db-720935ce1649",
+      "6f829c88-3c88-402d-97f6-4528a4ce06ee",
+      "1f1695c2-f856-4431-ace0-137714f4e2f1",
+      "2abfbd88-e709-415a-94ca-a107bc6622a1",
+      "4114ac54-569c-40f2-992b-fb97001f26e0",
+      "875735ae-9580-4135-9ed9-3f2d67a6eee8",
+      "96da2cf7-a5e9-466e-bc4c-b3d9c0e9f9a5",
+      "84c7da74-62eb-42ed-8992-b81ed2188b2b",
+      "762e0aeb-3837-43cd-a8e2-7a56993b20de",
+      "34cef50a-a169-46dd-88b4-ecae9e26ff01",
+      "f7b9653f-744e-49d5-b81e-ce2dcfb122ea",
+      "e90257ae-e8ad-48f1-b40a-5241b6d0b42a",
+      "4f22262e-c79c-4043-bd25-b65c918b8ede",
+      "b1a171ff-e6b2-41bc-ba58-e2248959be72",
+      "cdc4be9f-7c42-49e9-bbbb-fdcf5c50e099",
+      "7a0bdcbb-f405-4f3c-813a-b33a8c78f65f",
+      "cbc928e4-a995-40e0-9938-4e346dac959c",
+      "ccba2bc1-a5f6-49fa-ad75-6d0e134708f3",
+      "74fd3485-0414-4a2f-bb3d-d16501d8a192",
+      "d2d242b8-805b-403a-9dc8-76415fd2f0e3",
+      "f8e1c691-f4c1-4eee-b649-191b19e80682",
+      "910c140a-f4cb-4315-921c-61e9d99545f1",
+      "452230f5-2cd2-456d-8ded-5035703f1631",
+      "1cc28ad1-dce7-402b-a4ff-25104c4802b3",
+      "b507811b-1fd6-4428-9a75-a2c200cb7bfd",
+      "73c273b4-347b-41ed-8901-4f17a42148d3",
+      "ac694017-25bc-45c6-9cf7-39660fe9ff81",
+      "10acf4de-5383-48f9-b642-9abf253e4930",
+      "44363cba-86f9-4b3c-a8e3-9df239aeb757",
+      "2ffdd60c-a6e1-49b6-9779-20dd54f3b4e6",
+      "02f612ac-d427-46ff-aa3e-424f2049f767",
+      "18e0b552-73bc-4337-a864-857cd5b0a343",
+      "4635dcfb-cdcb-435b-ac2e-15ec3c9a7bfa",
+      "1bb75f4c-265d-4b1b-8e8c-ab2ac81116ee",
+      "d0b7cd26-6229-4b33-9b9b-26b6d30b920e",
+      "35a1f9ad-7788-4bb6-a9f7-dbdda3190517",
+      "28032af3-c921-45fb-bc2a-9c8f034635f8",
+      "6b657907-eac9-4bc7-829c-f4d1caef364a",
+      "90566e61-70f5-453e-832a-033855d8f38f",
+      "434e02d1-d551-40c3-b6c1-e7c5b1c483d5",
+      "df54b08c-2e74-46d7-af2c-a659607c9c0f",
+      "e71473f4-b501-47bd-99e1-a2b8bc42da2f",
+      "b491dd86-4320-4562-b78d-40d57931356d",
+      "799bcbea-510f-4427-b42c-c0aa3809a5ff",
+      "76851e21-b304-4488-8acd-83c822e51ee0",
+      "96642d3a-fe08-47a7-920b-00a5aaddacc4",
+      "3563f9de-f1ea-4929-952d-16865131eb60",
+      "44c9ce2a-cdb8-4cb9-9ad6-0ae8ee83e15f",
+      "9e125f56-12ef-427c-a485-d6c984355ce0",
+      "b51c804d-9596-4ae5-b01d-cc13a3d10968",
+      "32c6d211-a831-4267-9c9a-0e27857a3dde",
+      "e4a41e10-b2ef-4469-bb1a-6bc8dbf2888f",
+      "282ca68a-0cc0-419b-a09d-83e0b54c0c09",
+      "b6c9349d-50e0-4077-8482-4b1c431a3a32",
+      "731b3895-6c48-4478-97c2-8a716a4e2ac4",
+      "93d9849a-ca30-47bd-9b79-a96fe669cec8",
+      "46527579-5583-4022-b09b-51f980ee0b8e",
+      "03f80a38-fbe9-4acf-8d0d-b73083a0ef81"
+    ],
+    "capture_counters_finalized": false,
+    "reason": "Pi monitor stale after link and SSH interruption; pending rows preserved, no replay or rerun",
+    "production_health_during_interruption": "not continuously established"
+  },
+  "requalification": {},
+  "test_counts": {
+    "gateway_passed": 278,
+    "gateway_deselected_installed_service": 2,
+    "m10_equivalence_passed": 48,
+    "initial_unit_failed": 1,
+    "initial_unit_passed": 238
+  },
+  "gate_evidence": {
+    "completed_and_reconciled": true,
+    "comparable_paired_fixtures": true,
+    "production_healthy": true,
+    "consistent_target_throughput_backlog_improvement": true,
+    "historical_pending_recovered": true,
+    "historical_production_continuously_healthy": false
+  },
+  "m12_status": "PARTIAL",
+  "historical_attempts": {
+    "05-m2-target-b": {
+      "group": "sweep",
+      "scenario": "m12-paired",
+      "rep": "2",
+      "model": "m1",
+      "trace": "1",
+      "devices": "2",
+      "valid": "1",
+      "seed": "20261117",
+      "warm": "15",
+      "offer": "60",
+      "drain_max": "300",
+      "idle": "5",
+      "id": "05-m2-target-b",
+      "rate": "5",
+      "experiment_variant": "M2",
+      "run_id": "m10-m11-m12-180922-05-a1",
+      "planned_id": "05-m2-target-b",
+      "result": "ABORTED",
+      "issue": "Pi monitor stale",
+      "collection_errors": [
+        "Command '['ssh', '-i', '<key-path>', '-o', 'HostKeyAlias=<LAN-address>', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', '-o', 'ServerAliveInterval=2', '-o', 'ServerAliveCountMax=3', '-p', '22', 'operator@<LAN-address>', 'cd /tmp/datn-m10-m11-m12-180922-05-a1; test ! -r capture.pid || sudo -n kill -INT $(cat capture.pid) 2>/dev/null || true']' returned non-zero exit status 255.",
+        "Command '['ssh', '-i', '<key-path>', '-o', 'HostKeyAlias=<LAN-address>', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', '-o', 'ServerAliveInterval=2', '-o', 'ServerAliveCountMax=3', '-p', '22', 'operator@<LAN-address>', 'cat /tmp/datn-m10-m11-m12-180922-05-a1/gateway.summary.json']' returned non-zero exit status 255.",
+        "Command '['ssh', '-i', '<key-path>', '-o', 'HostKeyAlias=<LAN-address>', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', '-o', 'ServerAliveInterval=2', '-o', 'ServerAliveCountMax=3', '-p', '22', 'operator@<LAN-address>', 'sha256sum -- /tmp/datn-m10-m11-m12-180922-05-a1/gateway-preserved.sqlite3']' returned non-zero exit status 255."
+      ]
+    },
+    "06-m1-target-b": {
+      "group": "sweep",
+      "scenario": "m12-paired",
+      "rep": "2",
+      "model": "m1",
+      "trace": "1",
+      "devices": "2",
+      "valid": "1",
+      "seed": "20261117",
+      "warm": "15",
+      "offer": "60",
+      "drain_max": "300",
+      "idle": "5",
+      "id": "06-m1-target-b",
+      "rate": "5",
+      "experiment_variant": "M1",
+      "run_id": "m10-m11-m12-180922-06-a1",
+      "planned_id": "06-m1-target-b",
+      "result": "ABORTED",
+      "issue": "Command '['bash', '~/DATN-integration/Gateway/.local/reports/m12-implementation-20261220T180922Z/tools/pi-stage-relay.sh', '/tmp/datn-m10-m11-m12-180922-06-a1-vm', 'operator@<LAN-address>', '22', 'aac682a938754192555fa98529134c3acde5d1a5']' returned non-zero exit status 255.",
+      "collection_errors": [
+        "Command '['ssh', '-i', '<key-path>', '-o', 'HostKeyAlias=<LAN-address>', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', '-o', 'ServerAliveInterval=2', '-o', 'ServerAliveCountMax=3', '-p', '22', 'operator@<LAN-address>', 'chronyc -n tracking']' returned non-zero exit status 255."
+      ]
+    }
+  },
+  "pending_recovery": {
+    "status": "PASS",
+    "original_backup_sha256": "d590d87f1aba74b8d41bb98bd540f8307b792ac13f5c237b35fdd0244c65ecf7",
+    "recovered": 72,
+    "previous_delivered": 558,
+    "total_distinct_delivered": 630,
+    "missing": 0,
+    "duplicate_application_records": 0,
+    "stages": {
+      "confirmed": {
+        "total": 72,
+        "missing": [],
+        "duplicate_or_extra": []
+      },
+      "cleanup": {
+        "total": 72,
+        "missing": [],
+        "duplicate_or_extra": []
+      },
+      "inbox_commit": {
+        "total": 72,
+        "missing": [],
+        "duplicate_or_extra": []
+      },
+      "influx_success": {
+        "total": 72,
+        "missing": [],
+        "duplicate_or_extra": []
+      },
+      "delivered": {
+        "total": 72,
+        "missing": [],
+        "duplicate_or_extra": []
+      }
+    },
+    "destination": "fresh isolated sink; original sink evidence retained"
+  },
+  "qualification_attempts": {
+    "qualification": {
+      "status": "IN PROGRESS",
+      "effective_outcome": "FAILED: observer connection rejected by max_connections during overlapping preflight; monitoring process stopped"
+    },
+    "qualification-restart": {
+      "management_cohort": "direct-wifi-powersave-off-icmp5",
+      "wifi_data_plane_guard": true,
+      "status": "PASS",
+      "start_utc_ns": 1797847887968304159,
+      "end_utc_ns": 1797848194226175261,
+      "observed_records": 30,
+      "runtime_identities_continuous": true,
+      "guard_samples": 59,
+      "max_guard_gap_s": 5.149314626,
+      "thresholds_changed": true,
+      "icmp_consecutive_limit": 5,
+      "other_thresholds_changed": false,
+      "workload_changed": false
+    },
+    "qualification-sequential": {
+      "management_cohort": "direct-wifi-powersave-off-icmp5",
+      "wifi_data_plane_guard": true,
+      "status": "PASS",
+      "start_utc_ns": 1797847169276924359,
+      "end_utc_ns": 1797847475177665557,
+      "observed_records": 30,
+      "runtime_identities_continuous": true,
+      "guard_samples": 59,
+      "max_guard_gap_s": 5.211773512,
+      "thresholds_changed": true,
+      "icmp_consecutive_limit": 5,
+      "other_thresholds_changed": false,
+      "workload_changed": false
+    }
+  },
+  "attempt_accounting": {
+    "accepted_run_source_attempts": 4000,
+    "historical_aborted_source_attempts": 661,
+    "historical_aborted_accepted": 630,
+    "historical_aborted_quota_rejected": 31,
+    "historical_aborted_delivered_original": 558,
+    "historical_aborted_delivered_recovery": 72,
+    "unresolved_accepted": 0
+  },
+  "resumed_acceptance_pass": true
+}

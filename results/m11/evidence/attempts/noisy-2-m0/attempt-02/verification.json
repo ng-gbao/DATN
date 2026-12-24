@@ -1,0 +1,16 @@
+{
+  "planned_id": "noisy-2-m0",
+  "run_id": "m10-m11-180004-20-a2",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 360,
+  "observed_rate": 2.0,
+  "unique_influx": 180,
+  "captured_packets": 1505,
+  "offer_ip_bytes": 380011,
+  "cross_p95_ms": 204.79886305,
+  "clock_bound_ms": 137.4361675,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

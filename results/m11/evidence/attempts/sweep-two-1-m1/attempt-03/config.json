@@ -1,0 +1,21 @@
+{
+  "id": "sweep-two-1-m1",
+  "group": "sweep",
+  "scenario": "sweep-two",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "order": "1",
+  "rate": "5",
+  "devices": "2",
+  "valid": "1",
+  "seed": "20261117",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-35-a3",
+  "management_cohort": "direct-wifi-powersave-off-icmp5",
+  "execution_epoch": "20261220-icmp5"
+}

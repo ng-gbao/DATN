@@ -1,0 +1,23 @@
+{
+  "id": "pending-recovery",
+  "group": "replay",
+  "scenario": "interrupted-durable-outbox",
+  "rep": "1",
+  "model": "m1",
+  "experiment_variant": "M2",
+  "trace": "1",
+  "rate": "5",
+  "devices": "2",
+  "valid": "1",
+  "seed": "20261117",
+  "warm": "0",
+  "offer": "0",
+  "idle": "5",
+  "drain_max": "300",
+  "run": "m10-m11-m12-recover72-09-a1",
+  "management_cohort": "direct-wifi-powersave-off-icmp5",
+  "execution_epoch": "20261221-m12-pending-recovery",
+  "source_commit": "ce021a552f584c87c4b65375d74839c5cbafadce",
+  "source_tree": "00988910333acc196aa0c46fb53ac7b30a84887c",
+  "consumer_image_id": "sha256:6a9e5c88f6dc1808a832ca32c68cf62ea6dabff2d9a7ecf798543d77760e4a7c"
+}

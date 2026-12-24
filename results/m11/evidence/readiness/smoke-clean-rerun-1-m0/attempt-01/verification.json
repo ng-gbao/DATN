@@ -1,0 +1,15 @@
+{
+  "planned_id": "smoke-clean-rerun-1-m0",
+  "run_id": "m10-m11-180004-147-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 8,
+  "observed_rate": 1.0,
+  "unique_influx": 8,
+  "captured_packets": 54,
+  "offer_ip_bytes": 9330,
+  "cross_p95_ms": 170.2357757,
+  "clock_bound_ms": 142.594428,
+  "resources": 12
+}

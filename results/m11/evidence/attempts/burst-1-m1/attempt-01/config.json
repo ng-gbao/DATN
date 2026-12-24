@@ -1,0 +1,19 @@
+{
+  "id": "burst-1-m1",
+  "group": "burst",
+  "scenario": "burst",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "order": "2",
+  "rate": "2",
+  "devices": "2",
+  "valid": "1",
+  "seed": "20261118",
+  "warm": "60",
+  "offer": "180",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-180004-38-a1"
+}

@@ -1,0 +1,15 @@
+{
+  "planned_id": "outage-1-m0",
+  "run_id": "m10-m11-180004-40-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 360,
+  "observed_rate": 2.0,
+  "unique_influx": 253,
+  "captured_packets": 1535,
+  "offer_ip_bytes": 412278,
+  "cross_p95_ms": 23940.9727279,
+  "clock_bound_ms": 145.7037005,
+  "resources": 14
+}

@@ -1,0 +1,526 @@
+{
+  "status": "PASS",
+  "fixture_equivalence": true,
+  "source_attempts": 750,
+  "accepted": 750,
+  "typed_delivered": 750,
+  "final_pending": 0,
+  "metrics": {
+    "id": "01-m0-target",
+    "group": "sweep",
+    "scenario": "m12-paired",
+    "mode": "m0",
+    "rep": "1",
+    "rate": "5",
+    "devices": "2",
+    "trace": "1",
+    "execution": "COMPLETED",
+    "issue": null,
+    "collection_errors": [],
+    "schedule_complete": true,
+    "offer_seconds": 60.0,
+    "planned_offer_seconds": 60,
+    "offer_start_ns": 1797850224959374392,
+    "offer_end_ns": 1797850284959374392,
+    "offered": 600,
+    "valid_offered": 600,
+    "scheduled_rate": 10.0,
+    "offered_per_s": 10.0,
+    "source_bytes": 234600,
+    "all_offered": 750,
+    "publisher_lag_ms": {
+      "n": 600,
+      "p50": 0.7874734997130872,
+      "p95": 1.0043509495972103,
+      "p99": 1.111343729771761,
+      "max": 2.5208609995388542
+    },
+    "publish_failures": 0,
+    "publish_deferred": 0,
+    "broker_confirmed": 600,
+    "publish_unconfirmed": 0,
+    "broker_confirmed_per_s": 10.0,
+    "per_device": {
+      "node_01": {
+        "offered": 300,
+        "broker_confirmed": 300,
+        "ACCEPTED": 300
+      },
+      "node_02": {
+        "offered": 300,
+        "broker_confirmed": 300,
+        "ACCEPTED": 300
+      }
+    },
+    "gateway_received": 600,
+    "gateway_observed_all": 750,
+    "ambiguous_source_joins": 0,
+    "ingress_drops": 0,
+    "decisions": {
+      "ACCEPTED": 600
+    },
+    "accepted": 600,
+    "valid_accepted": 600,
+    "invalid_accepted": 0,
+    "valid_acceptance_ratio": 1.0,
+    "application_replay_rejects": 0,
+    "transport_retransmits": 0,
+    "raw_durable_offer": 600,
+    "fixed_window_accepts": 530,
+    "trace_events": {
+      "gateway": 6000,
+      "server": 9000
+    },
+    "accept_per_s": 8.833333333333334,
+    "m0_envelope_bytes": 196800,
+    "m1_forwarded_bytes": null,
+    "uplink_application_bytes": 431400,
+    "forward_attempts": 600,
+    "uplink_confirmed": 600,
+    "uplink_retry_or_error": 0,
+    "sink_duplicates": 0,
+    "mqtt_publish_bytes_reconstructed": 447600,
+    "influx_all": 750,
+    "influx_unique": 600,
+    "invalid_stored": 0,
+    "inbox_delivered": 750,
+    "quarantined": 0,
+    "content_issues": [],
+    "unresolved_accepted": [],
+    "intended_valid_stored_ratio": 1.0,
+    "offered_delivery_ratio": 1.0,
+    "delivered_per_application_accepted": 1.0,
+    "goodput_per_s": 8.816666666666666,
+    "network_valid": true,
+    "packets_captured": 2297,
+    "packets_parsed": 2297,
+    "capture_drops": 0,
+    "traffic": [
+      {
+        "phase": "all",
+        "direction": "up",
+        "packets": 1530,
+        "ip_bytes": 666525,
+        "ip_header_bytes": 30600,
+        "tcp_header_bytes": 49016,
+        "tcp_payload_bytes": 586909,
+        "duplicate_seq_bytes": 9434,
+        "syn_packets": 1
+      },
+      {
+        "phase": "idle",
+        "direction": "up",
+        "packets": 10,
+        "ip_bytes": 2290,
+        "ip_header_bytes": 200,
+        "tcp_header_bytes": 328,
+        "tcp_payload_bytes": 1762,
+        "duplicate_seq_bytes": 0,
+        "syn_packets": 1
+      },
+      {
+        "phase": "all",
+        "direction": "down",
+        "packets": 767,
+        "ip_bytes": 62622,
+        "ip_header_bytes": 15340,
+        "tcp_header_bytes": 24564,
+        "tcp_payload_bytes": 22718,
+        "duplicate_seq_bytes": 104,
+        "syn_packets": 1
+      },
+      {
+        "phase": "idle",
+        "direction": "down",
+        "packets": 8,
+        "ip_bytes": 3466,
+        "ip_header_bytes": 160,
+        "tcp_header_bytes": 264,
+        "tcp_payload_bytes": 3042,
+        "duplicate_seq_bytes": 0,
+        "syn_packets": 1
+      },
+      {
+        "phase": "warmup",
+        "direction": "up",
+        "packets": 270,
+        "ip_bytes": 117344,
+        "ip_header_bytes": 5400,
+        "tcp_header_bytes": 8652,
+        "tcp_payload_bytes": 103292,
+        "duplicate_seq_bytes": 739,
+        "syn_packets": 0
+      },
+      {
+        "phase": "warmup",
+        "direction": "down",
+        "packets": 135,
+        "ip_bytes": 10530,
+        "ip_header_bytes": 2700,
+        "tcp_header_bytes": 4320,
+        "tcp_payload_bytes": 3510,
+        "duplicate_seq_bytes": 26,
+        "syn_packets": 0
+      },
+      {
+        "phase": "offer",
+        "direction": "up",
+        "packets": 1077,
+        "ip_bytes": 471572,
+        "ip_header_bytes": 21540,
+        "tcp_header_bytes": 34500,
+        "tcp_payload_bytes": 415532,
+        "duplicate_seq_bytes": 8695,
+        "syn_packets": 0
+      },
+      {
+        "phase": "offer",
+        "direction": "down",
+        "packets": 537,
+        "ip_bytes": 41842,
+        "ip_header_bytes": 10740,
+        "tcp_header_bytes": 17196,
+        "tcp_payload_bytes": 13906,
+        "duplicate_seq_bytes": 78,
+        "syn_packets": 0
+      },
+      {
+        "phase": "drain",
+        "direction": "up",
+        "packets": 173,
+        "ip_bytes": 75319,
+        "ip_header_bytes": 3460,
+        "tcp_header_bytes": 5536,
+        "tcp_payload_bytes": 66323,
+        "duplicate_seq_bytes": 0,
+        "syn_packets": 0
+      },
+      {
+        "phase": "drain",
+        "direction": "down",
+        "packets": 87,
+        "ip_bytes": 6784,
+        "ip_header_bytes": 1740,
+        "tcp_header_bytes": 2784,
+        "tcp_payload_bytes": 2260,
+        "duplicate_seq_bytes": 0,
+        "syn_packets": 0
+      }
+    ],
+    "ip_offer_bytes": 513414,
+    "ip_all_bytes": 729147,
+    "ip_per_offered": 855.69,
+    "ip_per_unique": 855.69,
+    "queue_during_forward": {
+      "observations": 600,
+      "nonzero_overlap": 72,
+      "overlap_ms": 3974.722328,
+      "total_queue_ms": 4687.948375,
+      "p95_overlapped_ms": 22.21620939999998
+    },
+    "latency": {
+      "publisher_to_broker_puback": {
+        "n": 600,
+        "p50": 2.315307,
+        "p95": 2.77690725,
+        "p99": 3.4525555399999996,
+        "max": 4.624055
+      },
+      "gateway_receive_to_influx": {
+        "n": 600,
+        "p50": 5932.2231265,
+        "p95": 9094.919555249999,
+        "p99": 9263.74289283,
+        "max": 9346.957049
+      },
+      "controlled_publish_to_influx": {
+        "n": 600,
+        "p50": 5934.0233305,
+        "p95": 9097.036404299999,
+        "p99": 9265.377249269999,
+        "max": 9348.602776
+      },
+      "queue": {
+        "n": 600,
+        "p50": 0.8825235,
+        "p95": 26.555601799999906,
+        "p99": 193.62303995999986,
+        "max": 418.108813
+      },
+      "gateway_receive_to_enqueue": {
+        "n": 600,
+        "p50": 0.26708350000000003,
+        "p95": 0.39707005,
+        "p99": 0.42251254,
+        "max": 35.085282
+      },
+      "raw_spool_commit": {
+        "n": 600,
+        "p50": 1.490179,
+        "p95": 1.8010115499999997,
+        "p99": 2.12820419,
+        "max": 4.800562
+      },
+      "uplink_puback": {
+        "n": 530,
+        "p50": 5.027855499999999,
+        "p95": 33.57497359999997,
+        "p99": 216.89309601000002,
+        "max": 421.756721
+      },
+      "forward_cleanup": {
+        "n": 530,
+        "p50": 1.0511175,
+        "p95": 1.3060540999999986,
+        "p99": 1.984007930000003,
+        "max": 7.598524
+      },
+      "server_validation": {
+        "n": 530,
+        "p50": 0.32982,
+        "p95": 0.8043889999999998,
+        "p99": 0.9462663100000004,
+        "max": 3.73639
+      },
+      "server_quota": {
+        "n": 530,
+        "p50": 0.00545,
+        "p95": 0.0071404999999999975,
+        "p99": 0.01280983000000006,
+        "max": 0.110225
+      },
+      "raw_server_receive_to_decision": {
+        "n": 530,
+        "p50": 2.819514,
+        "p95": 4.344555449999999,
+        "p99": 9.793825020000025,
+        "max": 55.527249
+      },
+      "raw_server_receive_to_commit": {
+        "n": 530,
+        "p50": 2.8072014999999997,
+        "p95": 4.322305849999998,
+        "p99": 9.776653740000025,
+        "max": 55.51172
+      },
+      "server_commit": {
+        "n": 530,
+        "p50": 1.4644525000000002,
+        "p95": 2.384588249999999,
+        "p99": 6.429269410000005,
+        "max": 49.716585
+      },
+      "influx_write": {
+        "n": 529,
+        "p50": 5.016096,
+        "p95": 8.403293399999976,
+        "p99": 10.926168400000002,
+        "max": 25.362931
+      },
+      "inbox_delivered_commit": {
+        "n": 529,
+        "p50": 1.163209,
+        "p95": 1.713456999999999,
+        "p99": 4.500244640000002,
+        "max": 31.388169
+      },
+      "commit_to_first_forward": {
+        "n": 600,
+        "p50": 5785.8163509999995,
+        "p95": 8943.77607905,
+        "p99": 9124.856803539999,
+        "max": 9180.366456
+      }
+    },
+    "crosshost_bound_ms": 144.1898455,
+    "crosshost_samples": 600,
+    "intended_valid_without_latency": 0,
+    "resources": [
+      {
+        "host": "pi",
+        "role": "bash",
+        "pid": "27272",
+        "window": "full",
+        "seconds": 96.280497018,
+        "user_cpu_s": 0.0,
+        "system_cpu_s": 0.0,
+        "cpu_s": 0.0,
+        "percent_one_core": 0.0,
+        "rss_peak_kib": 3520,
+        "cgroup_peak_bytes": 25645056
+      },
+      {
+        "host": "pi",
+        "role": "bash",
+        "pid": "27272",
+        "window": "offer",
+        "seconds": 53.840635663,
+        "user_cpu_s": 0.0,
+        "system_cpu_s": 0.0,
+        "cpu_s": 0.0,
+        "percent_one_core": 0.0,
+        "rss_peak_kib": 3520,
+        "cgroup_peak_bytes": 25395200
+      },
+      {
+        "host": "pi",
+        "role": "mosquitto",
+        "pid": "27278",
+        "window": "full",
+        "seconds": 96.280497018,
+        "user_cpu_s": 0.19,
+        "system_cpu_s": 0.23,
+        "cpu_s": 0.42000000000000004,
+        "percent_one_core": 0.43622541740876086,
+        "rss_peak_kib": 7872,
+        "cgroup_peak_bytes": 25645056
+      },
+      {
+        "host": "pi",
+        "role": "mosquitto",
+        "pid": "27278",
+        "window": "offer",
+        "seconds": 53.840635663,
+        "user_cpu_s": 0.1,
+        "system_cpu_s": 0.18,
+        "cpu_s": 0.28,
+        "percent_one_core": 0.5200532953447645,
+        "rss_peak_kib": 7872,
+        "cgroup_peak_bytes": 25395200
+      },
+      {
+        "host": "pi",
+        "role": "python",
+        "pid": "27279",
+        "window": "full",
+        "seconds": 96.280497018,
+        "user_cpu_s": 8.07,
+        "system_cpu_s": 1.76,
+        "cpu_s": 9.83,
+        "percent_one_core": 10.209752031257425,
+        "rss_peak_kib": 33828,
+        "cgroup_peak_bytes": 25645056
+      },
+      {
+        "host": "pi",
+        "role": "python",
+        "pid": "27279",
+        "window": "offer",
+        "seconds": 53.840635663,
+        "user_cpu_s": 4.83,
+        "system_cpu_s": 1.09,
+        "cpu_s": 5.92,
+        "percent_one_core": 10.99541253014645,
+        "rss_peak_kib": 33824,
+        "cgroup_peak_bytes": 25395200
+      },
+      {
+        "host": "ubuntu",
+        "role": "mosquitto",
+        "pid": "101426",
+        "window": "full",
+        "seconds": 103.658558205,
+        "user_cpu_s": 0.11,
+        "system_cpu_s": 0.29,
+        "cpu_s": 0.39999999999999997,
+        "percent_one_core": 0.3858822724592998,
+        "rss_peak_kib": 6088,
+        "cgroup_peak_bytes": 5140480
+      },
+      {
+        "host": "ubuntu",
+        "role": "mosquitto",
+        "pid": "101426",
+        "window": "offer",
+        "seconds": 56.095141654,
+        "user_cpu_s": 0.08,
+        "system_cpu_s": 0.18,
+        "cpu_s": 0.26,
+        "percent_one_core": 0.4634982501759313,
+        "rss_peak_kib": 6088,
+        "cgroup_peak_bytes": 5140480
+      },
+      {
+        "host": "ubuntu",
+        "role": "python",
+        "pid": "101440",
+        "window": "full",
+        "seconds": 103.658558205,
+        "user_cpu_s": 1.9,
+        "system_cpu_s": 1.08,
+        "cpu_s": 2.98,
+        "percent_one_core": 2.8748229298217836,
+        "rss_peak_kib": 32224,
+        "cgroup_peak_bytes": 33566720
+      },
+      {
+        "host": "ubuntu",
+        "role": "python",
+        "pid": "101440",
+        "window": "offer",
+        "seconds": 56.095141654,
+        "user_cpu_s": 1.25,
+        "system_cpu_s": 0.72,
+        "cpu_s": 1.97,
+        "percent_one_core": 3.5118905878714797,
+        "rss_peak_kib": 32172,
+        "cgroup_peak_bytes": 32088064
+      },
+      {
+        "host": "ubuntu",
+        "role": "influxd",
+        "pid": "101433",
+        "window": "full",
+        "seconds": 103.658558205,
+        "user_cpu_s": 0.91,
+        "system_cpu_s": 1.0,
+        "cpu_s": 1.9100000000000001,
+        "percent_one_core": 1.8425878509931566,
+        "rss_peak_kib": 134740,
+        "cgroup_peak_bytes": 119373824
+      },
+      {
+        "host": "ubuntu",
+        "role": "influxd",
+        "pid": "101433",
+        "window": "offer",
+        "seconds": 56.095141654,
+        "user_cpu_s": 0.59,
+        "system_cpu_s": 0.65,
+        "cpu_s": 1.24,
+        "percent_one_core": 2.2105301162236723,
+        "rss_peak_kib": 134696,
+        "cgroup_peak_bytes": 119177216
+      }
+    ],
+    "pi_memory_peak": 25534464,
+    "pi_temp_max_c": 45.084,
+    "outbox_peak": 86,
+    "outbox_peak_bytes": 62085,
+    "outbox_db_peak_bytes": 106496,
+    "outbox_wal_peak_bytes": 531512,
+    "ingress_peak_slots": 5,
+    "ingress_peak_bytes": 3097,
+    "pi_ram_min_kib": 215700,
+    "outbox_final": 0,
+    "trace_faults": {
+      "server-trace.status.json": {
+        "dropped": 0,
+        "errors": 0,
+        "bytes": 3369937
+      },
+      "gateway-trace.status.json": {
+        "dropped": 0,
+        "errors": 0,
+        "bytes": 2388132
+      }
+    },
+    "ingress_timeseries": [],
+    "burst_pending_timeseries": [],
+    "inbox_pending_peak": 2,
+    "inbox_pending_bytes_peak": 1246,
+    "inbox_database_bytes_peak": 851968,
+    "inbox_wal_bytes_peak": 2974672,
+    "outage_samples": []
+  }
+}

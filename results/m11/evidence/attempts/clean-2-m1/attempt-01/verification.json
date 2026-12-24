@@ -1,0 +1,16 @@
+{
+  "planned_id": "clean-2-m1",
+  "run_id": "m10-m11-180004-07-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 360,
+  "observed_rate": 2.0,
+  "unique_influx": 360,
+  "captured_packets": 1501,
+  "offer_ip_bytes": 349044,
+  "cross_p95_ms": 218.95948040000002,
+  "clock_bound_ms": 143.730347,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

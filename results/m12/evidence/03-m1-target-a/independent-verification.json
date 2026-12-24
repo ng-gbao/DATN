@@ -1,0 +1,110 @@
+{
+  "reconciliation": {
+    "status": "PASS",
+    "attempted": 750,
+    "accepted": 750,
+    "stages": {
+      "puback": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "publisher_return": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "gateway_receive": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "durable_commit": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "forward_confirmed": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "forward_cleanup": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "consumer_commit": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "influx_http_success": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_delivery": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "inbox_rows": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      },
+      "typed_influx": {
+        "total": 750,
+        "unique": 750,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "gateway_pending": 0,
+    "inbox_pending": 0,
+    "consumer_transport_duplicates": 0,
+    "gateway_retry_attempts": 0,
+    "gateway_forward_failures": 0,
+    "issues": []
+  },
+  "pacing": {
+    "status": "PASS",
+    "variant": "M1",
+    "definition": "legacy forward_attempt trace (pre-publish proxy)",
+    "forward_attempts": 750,
+    "actual_new_publish_starts": null,
+    "retained_info_wait_or_no_new_publish": null,
+    "spacing_ms": {
+      "n": 749,
+      "p50": 105.849071,
+      "p95": 137.26041400000003,
+      "p99": 428.3775551599966,
+      "max": 966.417031
+    },
+    "min_spacing_ms": 103.901108,
+    "pacing_violations": 0,
+    "policy_events": 0,
+    "issues": []
+  },
+  "recovery": {
+    "status": "NOT APPLICABLE"
+  },
+  "provenance": {
+    "status": "PASS",
+    "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+    "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+    "effective_pacing": false
+  },
+  "status": "PASS"
+}

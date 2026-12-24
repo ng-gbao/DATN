@@ -1,4 +1,5 @@
 # DATN · ESP32-C3 environmental telemetry
+[Experimental results and verification](results/)
 
 An ESP32-C3 publishes sensor readings over Wi-Fi to a Raspberry Pi Zero 2 W.
 The Pi validates local MQTT messages, checks for replays and queues accepted

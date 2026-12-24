@@ -1,0 +1,1796 @@
+{
+  "historical_target": {
+    "configured_cap": 10.0,
+    "window_seconds": 180.0,
+    "offered": 1800,
+    "accepted": 1800,
+    "offer_rate": 10.0,
+    "forward_confirmations_per_second": 8.338888888888889,
+    "offer_cohort_influx_writes_per_second": 7.816666666666666,
+    "all_offer_persisted": 1800,
+    "latency": {
+      "publisher_to_broker_puback": {
+        "n": 1800,
+        "p50": 2.086482,
+        "p95": 2.4977451999999998,
+        "p99": 3.0133094999999983,
+        "max": 4.675099
+      },
+      "gateway_receive_to_influx": {
+        "n": 1800,
+        "p50": 29911.751879,
+        "p95": 42203.29845455,
+        "p99": 42662.71871644,
+        "max": 43081.166906
+      },
+      "controlled_publish_to_influx": {
+        "n": 1800,
+        "p50": 29913.4701325,
+        "p95": 42205.35551535,
+        "p99": 42664.315025619995,
+        "max": 43083.666747
+      },
+      "queue": {
+        "n": 1800,
+        "p50": 0.7027075,
+        "p95": 158.4192986499999,
+        "p99": 711.71862429,
+        "max": 1652.888725
+      },
+      "gateway_receive_to_enqueue": {
+        "n": 1800,
+        "p50": 0.23789,
+        "p95": 0.281107,
+        "p99": 0.29911920999999997,
+        "max": 0.466302
+      },
+      "gateway_quota": {
+        "n": 1800,
+        "p50": 0.053594,
+        "p95": 0.06411405,
+        "p99": 0.12834341999999999,
+        "max": 0.181666
+      },
+      "gateway_validation": {
+        "n": 1800,
+        "p50": 2.8079134999999997,
+        "p95": 8.4913636,
+        "p99": 9.63225244,
+        "max": 13.30608
+      },
+      "outbox_commit": {
+        "n": 1800,
+        "p50": 3.049684,
+        "p95": 4.7834717,
+        "p99": 5.6310310900000005,
+        "max": 6.706608
+      },
+      "uplink_puback": {
+        "n": 1501,
+        "p50": 4.855411,
+        "p95": 40.801363,
+        "p99": 222.76013,
+        "max": 1671.096883
+      },
+      "forward_cleanup": {
+        "n": 1501,
+        "p50": 1.139009,
+        "p95": 1.623852,
+        "p99": 2.515362,
+        "max": 3.047862
+      },
+      "server_receive_to_commit": {
+        "n": 1501,
+        "p50": 2.815063,
+        "p95": 4.037984,
+        "p99": 10.40256,
+        "max": 58.895752
+      },
+      "server_commit": {
+        "n": 1501,
+        "p50": 2.578006,
+        "p95": 3.713459,
+        "p99": 10.169677,
+        "max": 58.327311
+      },
+      "influx_write": {
+        "n": 1500,
+        "p50": 7.6248675,
+        "p95": 9.5463229,
+        "p99": 14.738891919999993,
+        "max": 73.250037
+      },
+      "inbox_delivered_commit": {
+        "n": 1500,
+        "p50": 0.698874,
+        "p95": 1.0607286,
+        "p99": 2.756854689999995,
+        "max": 50.178411
+      },
+      "commit_to_first_forward": {
+        "n": 1800,
+        "p50": 29781.2886775,
+        "p95": 42098.697937850004,
+        "p99": 42537.46346192,
+        "max": 42860.741387
+      }
+    },
+    "commit_to_send_all_offer": {
+      "n": 1800,
+      "p50": 29781.2886775,
+      "p95": 42098.697937850004,
+      "p99": 42537.46346192,
+      "max": 42860.741387
+    },
+    "queue_during_forward": {
+      "observations": 1800,
+      "nonzero_overlap": 305,
+      "overlap_ms": 46343.577822,
+      "total_queue_ms": 52379.422288,
+      "p95_overlapped_ms": 147.05721745
+    },
+    "queue_overlap_breakdown_ms": {
+      "ack_wait": 45940.995476,
+      "cleanup": 402.582346,
+      "admission": 3029.850398
+    },
+    "queue_total_ms": 52379.422288,
+    "worker_seconds": {
+      "admission": 14.024635411,
+      "validation": 7.002970012,
+      "accept_transaction": 5.742602865,
+      "forward_worker": 29.856001538,
+      "ack_wait": 28.083169007,
+      "cleanup": 1.772832531
+    },
+    "worker_occupancy_fraction": {
+      "admission": 0.07791464117222223,
+      "validation": 0.03890538895555555,
+      "accept_transaction": 0.031903349250000004,
+      "forward_worker": 0.16586667521111112,
+      "ack_wait": 0.15601760559444444,
+      "cleanup": 0.009849069616666666
+    },
+    "backlogged_cycles": {
+      "send_to_send_ms": {
+        "n": 1500,
+        "p50": 105.85715400000001,
+        "p95": 144.99067484999995,
+        "p99": 328.30513274,
+        "max": 1777.56026
+      },
+      "ack_ms": {
+        "n": 1500,
+        "p50": 4.857677000000001,
+        "p95": 40.97322739999984,
+        "p99": 222.76870395,
+        "max": 1671.096883
+      },
+      "ack_to_next_send_ms": {
+        "n": 1500,
+        "p50": 100.871091,
+        "p95": 103.48252365,
+        "p99": 109.84682789,
+        "max": 115.262587
+      },
+      "over_pacing_gap_ms": {
+        "n": 1500,
+        "p50": 0.8710910000000001,
+        "p95": 3.482523649999999,
+        "p99": 9.846827889999998,
+        "max": 15.262587
+      },
+      "mean_service_rate": 8.338509544248092,
+      "mean_ack_ms": 18.719025695333332,
+      "mean_residual_ms": 1.2064831373333333,
+      "configured_gap_ms": 100.0
+    },
+    "cpu_seconds": {
+      "pi": 30.18,
+      "ubuntu": 13.12
+    },
+    "pi_cgroup_peak_bytes": 37425152,
+    "pi_available_min_kib": 164180,
+    "pi_max_temp_c": 42.394,
+    "outbox_peak": 391,
+    "ingress_peak_slots": 17,
+    "rejections": {
+      "ACCEPTED": 1800
+    },
+    "resource_samples": [
+      {
+        "host": "pi",
+        "role": "bash",
+        "pid": "18398",
+        "window": "full",
+        "seconds": 289.667353494,
+        "user_cpu_s": 0.0,
+        "system_cpu_s": 0.0,
+        "cpu_s": 0.0,
+        "percent_one_core": 0.0,
+        "rss_peak_kib": 3472,
+        "cgroup_peak_bytes": 37425152
+      },
+      {
+        "host": "pi",
+        "role": "bash",
+        "pid": "18398",
+        "window": "offer",
+        "seconds": 173.781232141,
+        "user_cpu_s": 0.0,
+        "system_cpu_s": 0.0,
+        "cpu_s": 0.0,
+        "percent_one_core": 0.0,
+        "rss_peak_kib": 3472,
+        "cgroup_peak_bytes": 36638720
+      },
+      {
+        "host": "pi",
+        "role": "mosquitto",
+        "pid": "18403",
+        "window": "full",
+        "seconds": 289.667353494,
+        "user_cpu_s": 0.35,
+        "system_cpu_s": 0.85,
+        "cpu_s": 1.2,
+        "percent_one_core": 0.41426829275907895,
+        "rss_peak_kib": 7876,
+        "cgroup_peak_bytes": 37425152
+      },
+      {
+        "host": "pi",
+        "role": "mosquitto",
+        "pid": "18403",
+        "window": "offer",
+        "seconds": 173.781232141,
+        "user_cpu_s": 0.25,
+        "system_cpu_s": 0.6,
+        "cpu_s": 0.85,
+        "percent_one_core": 0.48912071201701446,
+        "rss_peak_kib": 7876,
+        "cgroup_peak_bytes": 36638720
+      },
+      {
+        "host": "pi",
+        "role": "python",
+        "pid": "18404",
+        "window": "full",
+        "seconds": 289.667353494,
+        "user_cpu_s": 37.36,
+        "system_cpu_s": 5.34,
+        "cpu_s": 42.7,
+        "percent_one_core": 14.741046750677226,
+        "rss_peak_kib": 35052,
+        "cgroup_peak_bytes": 37425152
+      },
+      {
+        "host": "pi",
+        "role": "python",
+        "pid": "18404",
+        "window": "offer",
+        "seconds": 173.781232141,
+        "user_cpu_s": 25.82,
+        "system_cpu_s": 3.51,
+        "cpu_s": 29.33,
+        "percent_one_core": 16.87754174524592,
+        "rss_peak_kib": 35032,
+        "cgroup_peak_bytes": 36638720
+      },
+      {
+        "host": "ubuntu",
+        "role": "mosquitto",
+        "pid": "83181",
+        "window": "full",
+        "seconds": 299.689738982,
+        "user_cpu_s": 0.36,
+        "system_cpu_s": 0.95,
+        "cpu_s": 1.31,
+        "percent_one_core": 0.4371187363470864,
+        "rss_peak_kib": 6160,
+        "cgroup_peak_bytes": 4620288
+      },
+      {
+        "host": "ubuntu",
+        "role": "mosquitto",
+        "pid": "83181",
+        "window": "offer",
+        "seconds": 173.886972685,
+        "user_cpu_s": 0.25,
+        "system_cpu_s": 0.65,
+        "cpu_s": 0.9,
+        "percent_one_core": 0.5175775885352663,
+        "rss_peak_kib": 6160,
+        "cgroup_peak_bytes": 4620288
+      },
+      {
+        "host": "ubuntu",
+        "role": "python",
+        "pid": "83187",
+        "window": "full",
+        "seconds": 299.689738982,
+        "user_cpu_s": 5.44,
+        "system_cpu_s": 4.21,
+        "cpu_s": 9.65,
+        "percent_one_core": 3.2199967982819726,
+        "rss_peak_kib": 32004,
+        "cgroup_peak_bytes": 50253824
+      },
+      {
+        "host": "ubuntu",
+        "role": "python",
+        "pid": "83187",
+        "window": "offer",
+        "seconds": 173.886972685,
+        "user_cpu_s": 3.98,
+        "system_cpu_s": 2.9,
+        "cpu_s": 6.88,
+        "percent_one_core": 3.9565931212473684,
+        "rss_peak_kib": 32004,
+        "cgroup_peak_bytes": 49668096
+      },
+      {
+        "host": "ubuntu",
+        "role": "influxd",
+        "pid": "83175",
+        "window": "full",
+        "seconds": 299.689738982,
+        "user_cpu_s": 4.17,
+        "system_cpu_s": 3.49,
+        "cpu_s": 7.66,
+        "percent_one_core": 2.555976733144032,
+        "rss_peak_kib": 141208,
+        "cgroup_peak_bytes": 201256960
+      },
+      {
+        "host": "ubuntu",
+        "role": "influxd",
+        "pid": "83175",
+        "window": "offer",
+        "seconds": 173.886972685,
+        "user_cpu_s": 3.0,
+        "system_cpu_s": 2.34,
+        "cpu_s": 5.34,
+        "percent_one_core": 3.0709603586425795,
+        "rss_peak_kib": 138812,
+        "cgroup_peak_bytes": 196775936
+      }
+    ]
+  },
+  "diagnostics": {
+    "low-load": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "g12-diagnostic",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "low-load",
+        "rate": "1",
+        "run_id": "m10-m11-g12-163844-01-a1",
+        "planned_id": "low-load",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "low-load",
+        "run_id": "m10-m11-g12-163844-01-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 120,
+        "observed_rate": 2.0,
+        "unique_influx": 120,
+        "captured_packets": 488,
+        "offer_ip_bytes": 88992,
+        "cross_p95_ms": 222.72946175,
+        "clock_bound_ms": 141.514005,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "reconciliation": {
+        "status": "PASS",
+        "attempted": 150,
+        "accepted": 150,
+        "stages": {
+          "puback": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "publisher_return": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "gateway_receive": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "durable_commit": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "forward_confirmed": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "forward_cleanup": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "consumer_commit": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "influx_http_success": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_delivery": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_rows": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          },
+          "typed_influx": {
+            "total": 150,
+            "unique": 150,
+            "missing": [],
+            "extra": []
+          }
+        },
+        "gateway_pending": 0,
+        "inbox_pending": 0,
+        "issues": []
+      },
+      "metrics": {
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 120,
+        "accepted": 120,
+        "offer_rate": 2.0,
+        "forward_confirmations_per_second": 2.0,
+        "offer_cohort_influx_writes_per_second": 2.0,
+        "all_offer_persisted": 120,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 120,
+            "p50": 2.3389025,
+            "p95": 2.48487915,
+            "p99": 2.86511644,
+            "max": 4.123067
+          },
+          "gateway_receive_to_influx": {
+            "n": 120,
+            "p50": 124.531938,
+            "p95": 220.25971575,
+            "p99": 414.05992852000026,
+            "max": 479.348058
+          },
+          "controlled_publish_to_influx": {
+            "n": 120,
+            "p50": 126.5918305,
+            "p95": 222.72946175,
+            "p99": 416.51882677000026,
+            "max": 481.629409
+          },
+          "queue": {
+            "n": 120,
+            "p50": 0.7813525,
+            "p95": 0.8179565499999999,
+            "p99": 1.1532710200000005,
+            "max": 1.640102
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 120,
+            "p50": 0.275547,
+            "p95": 0.28869459999999997,
+            "p99": 0.31072116,
+            "max": 0.326562
+          },
+          "gateway_quota": {
+            "n": 120,
+            "p50": 0.0616665,
+            "p95": 0.06349685000000001,
+            "p99": 0.06547675,
+            "max": 0.154218
+          },
+          "gateway_validation": {
+            "n": 120,
+            "p50": 2.8585115,
+            "p95": 9.68453945,
+            "p99": 9.7286365,
+            "max": 9.758005
+          },
+          "outbox_commit": {
+            "n": 120,
+            "p50": 3.3039795,
+            "p95": 5.07160475,
+            "p99": 5.48035359,
+            "max": 5.557075
+          },
+          "uplink_puback": {
+            "n": 120,
+            "p50": 4.9482995,
+            "p95": 17.390691349999955,
+            "p99": 217.33569244,
+            "max": 418.442156
+          },
+          "forward_cleanup": {
+            "n": 120,
+            "p50": 1.23354,
+            "p95": 1.4996566999999998,
+            "p99": 1.7992448800000005,
+            "max": 11.034097
+          },
+          "server_receive_to_commit": {
+            "n": 120,
+            "p50": 1.9453365,
+            "p95": 2.7393874,
+            "p99": 2.876903,
+            "max": 8.085304
+          },
+          "server_commit": {
+            "n": 120,
+            "p50": 1.807137,
+            "p95": 2.5493134499999996,
+            "p99": 2.7642792400000005,
+            "max": 7.973375
+          },
+          "influx_write": {
+            "n": 120,
+            "p50": 4.9987475,
+            "p95": 5.92595945,
+            "p99": 11.75922112000001,
+            "max": 37.82488
+          },
+          "inbox_delivered_commit": {
+            "n": 120,
+            "p50": 1.0808815,
+            "p95": 1.90264645,
+            "p99": 22.215837860000057,
+            "max": 33.162175
+          },
+          "commit_to_first_forward": {
+            "n": 120,
+            "p50": 1.283722,
+            "p95": 1.4744815,
+            "p99": 2.1720815900000017,
+            "max": 18.346898
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 120,
+          "p50": 1.283722,
+          "p95": 1.4744815,
+          "p99": 2.1720815900000017,
+          "max": 18.346898
+        },
+        "queue_during_forward": {
+          "observations": 120,
+          "nonzero_overlap": 0,
+          "overlap_ms": 0.0,
+          "total_queue_ms": 89.412252,
+          "p95_overlapped_ms": 0.0
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 0.0,
+          "cleanup": 0.0,
+          "admission": 0.0
+        },
+        "queue_total_ms": 89.412252,
+        "worker_seconds": {
+          "admission": 1.048897212,
+          "validation": 0.534573738,
+          "accept_transaction": 0.41923871,
+          "forward_worker": 1.848608869,
+          "ack_wait": 1.695958687,
+          "cleanup": 0.152650182
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.0174816202,
+          "validation": 0.0089095623,
+          "accept_transaction": 0.006987311833333333,
+          "forward_worker": 0.030810147816666668,
+          "ack_wait": 0.028265978116666667,
+          "cleanup": 0.0025441697
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "ack_to_next_send_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "over_pacing_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "cpu_seconds": {
+          "pi": 2.56,
+          "ubuntu": 0.72
+        },
+        "pi_cgroup_peak_bytes": 24592384,
+        "pi_available_min_kib": 243276,
+        "pi_max_temp_c": 40.78,
+        "outbox_peak": 0,
+        "ingress_peak_slots": 1,
+        "rejections": {
+          "ACCEPTED": 120
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "35749",
+            "window": "full",
+            "seconds": 99.258722536,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "35749",
+            "window": "offer",
+            "seconds": 51.760517144,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3508,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "35753",
+            "window": "full",
+            "seconds": 99.258722536,
+            "user_cpu_s": 0.04,
+            "system_cpu_s": 0.09,
+            "cpu_s": 0.13,
+            "percent_one_core": 0.13097085745068954,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "35753",
+            "window": "offer",
+            "seconds": 51.760517144,
+            "user_cpu_s": 0.02,
+            "system_cpu_s": 0.06,
+            "cpu_s": 0.08,
+            "percent_one_core": 0.1545579611916097,
+            "rss_peak_kib": 7868,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "35756",
+            "window": "full",
+            "seconds": 99.258722536,
+            "user_cpu_s": 4.3,
+            "system_cpu_s": 0.4,
+            "cpu_s": 4.7,
+            "percent_one_core": 4.735100230909545,
+            "rss_peak_kib": 33848,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "35756",
+            "window": "offer",
+            "seconds": 51.760517144,
+            "user_cpu_s": 2.25,
+            "system_cpu_s": 0.23,
+            "cpu_s": 2.48,
+            "percent_one_core": 4.791296796939901,
+            "rss_peak_kib": 33840,
+            "cgroup_peak_bytes": 24846336
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "83603",
+            "window": "full",
+            "seconds": 109.396135071,
+            "user_cpu_s": 0.05,
+            "system_cpu_s": 0.07,
+            "cpu_s": 0.12000000000000001,
+            "percent_one_core": 0.10969308917734426,
+            "rss_peak_kib": 6140,
+            "cgroup_peak_bytes": 4558848
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "83603",
+            "window": "offer",
+            "seconds": 51.751710354,
+            "user_cpu_s": 0.03,
+            "system_cpu_s": 0.04,
+            "cpu_s": 0.07,
+            "percent_one_core": 0.1352612300563117,
+            "rss_peak_kib": 6140,
+            "cgroup_peak_bytes": 4558848
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "83596",
+            "window": "full",
+            "seconds": 109.396135071,
+            "user_cpu_s": 0.28,
+            "system_cpu_s": 0.31,
+            "cpu_s": 0.5900000000000001,
+            "percent_one_core": 0.5393243551219427,
+            "rss_peak_kib": 32024,
+            "cgroup_peak_bytes": 42639360
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "83596",
+            "window": "offer",
+            "seconds": 51.751710354,
+            "user_cpu_s": 0.18,
+            "system_cpu_s": 0.19,
+            "cpu_s": 0.37,
+            "percent_one_core": 0.714952216011933,
+            "rss_peak_kib": 32016,
+            "cgroup_peak_bytes": 42557440
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "83604",
+            "window": "full",
+            "seconds": 109.396135071,
+            "user_cpu_s": 0.23,
+            "system_cpu_s": 0.23,
+            "cpu_s": 0.46,
+            "percent_one_core": 0.4204901751798196,
+            "rss_peak_kib": 117192,
+            "cgroup_peak_bytes": 139935744
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "83604",
+            "window": "offer",
+            "seconds": 51.751710354,
+            "user_cpu_s": 0.15,
+            "system_cpu_s": 0.13,
+            "cpu_s": 0.28,
+            "percent_one_core": 0.5410449202252468,
+            "rss_peak_kib": 116592,
+            "cgroup_peak_bytes": 139935744
+          }
+        ]
+      }
+    },
+    "target-load": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "g12-diagnostic",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "target-load",
+        "rate": "5",
+        "run_id": "m10-m11-g12-163844-02-a1",
+        "planned_id": "target-load",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "target-load",
+        "run_id": "m10-m11-g12-163844-02-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2317,
+        "offer_ip_bytes": 374779,
+        "cross_p95_ms": 14998.933038699999,
+        "clock_bound_ms": 141.647548,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "reconciliation": {
+        "status": "PASS",
+        "attempted": 750,
+        "accepted": 750,
+        "stages": {
+          "puback": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "publisher_return": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "gateway_receive": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "durable_commit": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "forward_confirmed": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "forward_cleanup": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "consumer_commit": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "influx_http_success": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_delivery": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_rows": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "typed_influx": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          }
+        },
+        "gateway_pending": 0,
+        "inbox_pending": 0,
+        "issues": []
+      },
+      "metrics": {
+        "configured_cap": 10.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 8.45,
+        "offer_cohort_influx_writes_per_second": 7.966666666666667,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 1.935231,
+            "p95": 2.6037383499999995,
+            "p99": 3.4637929099999996,
+            "max": 5.083482
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 8752.991009,
+            "p95": 14997.00271675,
+            "p99": 15838.89679762,
+            "max": 15998.395706
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 8754.632048,
+            "p95": 14998.933038699999,
+            "p99": 15840.50909707,
+            "max": 16000.005443
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.694739,
+            "p95": 66.32005194999999,
+            "p99": 220.08015142,
+            "max": 422.28741
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.199688,
+            "p95": 0.2763696,
+            "p99": 0.29104309,
+            "max": 0.337031
+          },
+          "gateway_quota": {
+            "n": 600,
+            "p50": 0.041249999999999995,
+            "p95": 0.06130725,
+            "p99": 0.062552,
+            "max": 0.113229
+          },
+          "gateway_validation": {
+            "n": 600,
+            "p50": 2.784735,
+            "p95": 8.650704399999999,
+            "p99": 9.65138171,
+            "max": 39.316448
+          },
+          "outbox_commit": {
+            "n": 600,
+            "p50": 2.8717145,
+            "p95": 4.7215755999999995,
+            "p99": 5.440753909999999,
+            "max": 6.169522
+          },
+          "uplink_puback": {
+            "n": 507,
+            "p50": 5.157649,
+            "p95": 46.1490946,
+            "p99": 218.94717758,
+            "max": 460.469017
+          },
+          "forward_cleanup": {
+            "n": 507,
+            "p50": 1.065311,
+            "p95": 1.5308618999999999,
+            "p99": 2.2437940199999997,
+            "max": 12.137429
+          },
+          "server_receive_to_commit": {
+            "n": 507,
+            "p50": 1.76004,
+            "p95": 3.0870841999999996,
+            "p99": 3.7501665999999996,
+            "max": 38.131994
+          },
+          "server_commit": {
+            "n": 507,
+            "p50": 1.627581,
+            "p95": 2.7666098,
+            "p99": 3.6528139399999993,
+            "max": 38.023953
+          },
+          "influx_write": {
+            "n": 508,
+            "p50": 4.6808575,
+            "p95": 7.89012535,
+            "p99": 9.777416930000003,
+            "max": 33.883659
+          },
+          "inbox_delivered_commit": {
+            "n": 508,
+            "p50": 0.38317500000000004,
+            "p95": 1.0774169,
+            "p99": 1.3444084200000002,
+            "max": 2.369806
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 8626.2601935,
+            "p95": 14883.50625715,
+            "p99": 15736.210562069999,
+            "max": 15791.080708
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 8626.2601935,
+          "p95": 14883.50625715,
+          "p99": 15736.210562069999,
+          "max": 15791.080708
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 97,
+          "overlap_ms": 6086.980299,
+          "total_queue_ms": 7096.083237,
+          "p95_overlapped_ms": 56.83722559999964
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 5974.149953,
+          "cleanup": 112.830346,
+          "admission": 319.743142
+        },
+        "queue_total_ms": 7096.083237,
+        "worker_seconds": {
+          "admission": 4.414735995,
+          "validation": 2.215554247,
+          "accept_transaction": 1.787459911,
+          "forward_worker": 9.24906143,
+          "ack_wait": 8.675627963,
+          "cleanup": 0.573433467
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.07357893325,
+          "validation": 0.036925904116666665,
+          "accept_transaction": 0.029790998516666667,
+          "forward_worker": 0.15415102383333332,
+          "ack_wait": 0.14459379938333333,
+          "cleanup": 0.00955722445
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 506,
+            "p50": 106.2298855,
+            "p95": 146.90740025,
+            "p99": 319.79640995,
+            "max": 561.170265
+          },
+          "ack_ms": {
+            "n": 506,
+            "p50": 5.1537685,
+            "p95": 46.183105000000005,
+            "p99": 218.95835465,
+            "max": 460.469017
+          },
+          "ack_to_next_send_ms": {
+            "n": 506,
+            "p50": 100.8280445,
+            "p95": 103.148966,
+            "p99": 109.85419164999999,
+            "max": 120.788196
+          },
+          "over_pacing_gap_ms": {
+            "n": 506,
+            "p50": 0.8280445000000001,
+            "p95": 3.148966,
+            "p99": 9.854191649999997,
+            "max": 20.788196
+          },
+          "mean_service_rate": 8.450612409681153,
+          "mean_ack_ms": 17.134858476284585,
+          "mean_residual_ms": 1.1997605454545455,
+          "configured_gap_ms": 100.0
+        },
+        "cpu_seconds": {
+          "pi": 9.62,
+          "ubuntu": 2.66
+        },
+        "pi_cgroup_peak_bytes": 27799552,
+        "pi_available_min_kib": 233064,
+        "pi_max_temp_c": 40.78,
+        "outbox_peak": 121,
+        "ingress_peak_slots": 5,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "37037",
+            "window": "full",
+            "seconds": 100.788249569,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3504,
+            "cgroup_peak_bytes": 27803648
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "37037",
+            "window": "offer",
+            "seconds": 57.843271717,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3504,
+            "cgroup_peak_bytes": 27262976
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "37042",
+            "window": "full",
+            "seconds": 100.788249569,
+            "user_cpu_s": 0.21,
+            "system_cpu_s": 0.18,
+            "cpu_s": 0.39,
+            "percent_one_core": 0.38694986932281683,
+            "rss_peak_kib": 7872,
+            "cgroup_peak_bytes": 27803648
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "37042",
+            "window": "offer",
+            "seconds": 57.843271717,
+            "user_cpu_s": 0.15,
+            "system_cpu_s": 0.13,
+            "cpu_s": 0.28,
+            "percent_one_core": 0.4840666713492776,
+            "rss_peak_kib": 7872,
+            "cgroup_peak_bytes": 27262976
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "37043",
+            "window": "full",
+            "seconds": 100.788249569,
+            "user_cpu_s": 12.48,
+            "system_cpu_s": 1.69,
+            "cpu_s": 14.17,
+            "percent_one_core": 14.059178585395678,
+            "rss_peak_kib": 34288,
+            "cgroup_peak_bytes": 27803648
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "37043",
+            "window": "offer",
+            "seconds": 57.843271717,
+            "user_cpu_s": 8.2,
+            "system_cpu_s": 1.14,
+            "cpu_s": 9.34,
+            "percent_one_core": 16.14708110857947,
+            "rss_peak_kib": 34280,
+            "cgroup_peak_bytes": 27262976
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "90225",
+            "window": "full",
+            "seconds": 109.493945589,
+            "user_cpu_s": 0.1,
+            "system_cpu_s": 0.25,
+            "cpu_s": 0.35,
+            "percent_one_core": 0.31965237723167933,
+            "rss_peak_kib": 6220,
+            "cgroup_peak_bytes": 4993024
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "90225",
+            "window": "offer",
+            "seconds": 51.840283292,
+            "user_cpu_s": 0.05,
+            "system_cpu_s": 0.15,
+            "cpu_s": 0.2,
+            "percent_one_core": 0.38580036083804353,
+            "rss_peak_kib": 6216,
+            "cgroup_peak_bytes": 4993024
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "90218",
+            "window": "full",
+            "seconds": 109.493945589,
+            "user_cpu_s": 1.2,
+            "system_cpu_s": 1.07,
+            "cpu_s": 2.27,
+            "percent_one_core": 2.0731739894740344,
+            "rss_peak_kib": 31708,
+            "cgroup_peak_bytes": 33849344
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "90218",
+            "window": "offer",
+            "seconds": 51.840283292,
+            "user_cpu_s": 0.71,
+            "system_cpu_s": 0.63,
+            "cpu_s": 1.3399999999999999,
+            "percent_one_core": 2.5848624176148918,
+            "rss_peak_kib": 31700,
+            "cgroup_peak_bytes": 32972800
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "90232",
+            "window": "full",
+            "seconds": 109.493945589,
+            "user_cpu_s": 0.91,
+            "system_cpu_s": 0.97,
+            "cpu_s": 1.88,
+            "percent_one_core": 1.716989911987306,
+            "rss_peak_kib": 135880,
+            "cgroup_peak_bytes": 92622848
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "90232",
+            "window": "offer",
+            "seconds": 51.840283292,
+            "user_cpu_s": 0.53,
+            "system_cpu_s": 0.59,
+            "cpu_s": 1.12,
+            "percent_one_core": 2.160482020693044,
+            "rss_peak_kib": 133720,
+            "cgroup_peak_bytes": 90083328
+          }
+        ]
+      }
+    },
+    "reduced-pacing-cap": {
+      "execution": {
+        "group": "sweep",
+        "scenario": "g12-diagnostic",
+        "rep": "1",
+        "model": "m1",
+        "trace": "1",
+        "devices": "2",
+        "valid": "1",
+        "seed": "20261117",
+        "warm": "15",
+        "offer": "60",
+        "drain_max": "300",
+        "idle": "5",
+        "id": "reduced-pacing-cap",
+        "rate": "5",
+        "diagnostic_max_per_second": 8,
+        "run_id": "m10-m11-g12-163844-03-a1",
+        "planned_id": "reduced-pacing-cap",
+        "result": "COMPLETED",
+        "issue": null,
+        "collection_errors": []
+      },
+      "m11_verification": {
+        "planned_id": "reduced-pacing-cap",
+        "run_id": "m10-m11-g12-163844-03-a1",
+        "execution": "COMPLETED",
+        "issues": [],
+        "verified": true,
+        "offered": 600,
+        "observed_rate": 10.0,
+        "unique_influx": 600,
+        "captured_packets": 2302,
+        "offer_ip_bytes": 312545,
+        "cross_p95_ms": 29563.069522899998,
+        "clock_bound_ms": 140.651586,
+        "resources": 12,
+        "verification_result": "COMPLETED"
+      },
+      "reconciliation": {
+        "status": "PASS",
+        "attempted": 750,
+        "accepted": 750,
+        "stages": {
+          "puback": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "publisher_return": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "gateway_receive": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "durable_commit": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "forward_confirmed": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "forward_cleanup": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "consumer_commit": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "influx_http_success": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_delivery": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "inbox_rows": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          },
+          "typed_influx": {
+            "total": 750,
+            "unique": 750,
+            "missing": [],
+            "extra": []
+          }
+        },
+        "gateway_pending": 0,
+        "inbox_pending": 0,
+        "issues": []
+      },
+      "metrics": {
+        "configured_cap": 8.0,
+        "window_seconds": 60.0,
+        "offered": 600,
+        "accepted": 600,
+        "offer_rate": 10.0,
+        "forward_confirmations_per_second": 7.033333333333333,
+        "offer_cohort_influx_writes_per_second": 6.266666666666667,
+        "all_offer_persisted": 600,
+        "latency": {
+          "publisher_to_broker_puback": {
+            "n": 600,
+            "p50": 2.1253859999999998,
+            "p95": 2.56591915,
+            "p99": 3.3072720599999994,
+            "max": 5.911707
+          },
+          "gateway_receive_to_influx": {
+            "n": 600,
+            "p50": 19548.715478,
+            "p95": 29561.476060499997,
+            "p99": 30501.274124900003,
+            "max": 30644.76525
+          },
+          "controlled_publish_to_influx": {
+            "n": 600,
+            "p50": 19550.299042,
+            "p95": 29563.0695229,
+            "p99": 30503.38543923,
+            "max": 30647.310609
+          },
+          "queue": {
+            "n": 600,
+            "p50": 0.699998,
+            "p95": 46.23203539999987,
+            "p99": 207.23159668999992,
+            "max": 369.815282
+          },
+          "gateway_receive_to_enqueue": {
+            "n": 600,
+            "p50": 0.227135,
+            "p95": 0.28953619999999997,
+            "p99": 0.30512488,
+            "max": 0.530728
+          },
+          "gateway_quota": {
+            "n": 600,
+            "p50": 0.05,
+            "p95": 0.061823,
+            "p99": 0.07631554999999998,
+            "max": 0.148697
+          },
+          "gateway_validation": {
+            "n": 600,
+            "p50": 2.832103,
+            "p95": 9.32473854999999,
+            "p99": 9.776586960000001,
+            "max": 35.63977
+          },
+          "outbox_commit": {
+            "n": 600,
+            "p50": 2.9966865,
+            "p95": 5.1676635,
+            "p99": 5.49031709,
+            "max": 6.681341
+          },
+          "uplink_puback": {
+            "n": 423,
+            "p50": 5.468478,
+            "p95": 36.403030099999995,
+            "p99": 219.44777249999999,
+            "max": 418.429714
+          },
+          "forward_cleanup": {
+            "n": 422,
+            "p50": 1.1285910000000001,
+            "p95": 1.5613457499999999,
+            "p99": 2.7137741400000146,
+            "max": 9.421595
+          },
+          "server_receive_to_commit": {
+            "n": 423,
+            "p50": 1.768709,
+            "p95": 2.3158945999999996,
+            "p99": 8.68215359999984,
+            "max": 46.618756
+          },
+          "server_commit": {
+            "n": 423,
+            "p50": 1.632025,
+            "p95": 2.1995475999999994,
+            "p99": 8.535660039999836,
+            "max": 46.381012
+          },
+          "influx_write": {
+            "n": 423,
+            "p50": 4.813298,
+            "p95": 5.7176515,
+            "p99": 9.946401359999983,
+            "max": 23.974845
+          },
+          "inbox_delivered_commit": {
+            "n": 423,
+            "p50": 0.401789,
+            "p95": 1.1618669,
+            "p99": 1.3848852399999987,
+            "max": 2.673748
+          },
+          "commit_to_first_forward": {
+            "n": 600,
+            "p50": 19453.151699000002,
+            "p95": 29447.97658625,
+            "p99": 30354.95510702,
+            "max": 30546.833894
+          }
+        },
+        "commit_to_send_all_offer": {
+          "n": 600,
+          "p50": 19453.151699000002,
+          "p95": 29447.97658625,
+          "p99": 30354.95510702,
+          "max": 30546.833894
+        },
+        "queue_during_forward": {
+          "observations": 600,
+          "nonzero_overlap": 64,
+          "overlap_ms": 4556.614449,
+          "total_queue_ms": 5356.976028,
+          "p95_overlapped_ms": 38.344957749999985
+        },
+        "queue_overlap_breakdown_ms": {
+          "ack_wait": 4478.203358,
+          "cleanup": 78.411091,
+          "admission": 213.715134
+        },
+        "queue_total_ms": 5356.976028,
+        "worker_seconds": {
+          "admission": 4.621190958,
+          "validation": 2.32342367,
+          "accept_transaction": 1.875549676,
+          "forward_worker": 7.044271467,
+          "ack_wait": 6.549969522,
+          "cleanup": 0.494301945
+        },
+        "worker_occupancy_fraction": {
+          "admission": 0.0770198493,
+          "validation": 0.03872372783333333,
+          "accept_transaction": 0.03125916126666667,
+          "forward_worker": 0.11740452444999999,
+          "ack_wait": 0.10916615869999999,
+          "cleanup": 0.00823836575
+        },
+        "backlogged_cycles": {
+          "send_to_send_ms": {
+            "n": 422,
+            "p50": 132.01858349999998,
+            "p95": 165.50169379999997,
+            "p99": 345.23257129,
+            "max": 544.152112
+          },
+          "ack_ms": {
+            "n": 422,
+            "p50": 5.440796000000001,
+            "p95": 36.41931655,
+            "p99": 219.44829124999998,
+            "max": 418.429714
+          },
+          "ack_to_next_send_ms": {
+            "n": 422,
+            "p50": 125.884872,
+            "p95": 131.88684354999998,
+            "p99": 134.70262254000002,
+            "max": 137.805707
+          },
+          "over_pacing_gap_ms": {
+            "n": 422,
+            "p50": 0.8848720000000001,
+            "p95": 6.88684355,
+            "p99": 9.702622540000002,
+            "max": 12.805707
+          },
+          "mean_service_rate": 7.042391819439618,
+          "mean_ack_ms": 15.516036090047395,
+          "mean_residual_ms": 1.4811753175355449,
+          "configured_gap_ms": 125.0
+        },
+        "cpu_seconds": {
+          "pi": 9.219999999999999,
+          "ubuntu": 2.09
+        },
+        "pi_cgroup_peak_bytes": 27443200,
+        "pi_available_min_kib": 227592,
+        "pi_max_temp_c": 41.856,
+        "outbox_peak": 222,
+        "ingress_peak_slots": 4,
+        "rejections": {
+          "ACCEPTED": 600
+        },
+        "resource_samples": [
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "38242",
+            "window": "full",
+            "seconds": 115.248858992,
+            "user_cpu_s": 0.01,
+            "system_cpu_s": 0.01,
+            "cpu_s": 0.02,
+            "percent_one_core": 0.01735375098280869,
+            "rss_peak_kib": 8732,
+            "cgroup_peak_bytes": 27598848
+          },
+          {
+            "host": "pi",
+            "role": "bash",
+            "pid": "38242",
+            "window": "offer",
+            "seconds": 56.827227799,
+            "user_cpu_s": 0.0,
+            "system_cpu_s": 0.0,
+            "cpu_s": 0.0,
+            "percent_one_core": 0.0,
+            "rss_peak_kib": 3504,
+            "cgroup_peak_bytes": 27222016
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "38249",
+            "window": "full",
+            "seconds": 110.084963969,
+            "user_cpu_s": 0.16,
+            "system_cpu_s": 0.23,
+            "cpu_s": 0.39,
+            "percent_one_core": 0.35427181509531513,
+            "rss_peak_kib": 7872,
+            "cgroup_peak_bytes": 27598848
+          },
+          {
+            "host": "pi",
+            "role": "mosquitto",
+            "pid": "38249",
+            "window": "offer",
+            "seconds": 56.827227799,
+            "user_cpu_s": 0.1,
+            "system_cpu_s": 0.17,
+            "cpu_s": 0.27,
+            "percent_one_core": 0.47512435580176454,
+            "rss_peak_kib": 7872,
+            "cgroup_peak_bytes": 27222016
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "38250",
+            "window": "full",
+            "seconds": 110.084963969,
+            "user_cpu_s": 12.05,
+            "system_cpu_s": 1.54,
+            "cpu_s": 13.59,
+            "percent_one_core": 12.345010172167521,
+            "rss_peak_kib": 34368,
+            "cgroup_peak_bytes": 27598848
+          },
+          {
+            "host": "pi",
+            "role": "python",
+            "pid": "38250",
+            "window": "offer",
+            "seconds": 56.827227799,
+            "user_cpu_s": 7.96,
+            "system_cpu_s": 0.99,
+            "cpu_s": 8.95,
+            "percent_one_core": 15.74949253491034,
+            "rss_peak_kib": 34360,
+            "cgroup_peak_bytes": 27222016
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "97373",
+            "window": "full",
+            "seconds": 125.299747025,
+            "user_cpu_s": 0.12,
+            "system_cpu_s": 0.24,
+            "cpu_s": 0.36,
+            "percent_one_core": 0.28731103497612986,
+            "rss_peak_kib": 6092,
+            "cgroup_peak_bytes": 5042176
+          },
+          {
+            "host": "ubuntu",
+            "role": "mosquitto",
+            "pid": "97373",
+            "window": "offer",
+            "seconds": 51.989463109,
+            "user_cpu_s": 0.05,
+            "system_cpu_s": 0.12,
+            "cpu_s": 0.16999999999999998,
+            "percent_one_core": 0.3269893355959103,
+            "rss_peak_kib": 6084,
+            "cgroup_peak_bytes": 5042176
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "97380",
+            "window": "full",
+            "seconds": 125.299747025,
+            "user_cpu_s": 1.25,
+            "system_cpu_s": 0.98,
+            "cpu_s": 2.23,
+            "percent_one_core": 1.779732244435471,
+            "rss_peak_kib": 32156,
+            "cgroup_peak_bytes": 34283520
+          },
+          {
+            "host": "ubuntu",
+            "role": "python",
+            "pid": "97380",
+            "window": "offer",
+            "seconds": 51.989463109,
+            "user_cpu_s": 0.58,
+            "system_cpu_s": 0.47,
+            "cpu_s": 1.0499999999999998,
+            "percent_one_core": 2.01964001397474,
+            "rss_peak_kib": 32088,
+            "cgroup_peak_bytes": 33288192
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "97387",
+            "window": "full",
+            "seconds": 125.299747025,
+            "user_cpu_s": 0.95,
+            "system_cpu_s": 0.9,
+            "cpu_s": 1.85,
+            "percent_one_core": 1.4764594852940007,
+            "rss_peak_kib": 132832,
+            "cgroup_peak_bytes": 88510464
+          },
+          {
+            "host": "ubuntu",
+            "role": "influxd",
+            "pid": "97387",
+            "window": "offer",
+            "seconds": 51.989463109,
+            "user_cpu_s": 0.44,
+            "system_cpu_s": 0.43,
+            "cpu_s": 0.87,
+            "percent_one_core": 1.6734160115790704,
+            "rss_peak_kib": 129796,
+            "cgroup_peak_bytes": 84844544
+          }
+        ]
+      }
+    }
+  },
+  "production": {
+    "before": "PASS",
+    "after": "PASS",
+    "guard_samples": 78,
+    "all_healthy": true,
+    "max_gap_s": 5.240848255,
+    "runtime_identity_continuous": true,
+    "physical_before": 6,
+    "physical_after": 6,
+    "pi_samples": 311,
+    "wifi_probes_successful": 307,
+    "pi_ready": true
+  },
+  "causal_pacing_measurement": {
+    "configured_gap_increase_ms": 25.0,
+    "observed_median_gap_increase_ms": 25.056827499999997,
+    "confirmation_rate_target": 8.45,
+    "confirmation_rate_diagnostic": 7.033333333333333,
+    "target_backlog_peak": 121,
+    "diagnostic_backlog_peak": 222
+  },
+  "g12_status": "PASS"
+}

@@ -1,0 +1,16 @@
+{
+  "planned_id": "03-m1-target-a",
+  "run_id": "m10-m11-m12-180922-03-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 600,
+  "observed_rate": 10.0,
+  "unique_influx": 600,
+  "captured_packets": 2318,
+  "offer_ip_bytes": 376126,
+  "cross_p95_ms": 13363.55519115,
+  "clock_bound_ms": 141.3296475,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

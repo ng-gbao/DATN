@@ -1,0 +1,16 @@
+{
+  "planned_id": "target-load",
+  "run_id": "m10-m11-g12-163844-02-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 600,
+  "observed_rate": 10.0,
+  "unique_influx": 600,
+  "captured_packets": 2317,
+  "offer_ip_bytes": 374779,
+  "cross_p95_ms": 14998.933038699999,
+  "clock_bound_ms": 141.647548,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

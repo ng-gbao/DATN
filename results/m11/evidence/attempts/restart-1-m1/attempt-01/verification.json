@@ -1,0 +1,18 @@
+{
+  "planned_id": "restart-1-m1",
+  "run_id": "m10-m11-180004-42-a1",
+  "execution": "COMPLETED",
+  "issues": [
+    "Publisher-to-Gateway occurrence count or digest mismatch"
+  ],
+  "verified": false,
+  "offered": 360,
+  "observed_rate": 2.0,
+  "unique_influx": 249,
+  "captured_packets": 1203,
+  "offer_ip_bytes": 251140,
+  "cross_p95_ms": 28557.06588345,
+  "clock_bound_ms": 142.567679,
+  "resources": 20,
+  "verification_result": "COMPLETED"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "smoke-clean-rerun-1-m1",
+  "group": "smoke",
+  "scenario": "smoke-clean-rerun",
+  "rep": "1",
+  "model": "m1",
+  "trace": "1",
+  "order": "2",
+  "rate": "1",
+  "devices": "1",
+  "valid": "1",
+  "seed": "20261100",
+  "warm": "3",
+  "offer": "8",
+  "drain_max": "300",
+  "idle": "5",
+  "status": "PLANNED",
+  "run": "m10-m11-48-smoke-clean-rerun-1-m1"
+}

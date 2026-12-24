@@ -1,0 +1,16 @@
+{
+  "planned_id": "low-load",
+  "run_id": "m10-m11-g12-163844-01-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 120,
+  "observed_rate": 2.0,
+  "unique_influx": 120,
+  "captured_packets": 488,
+  "offer_ip_bytes": 88992,
+  "cross_p95_ms": 222.72946175,
+  "clock_bound_ms": 141.514005,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

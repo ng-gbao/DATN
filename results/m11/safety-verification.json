@@ -1,0 +1,19 @@
+{
+  "qualified_baseline": true,
+  "protected_identities": true,
+  "original_runtime_continuity": false,
+  "durable_identities_unchanged": true,
+  "recovered_runtime_continuity": true,
+  "recovery_qualified": true,
+  "historical_production_monitor": false,
+  "production_after": true,
+  "firewall_persistence": true,
+  "cleanup": true,
+  "production_link_interruption": true,
+  "production_monitor": true,
+  "production_monitor_max_gap_s": 130888.432793101,
+  "production_monitor_samples": 2400,
+  "physically_reconciled": 6,
+  "original_ubuntu_restart": "Audit journal identifies an interactive sudo poweroff command at 10:33 UTC and boot at 16:09 UTC.",
+  "original_pi_activation": "Historical activation display and subsequent Pi boot/PID differences are preserved. Current qualified epoch is checked against boot ID, invocation ID, monotonic start, PID and restart count."
+}

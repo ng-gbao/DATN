@@ -1,0 +1,16 @@
+{
+  "planned_id": "reduced-pacing-cap",
+  "run_id": "m10-m11-g12-163844-03-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 600,
+  "observed_rate": 10.0,
+  "unique_influx": 600,
+  "captured_packets": 2302,
+  "offer_ip_bytes": 312545,
+  "cross_p95_ms": 29563.069522899998,
+  "clock_bound_ms": 140.651586,
+  "resources": 12,
+  "verification_result": "COMPLETED"
+}

@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "M0_n": 1,
+  "M1_n": 2,
+  "M2_n": 2,
+  "offer_seconds": 60,
+  "source_attempts_M0": 750,
+  "typed_delivered_M0": 750,
+  "cohort": "direct-wifi-powersave-off-icmp5",
+  "note": "One M0 run versus two mean M1/M2 runs; equivalent schedule and cohort in separate epochs, descriptive comparison; M0 spool stores raw occurrences, M1/M2 outbox stores accepted applications",
+  "metrics": {
+    "offer_rate": {
+      "M0": 10.0,
+      "M1": 10.0,
+      "M2": 10.0
+    },
+    "forward_confirmations_per_second": {
+      "M0": 8.833333333333334,
+      "M1": 8.575,
+      "M2": 9.233333333333334
+    },
+    "all_window_influx_writes_per_second": {
+      "M0": 8.816666666666666,
+      "M1": 8.583333333333334,
+      "M2": 9.225
+    },
+    "offer_cohort_influx_writes_per_second": {
+      "M0": 8.55,
+      "M1": 8.183333333333334,
+      "M2": 9.016666666666666
+    },
+    "outbox_peak": {
+      "M0": 86,
+      "M1": 107.0,
+      "M2": 57.0
+    },
+    "offer_pending_growth": {
+      "M0": 69,
+      "M1": 83.5,
+      "M2": 44.5
+    },
+    "drain_s": {
+      "M0": 11.798756429,
+      "M1": 16.151438139,
+      "M2": 11.6074462765
+    },
+    "pi_cgroup_peak_bytes": {
+      "M0": 25534464,
+      "M1": 27289600.0,
+      "M2": 28514304.0
+    },
+    "ingress_p50_ms": {
+      "M0": 0.8825235,
+      "M1": 0.7399205,
+      "M2": 0.75257675
+    },
+    "ingress_p95_ms": {
+      "M0": 26.555601799999906,
+      "M1": 102.59169229999895,
+      "M2": 177.80308814999978
+    },
+    "ingress_p99_ms": {
+      "M0": 193.62303995999986,
+      "M1": 480.27428803499976,
+      "M2": 390.8622302099995
+    },
+    "commit_to_first_send_p50_ms": {
+      "M0": 5785.8163509999995,
+      "M1": 7904.684918500001,
+      "M2": 3566.363184
+    },
+    "commit_to_first_send_p95_ms": {
+      "M0": 8943.77607905,
+      "M1": 12155.526551899999,
+      "M2": 5956.73346885
+    },
+    "commit_to_first_send_p99_ms": {
+      "M0": 9124.856803539999,
+      "M1": 12463.34450324,
+      "M2": 5980.94686097
+    },
+    "ack_p95_ms": {
+      "M0": 33.57497359999997,
+      "M1": 36.61696114999998,
+      "M2": 95.69988824999967
+    },
+    "pi_cpu_seconds": {
+      "M0": 6.2,
+      "M1": 8.97,
+      "M2": 9.669999999999998
+    },
+    "ubuntu_cpu_seconds": {
+      "M0": 3.4699999999999998,
+      "M1": 2.435,
+      "M2": 3.6400000000000006
+    },
+    "ip_offer_bytes": {
+      "M0": 513414,
+      "M1": 379068.5,
+      "M2": 410175.0
+    }
+  }
+}

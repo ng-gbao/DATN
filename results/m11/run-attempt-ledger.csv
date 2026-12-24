@@ -1,0 +1,72 @@
+planned_id,attempt,execution_id,source,management_cohort,execution_epoch,result,verification_result,verified,selected,recovered,recovery_kind,replacement,issue,verification_issues,comparison_disposition,path
+smoke-clean-1-m0,1,m10-m11-01-smoke-clean-1-m0,original,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,False,evidence collection failed,execution ABORTED,,evidence/original/evidence/runs/smoke-clean-1-m0
+smoke-clean-1-m0,2,m10-m11-180004-147-a1,readiness replacement,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/readiness/smoke-clean-rerun-1-m0/attempt-01
+smoke-clean-1-m1,1,m10-m11-02-smoke-clean-1-m1,original,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,False,operator/interruption,execution ABORTED,,evidence/original/evidence/runs/smoke-clean-1-m1
+smoke-clean-1-m1,2,m10-m11-180004-148-a1,readiness replacement,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/readiness/smoke-clean-rerun-1-m1/attempt-01
+smoke-mixed-1-m1,1,m10-m11-03-smoke-mixed-1-m1,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/smoke-mixed-1-m1
+smoke-mixed-1-m0,1,m10-m11-04-smoke-mixed-1-m0,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/smoke-mixed-1-m0
+clean-1-m0,1,m10-m11-05-clean-1-m0,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/clean-1-m0
+clean-1-m1,1,m10-m11-06-clean-1-m1,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,True,verified export recovery,False,,,,evidence/original/evidence/runs/clean-1-m1
+clean-2-m1,1,m10-m11-180004-07-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/clean-2-m1/attempt-01
+clean-2-m0,1,m10-m11-180004-08-a1,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,False,SIGTERM (15),execution ABORTED,,evidence/attempts/clean-2-m0/attempt-01
+clean-2-m0,2,m10-m11-180004-08-a2,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,True,verified export recovery,True,Controller exited after active checkpoint directory was archived and removed; capture and workload completion not established.,execution ABORTED,,evidence/attempts/clean-2-m0/attempt-02
+clean-2-m0,3,m10-m11-180004-08-a3,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/clean-2-m0/attempt-03
+clean-3-m0,1,m10-m11-180004-09-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/clean-3-m0/attempt-01
+clean-3-m1,1,m10-m11-180004-10-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/clean-3-m1/attempt-01
+mixed-1-m0,1,m10-m11-11-mixed-1-m0,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/mixed-1-m0
+mixed-1-m1,1,m10-m11-12-mixed-1-m1,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/mixed-1-m1
+mixed-2-m1,1,m10-m11-180004-13-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/mixed-2-m1/attempt-01
+mixed-2-m0,1,m10-m11-180004-14-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/mixed-2-m0/attempt-01
+mixed-3-m0,1,m10-m11-180004-15-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/mixed-3-m0/attempt-01
+mixed-3-m1,1,m10-m11-180004-16-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/mixed-3-m1/attempt-01
+noisy-1-m0,1,m10-m11-17-noisy-1-m0,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/noisy-1-m0
+noisy-1-m1,1,m10-m11-18-noisy-1-m1,original,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,True,partial export recovery,False,"Campaign runner disappeared during drain before durable-state export and final evidence collection. No rerun was made; raw partial capture and resource samples are retained. Pi SSH was unreachable during operator stop, so remote unit state could not be directly confirmed.",execution ABORTED,,evidence/original/evidence/runs/noisy-1-m1
+noisy-1-m1,2,m10-m11-180004-18-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/noisy-1-m1/attempt-01
+noisy-2-m1,1,m10-m11-180004-19-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/noisy-2-m1/attempt-01
+noisy-2-m0,1,m10-m11-180004-20-a1,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,True,verified export recovery,False,Ubuntu systemd-logind initiated poweroff at 2026-12-18T14:55:19+07:00 during publisher window; Docker stopped at 14:55:20; no drain settlement or complete evidence.,execution ABORTED,,evidence/attempts/noisy-2-m0/attempt-01
+noisy-2-m0,2,m10-m11-180004-20-a2,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/noisy-2-m0/attempt-02
+noisy-3-m0,1,m10-m11-180004-21-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/noisy-3-m0/attempt-01
+noisy-3-m1,1,m10-m11-180004-22-a1,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,False,Pi monitor stale,execution ABORTED,,evidence/attempts/noisy-3-m1/attempt-01
+noisy-3-m1,2,m10-m11-180004-22-a2,continuation,direct-wifi-powersave-off,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/noisy-3-m1/attempt-02
+sweep-0p1-1-m1,1,m10-m11-180004-23-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-0p1-1-m1/attempt-01
+sweep-0p1-1-m0,1,m10-m11-180004-24-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-0p1-1-m0/attempt-01
+sweep-1-1-m0,1,m10-m11-180004-25-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-1-1-m0/attempt-01
+sweep-1-1-m1,1,m10-m11-180004-26-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-1-1-m1/attempt-01
+sweep-3-1-m1,1,m10-m11-180004-27-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-3-1-m1/attempt-01
+sweep-3-1-m0,1,m10-m11-180004-28-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-3-1-m0/attempt-01
+sweep-5-1-m0,1,m10-m11-180004-29-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-5-1-m0/attempt-01
+sweep-5-1-m1,1,m10-m11-180004-30-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-5-1-m1/attempt-01
+sweep-8-1-m1,1,m10-m11-180004-31-a1,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,False,Pi monitor stale,execution ABORTED,,evidence/attempts/sweep-8-1-m1/attempt-01
+sweep-8-1-m1,2,m10-m11-180004-31-a2,continuation,historical-direct-ssh,prior-campaign,ABORTED,ABORTED,False,False,False,,True,"Command '['ssh', '-i', '<key-path>', '-o', 'HostKeyAlias=<LAN-address>', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=5', 'operator@<LAN-address>', 'chronyc -n tracking']' returned non-zero exit status 255.",execution ABORTED,,evidence/attempts/sweep-8-1-m1/attempt-02
+sweep-8-1-m1,3,m10-m11-180004-31-a3,continuation,direct-wifi-powersave-off,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/sweep-8-1-m1/attempt-03
+sweep-8-1-m0,1,m10-m11-180004-32-a1,continuation,direct-wifi-powersave-off,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-8-1-m0/attempt-01
+sweep-12-1-m0,1,m10-m11-180004-33-a1,continuation,direct-wifi-powersave-off,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-12-1-m0/attempt-01
+sweep-12-1-m1,1,m10-m11-180004-34-a1,continuation,direct-wifi-powersave-off,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-12-1-m1/attempt-01
+sweep-two-1-m1,1,m10-m11-180004-35-a1,continuation,direct-wifi-powersave-off,prior-campaign,ABORTED,ABORTED,False,False,False,,False,"Wi-Fi data-plane guard: Pi wlan0 to Ubuntu probe failed: PING <LAN-address> (<LAN-address>) from <LAN-address> wlan0: 56(84) bytes of data.
+
+--- <LAN-address> ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+",execution ABORTED,,evidence/attempts/sweep-two-1-m1/attempt-01
+sweep-two-1-m1,2,m10-m11-180004-35-a2,continuation,direct-wifi-powersave-off,20261220-final-continuation,ABORTED,ABORTED,False,False,False,,True,"Wi-Fi data-plane guard: two consecutive Pi wlan0 to Ubuntu probes failed: PING <LAN-address> (<LAN-address>) from <LAN-address> wlan0: 56(84) bytes of data.
+
+--- <LAN-address> ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+",execution ABORTED,,evidence/attempts/sweep-two-1-m1/attempt-02
+sweep-two-1-m1,3,m10-m11-180004-35-a3,continuation,direct-wifi-powersave-off-icmp5,20261220-icmp5,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/sweep-two-1-m1/attempt-03
+sweep-two-1-m0,1,m10-m11-180004-36-a1,continuation,direct-wifi-powersave-off-icmp5,20261220-icmp5,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/sweep-two-1-m0/attempt-01
+burst-1-m0,1,m10-m11-180004-37-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/burst-1-m0/attempt-01
+burst-1-m1,1,m10-m11-180004-38-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/burst-1-m1/attempt-01
+outage-1-m1,1,m10-m11-180004-39-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/outage-1-m1/attempt-01
+outage-1-m0,1,m10-m11-180004-40-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/outage-1-m0/attempt-01
+restart-1-m0,1,m10-m11-180004-41-a1,continuation,historical-direct-ssh,prior-campaign,FAILED VERIFICATION,COMPLETED,True,True,True,exact restart subscriber gap recovery,False,Publisher-to-Gateway occurrence count or digest mismatch,,,evidence/attempts/restart-1-m0/attempt-01
+restart-1-m1,1,m10-m11-180004-42-a1,continuation,historical-direct-ssh,prior-campaign,FAILED VERIFICATION,COMPLETED,True,True,True,exact restart subscriber gap recovery,False,Publisher-to-Gateway occurrence count or digest mismatch,,,evidence/attempts/restart-1-m1/attempt-01
+calibration-1-on,1,m10-m11-180004-43-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,False,False,,False,,,Paired calibration attempt replaced because its trace-disabled counterpart overlapped Docker network cleanup.,evidence/attempts/calibration-1-on/attempt-01
+calibration-1-on,2,m10-m11-180004-43-a2,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/calibration-1-on/attempt-02
+calibration-1-off,1,m10-m11-180004-44-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,False,False,,False,,,The release of previously stopped isolated Docker bridges overlapped this trace-disabled offer window. Preserve the measured run and repeat the matched pair under a quiet setup.,evidence/attempts/calibration-1-off/attempt-01
+calibration-1-off,2,m10-m11-180004-44-a2,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,True,,,,evidence/attempts/calibration-1-off/attempt-02
+calibration-2-off,1,m10-m11-180004-45-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/calibration-2-off/attempt-01
+calibration-2-on,1,m10-m11-180004-46-a1,continuation,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/attempts/calibration-2-on/attempt-01
+smoke-clean-rerun-1-m0,1,m10-m11-47-smoke-clean-rerun-1-m0,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/smoke-clean-rerun-1-m0
+smoke-clean-rerun-1-m1,1,m10-m11-48-smoke-clean-rerun-1-m1,original,historical-direct-ssh,prior-campaign,COMPLETED,COMPLETED,True,True,False,,False,,,,evidence/original/evidence/runs/smoke-clean-rerun-1-m1

@@ -1,0 +1,3 @@
+# M13 readiness
+
+**M12 final acceptance remains PARTIAL. M13 has not started.** All eight required M12 experimental rows and the 72 historical pending obligations now have verified delivery evidence. Current production is healthy and restored. Final matched target-pair results are available in `results.json` and `M12_REPORT.md`. Original continuous production health failed during the previous interrupted epoch, which remains a mandatory acceptance limitation. The technical evidence is ready for review. Unconditional milestone clearance requires a disposition of that historical acceptance failure. No M13 execution or design work was performed.

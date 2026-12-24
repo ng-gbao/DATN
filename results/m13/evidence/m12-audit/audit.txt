@@ -1,0 +1,7 @@
+PASS prior ZIP SHA-256, ZIP CRC, 750 raw-file SHA-256 checks.
+PASS all eight original run verifiers, independent reconciliation, and exact recomputation of metrics.
+PASS 278 Gateway and 48 equivalence JUnit tests; zero failures/errors/skips in the retained JUnit files.
+PASS all paired fixture equivalences, arithmetic target means and percentage changes calculated on unrounded values.
+PASS historical accepted cohort: 630 unique IDs; 558 original delivered and 72 disjoint recovered UUIDs.
+PASS original pending backup SHA-256, integrity, exact payload digest, recovered output typed values and zero missing or duplicate UUIDs.
+No physical tests repeated and no source change.

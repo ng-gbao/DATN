@@ -1,0 +1,37 @@
+{
+  "source_commit": "aac682a938754192555fa98529134c3acde5d1a5",
+  "source_tree": "acdb35d693632a59a301fe886b4d1654da17b085",
+  "ipv4": {
+    "pi": "<LAN-address>",
+    "server": "<LAN-address>",
+    "capture_interface": "wlan0",
+    "producer_port": 18885,
+    "tls_port": 18887
+  },
+  "process": {
+    "quota": 5,
+    "burst": 10,
+    "fresh_past_s": 120,
+    "fresh_future_s": 30,
+    "replay_ttl_s": 600,
+    "forward_max_per_s": 10,
+    "adaptive": false
+  },
+  "trace": {
+    "max_bytes": 16777216,
+    "stop_before_bytes": 14000000,
+    "buffer_records": 2048
+  },
+  "safety": {
+    "pi_available_min_kib": 98304,
+    "pi_cgroup_max_bytes": 83886080,
+    "pi_max_temperature_c": 70,
+    "queue_high_fraction": 0.95,
+    "queue_high_duration_s": 5
+  },
+  "planned_runs": 48,
+  "window_policy": "5 s idle. Main runs 60 s warm-up and 180 s offer. Drain up to 300 s; minimum 10 s, early completion after settlement. Explicit smoke and calibration windows differ.",
+  "schedule": "Fixed monotonic slots. Warm-up always clean. Mixed groups use exact 4-occurrence blocks with seeded valid-slot placement and a rotating invalid category. Burst at offer+30 s. Outage at offer+30 s for 30 s; restart runs also stop/start only the isolated Pi application at offer+45 s.",
+  "host_initial_state": "New project, CA, database, ledger and publisher sessions for every run. Sequential physical execution.",
+  "corrected_smoke_attempts": 2
+}

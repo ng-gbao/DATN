@@ -1,0 +1,15 @@
+{
+  "planned_id": "sweep-5-1-m1",
+  "run_id": "m10-m11-180004-30-a1",
+  "execution": "COMPLETED",
+  "issues": [],
+  "verified": true,
+  "offered": 900,
+  "observed_rate": 5.0,
+  "unique_influx": 900,
+  "captured_packets": 3677,
+  "offer_ip_bytes": 875172,
+  "cross_p95_ms": 226.6303121,
+  "clock_bound_ms": 146.9026685,
+  "resources": 12
+}
