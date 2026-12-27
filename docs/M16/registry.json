@@ -1,0 +1,124 @@
+{
+  "measurements": [
+    {
+      "name": "temperature_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "humidity_pct",
+      "influx_type": "float"
+    },
+    {
+      "name": "pressure_hpa",
+      "influx_type": "float"
+    },
+    {
+      "name": "aht2x_temperature_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "aht2x_humidity_pct",
+      "influx_type": "float"
+    },
+    {
+      "name": "aqi",
+      "influx_type": "integer"
+    },
+    {
+      "name": "tvoc_ppb",
+      "influx_type": "integer"
+    },
+    {
+      "name": "eco2_ppm",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ina219_load_voltage_v",
+      "influx_type": "float"
+    },
+    {
+      "name": "ina219_current_ma",
+      "influx_type": "float"
+    },
+    {
+      "name": "ina219_power_mw",
+      "influx_type": "float"
+    },
+    {
+      "name": "bme280_temperature_calibrated_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "bme280_temperature_offset_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "aht2x_temperature_calibrated_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "aht2x_temperature_offset_c",
+      "influx_type": "float"
+    },
+    {
+      "name": "ina219_supply_voltage_v",
+      "influx_type": "float"
+    },
+    {
+      "name": "ina219_shunt_voltage_mv",
+      "influx_type": "float"
+    },
+    {
+      "name": "bme280_present",
+      "influx_type": "integer"
+    },
+    {
+      "name": "bme280_available",
+      "influx_type": "integer"
+    },
+    {
+      "name": "aht2x_present",
+      "influx_type": "integer"
+    },
+    {
+      "name": "aht2x_available",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ens160_present",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ens160_available",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ina219_present",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ina219_available",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ina219_out_of_range",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ens160_status",
+      "influx_type": "integer"
+    },
+    {
+      "name": "ens160_compensation_source_code",
+      "influx_type": "integer"
+    },
+    {
+      "name": "environment_sample_age_ms",
+      "influx_type": "integer"
+    },
+    {
+      "name": "power_sample_age_ms",
+      "influx_type": "integer"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+confirmed,pre_stop_outbox,pre_stop_inbox,broker_db_uuid_occurrences,consumer_accepted,sink_duplicate,inbox_delivered,influx_success
+1,0,0,1,1,1,1,1

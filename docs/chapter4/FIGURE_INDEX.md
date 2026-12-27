@@ -31,3 +31,31 @@ M12 target A và B, các lượt hoàn tất 03–06, hai thiết bị tổng 10
 M11 còn 102 UUID lịch sử chưa rõ kết quả chuyển giao dù phát lại thành công. M12 giữ trạng thái PARTIAL ban đầu và ngoại lệ được phê duyệt, kể cả hai lượt hủy và 31 bản tin bị từ chối do hạn mức. M13 so sánh mô tả một lượt M0 với hai lượt mỗi mô hình M1 và M2. Không suy diễn ý nghĩa thống kê.
 
 Chạy `python3 docs/chapter4/plot.py` với Matplotlib 3.11.2, Times New Roman (có thể đặt TNR_FONT tới tệp TTF) và DATN_EVIDENCE trỏ tới kho riêng cùng cấp DATN. Nếu thiếu thẻ cục bộ, script dùng đúng commit ca13aa4c5d845de1ce73e26046217b27594d9c73. SVG chứa đường nét chữ, PNG 300 dpi. Không cần chạy lại thử nghiệm.
+
+## Bổ sung M16 sau Hình 4.9
+
+Giữ 4.3–4.9 cho tập lịch sử. Hình 4.7 và 4.8 chỉ dùng A–B. Ba hình dưới đây chờ đánh số. [Tái lập và giới hạn](../M16/README.md) · [Mã vẽ](../M16/plot.py) · [ID và nguồn](../M15/m15_evidence_index.csv).
+
+### Độ trễ theo cặp và theo tải
+
+[PNG](figures/latency_pairs_rates.png) · [SVG](figures/latency_pairs_rates.svg)
+
+**Chú thích đề xuất.** Phân vị 95 của thời gian từ phát tin đến ghi thành công vào InfluxDB. Bên trái ghép theo cùng tải 600 tin trong 60 s. Bên phải dùng thang log, một lượt 900 s cho mỗi mô hình và tải, gồm 7.200, 8.100 hoặc 9.000 tin.
+
+[m14_pairs.csv](../M14/m14_pairs.csv) dùng a_ms/b_ms phần tử thứ hai tại M12 03/04 và 05/06, đảo thứ tự ở B. C–E dùng [m15_live_pairs.csv](../M15/m15_live_pairs.csv) tại 01/02, 03/04 và 05/06. Nét đứng nối hai số cùng cặp. Vạch chấm chia đợt. Bảng dài dùng end_to_end_p95_ms chia 1.000 từ [live_runs](../M15/m15_live_runs.csv). Tại 8, 9 và 10 tin/s, ID M1/M2 là 08/07, 09/10 và 12/11. Dùng cùng sáu ID cho hai hình tiếp theo. Thận trọng với chênh lệch nhỏ hơn biên đồng hồ. Không dựng khoảng tin cậy cho một lượt.
+
+### Diễn biến hàng đợi trong 15 phút
+
+[PNG](figures/outbox_long.png) · [SVG](figures/outbox_long.svg)
+
+**Chú thích đề xuất.** Số tin Gateway đã commit và chưa cleanup mỗi 15 s trong cửa sổ phát. Ở 9 tin/s tồn M1 tăng 91 tin, M2 tăng 0. Ở 10 tin/s M1 tăng 933 tin và M2 tăng 317 tin.
+
+[queues](../M15/m15_queues.csv), second và logical_pending, 61 điểm mỗi đường gồm hai biên. Từng ô dùng thang tung riêng để thấy dao động ở tải thấp. Nét nối chỉ hướng diễn biến giữa hai mốc. Không đo đỉnh nội khoảng bằng đường này. Xem drain_s trong live_runs để biết thời gian xả.
+
+### Thông lượng và chi phí hoàn thành
+
+[PNG](figures/work_cost_resources.png) · [SVG](figures/work_cost_resources.svg)
+
+**Chú thích đề xuất.** Tốc độ ghi trong 900 s, lưu lượng IPv4 toàn phiên trên mỗi tin đã lưu và tài nguyên tiến trình Python Gateway trong cửa sổ phát.
+
+Dùng delivered_s, ipv4_total_bytes từ live_runs và all_including_warm từ chỉ mục. Chia byte IP hai chiều toàn phiên, gồm khởi động và xả, cho 7.320, 8.236 hoặc 9.150 tin đã lưu. [Mạng](../M15/m15_network.csv) chỉ tính liên kết thí nghiệm. [Tài nguyên](../M15/m15_resources.csv) lọc pi/python/offer. CPU là 100 × cpu_s/seconds trên đúng mẫu PID. RSS là rss_peak_kib/1024. Khoảng PID có thể ngắn hơn 900 s. Không thay bằng cgroup hoặc cộng các tiến trình. Mỗi cột chỉ có một quan sát. Giữ B16 và B17–B18 dạng bảng vì mỗi phép chỉ có một sự kiện.

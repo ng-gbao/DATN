@@ -1,5 +1,7 @@
 # Biểu đồ thực nghiệm Chương 4
 
+[Hình M16 và nguồn](FIGURE_INDEX.md#bổ-sung-m16-sau-hình-49) · [Bàn giao cuối và cách dựng](../M16/README.md)
+
 [Hình 4.3–4.6 và điều kiện đo](FIGURE_INDEX.md) · [Mã vẽ](plot.py) · [Ảnh dùng cho báo cáo](figures/)
 
 Chạy từ thư mục gốc với Python 3, Matplotlib 3.11.2 và Times New Roman. Đặt `TNR_FONT` tới tệp TTF nếu cần. Đặt `DATN_EVIDENCE` tới kho DATN-evidence cùng cấp với DATN. Chạy `python3 docs/chapter4/plot.py`. Script đọc kết quả theo thẻ [results-2026-12-21](../../results/) và kiểm tra commit gốc. Hình 4.5 và 4.8 cần dữ liệu riêng. PNG 300 dpi, SVG chuyển chữ thành đường nét, rộng 14,7 cm. Hai ảnh M03 ngoài figures/ thuộc thử nghiệm VMware riêng.
