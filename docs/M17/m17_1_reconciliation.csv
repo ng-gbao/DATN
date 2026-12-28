@@ -1,0 +1,3 @@
+run,disposition,valid_source_ack_commit,attempt_seen,confirmed_seen,cleanup_seen,inbox_present,delivered_flag,original_influx,backup_pending,separate_sink_M14
+m10-m11-180004-35-a1,unknown_original,102,0,0,0,0,0,0,,102
+m10-m11-m12-180922-05-a1,manual_restore,72,0,0,0,0,0,0,72,72
