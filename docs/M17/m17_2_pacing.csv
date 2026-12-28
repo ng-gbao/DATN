@@ -1,0 +1,3 @@
+run,attempts,actual_publish,confirmed,PUBACK_observed,cleaned,retry,isolated_acks,attempts_per_s,confirmed_per_s,publish_per_s,eligible,longest,excluded,guard_samples,next_due_checked,new_commits,over_cap_wait,busy_after_due,ack_waited_outside,last_success_s
+05-m1-schedule,509,509,509,509,509,0,750,8.483333,8.483333,8.483333,508,508,0,54,749,600,16,0,0,73.119529
+06-m2-schedule,576,576,575,575,575,0,750,9.6,9.583333,9.6,575,575,0,55,749,599,14,14,1,64.438592

@@ -1,0 +1,7 @@
+run,production_samples,consumer_pending_max,pi_samples,pi_pending_max,single_probe_misses,thermal_max_C,min_available_KiB,experiment_peak_B,min_free_B,min_inodes,isolated_cleanup,monitor_faults
+01-m0-clean,24,0,94,0,2,44.008,234324,22749184,241037312,1048512,True,0
+02-m1-clean,24,0,94,0,3,45.084,233076,25194496,240705536,1048512,True,0
+03-m1-noisy,23,0,91,0,5,46.16,231932,23515136,240873472,1048512,True,0
+04-m0-noisy,23,0,92,0,3,45.622,232864,22781952,241065984,1048512,True,0
+05-m1-schedule,25,0,97,0,3,45.084,226668,27979776,236011520,1048512,True,0
+06-m2-schedule,24,0,93,0,2,46.16,227512,29233152,235741184,1048512,True,0
